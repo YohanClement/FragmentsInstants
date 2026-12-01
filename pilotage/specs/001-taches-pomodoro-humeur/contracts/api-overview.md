@@ -22,13 +22,20 @@ defined in `data-model.md` (0%, or an explicit "no data" marker for mood/fatigue
 |---|---|---|
 | GET | `/tasks?filter=all\|today\|important\|completed` | List tasks per FR-006/FR-007. Each task includes estimated/real/remaining time (FR-008, FR-029). |
 | POST | `/tasks` | Create a task (FR-001). Body: title (required), description, tagIds, estimatedMinutes, priority, dueDate. No `tagIds` → server assigns `Autre` (FR-035). |
-| GET | `/tasks/{id}` | Fetch one task. |
+| GET | `/tasks/{id}` | Fetch one task. `404 Not Found` if no task has this id (including after a `DELETE`). |
 | PUT | `/tasks/{id}` | Update any attribute (FR-002), including `tagIds` (triggers the Autre auto-add/remove rule, FR-035). |
-| DELETE | `/tasks/{id}` | Delete a task (FR-003); associated past sessions keep their recorded time, `taskId` becomes null (spec edge case). |
-| POST | `/tasks/{id}/complete` | Mark terminée; sets `completedAt` (FR-004). |
-| POST | `/tasks/{id}/reopen` | Cancel completion; clears `completedAt`, status → active, time spent unchanged (FR-032). |
-| POST | `/tasks/{id}/pause` | Status → en pause (FR-005). |
-| POST | `/tasks/{id}/resume` | Status → active. |
+| DELETE | `/tasks/{id}` | Delete a task (FR-003); associated past sessions keep their recorded time, `taskId` becomes null (spec edge case). Returns `200 OK`. |
+| POST | `/tasks/{id}/complete` | Mark terminée; sets `completedAt` (FR-004). Returns `200 OK`. |
+| POST | `/tasks/{id}/reopen` | Cancel completion; clears `completedAt`, status → active, time spent unchanged (FR-032). Returns `200 OK`. |
+| POST | `/tasks/{id}/pause` | Status → en pause (FR-005). Returns `200 OK`. |
+| POST | `/tasks/{id}/resume` | Status → active. Returns `200 OK`. |
+
+**Task response fields** (every endpoint that returns a task, single or in a list): `id`, `title`,
+`description`, `tags` (tag objects), `priority`, `dueDate`, `status` (`ACTIVE` \| `EN_PAUSE` \|
+`TERMINEE`), `completedAt` (`null` unless `TERMINEE`), `createdAt`, `updatedAt`,
+`estimatedMinutes` (nullable), `realMinutes`, `remainingMinutes` (FR-008, FR-029 — computed on
+read, never stored). Time field names fixed 2026-12-01 to match `tasks.md` T034 and the
+T025/T027 contract tests.
 
 ## Pomodoro sessions
 

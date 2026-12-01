@@ -66,7 +66,7 @@ class TaskFilterControllerTest {
     }
 
     @Test 
-    void testFiltreToday() throws Exception{
+    void testGetFiltreToday() throws Exception{
         mockMvc.perform(get("/tasks").param("filter", "today"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$[?(@.title == 'TaskA')]").exists())
@@ -78,7 +78,7 @@ class TaskFilterControllerTest {
     }
 
     @Test 
-    void testFiltreImportant() throws Exception{
+    void testGetFiltreImportant() throws Exception{
         mockMvc.perform(get("/tasks").param("filter", "important"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$[?(@.title == 'TaskA')]").doesNotExist())
@@ -90,7 +90,7 @@ class TaskFilterControllerTest {
     }
 
     @Test 
-    void testFiltreCompleted() throws Exception{
+    void testGetFiltreCompleted() throws Exception{
         mockMvc.perform(get("/tasks").param("filter", "completed"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$[?(@.title == 'TaskA')]").doesNotExist())
