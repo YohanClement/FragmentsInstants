@@ -163,7 +163,7 @@ on the dashboard, see below).
 |---|---|---|---|---|
 | 1 | `TaskWeight` | estimated minutes (nullable), priority coefficient | weight | `null`/absent estimate → weight 0 (FR-027, spec edge case). |
 | 2 | `DailyProgress` | sum of weights of tasks completed today, sum of weights of tasks planned today (FR-006 definition) | percentage | denominator 0 → 0% (never an error) (FR-028). |
-| 3 | `RemainingTime` | estimated minutes, real minutes | `max(0, estimated - real)` | — (FR-029). |
+| 3 | `RemainingTime` | estimated minutes (nullable), real minutes | `max(0, estimated - real)` | `null`/absent estimate → remaining time 0, same rule as `TaskWeight` (user decision 2026-12-01, T029); real time exceeding the estimate → 0, never negative (FR-029). |
 | 4 | `TagPercentageBreakdown` | list of (tag → allocated time) pairs already aggregated session by session (see TaskTag above), total time for the period | percentage per tag | total 0 → every tag at 0% (FR-031). |
 | 5 | `WeeklyMoodFatigueAverage` | list of `MoodEntry` present in the current week (only days with data) | average per scale, or "no data" | empty list → explicit "no data" marker, never 0 (FR-030, constitution V). Surfaced on the dashboard as three weekly cards (FR-039). |
 | 6 | `PomodoroDailyCount` | list of today's `PomodoroSession` | count of `FOCUS` + `TERMINEE` sessions today | interrupted/other-mode sessions excluded (FR-033). |
