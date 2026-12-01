@@ -101,7 +101,7 @@ shared frontend scaffolding every user story builds on.
 ### Implementation for User Story 1
 
 - [X] T031 [US1] Implement the `TaskWeight` pure formula class in `backend/src/main/java/com/fragmentsinstants/domain/TaskWeight.java` to pass T028 — no Spring annotation, no entity dependency.
-- [ ] T032 [US1] Implement the `RemainingTime` pure formula class in `backend/src/main/java/com/fragmentsinstants/domain/RemainingTime.java` to pass T029.
+- [X] T032 [US1] Implement the `RemainingTime` pure formula class in `backend/src/main/java/com/fragmentsinstants/domain/RemainingTime.java` to pass T029.
 - [ ] T033 [US1] Implement `TaskService` in `backend/src/main/java/com/fragmentsinstants/application/TaskService.java`: create/update/delete, complete/reopen/pause/resume, the `Autre` auto-assign-on-create-with-no-tags and auto-remove/auto-reassign-on-tag-change rules (FR-035, to pass T030), the FR-006 "tâche prévue aujourd'hui" query logic (used by both the `today` filter and later by `DailyProgress`), and per-task real/remaining time computed via `PomodoroSessionRepository` sums + `RemainingTime`. Task deletion nulls the FK on associated sessions rather than deleting them (`ON DELETE SET NULL` from T005 already handles this at the DB level — verify no JPA cascade contradicts it).
 - [ ] T034 [US1] Implement `TaskRequest`/`TaskResponse` DTOs in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/dto/TaskDtos.java` (response includes `estimatedMinutes`, `realMinutes`, `remainingMinutes` per FR-008).
 - [ ] T035 [US1] Implement `TaskController` in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/TaskController.java` covering every row of contracts/api-overview.md's Tasks table (depends on T033, T034).
