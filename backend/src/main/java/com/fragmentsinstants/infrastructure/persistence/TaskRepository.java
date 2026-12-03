@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import com.fragmentsinstants.domain.Priority;
 import com.fragmentsinstants.domain.TaskStatus;
 //import com.fragmentsinstants.domain.Priority;
 
@@ -13,11 +14,11 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
 
     //List<TaskEntity> findByTitle(String title);
 
-    //List<TaskEntity> findByStatus(TaskStatus status);
+    List<TaskEntity> findByStatus(TaskStatus status);
     
     List<TaskEntity> findByStatusNot(TaskStatus status);
 
-    //List<TaskEntity> findByPriority(Priority priority);
+    List<TaskEntity> findByPriority(Priority priority);
     
     //List<TaskEntity> findByDueDate(LocalDate dueDate);
 
@@ -27,4 +28,5 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
 
     List<TaskEntity> findByCompletedAtBetween(Instant start, Instant end);
 
+    List<TaskEntity> findByPriorityInAndStatusNot(List<Priority> priorities, TaskStatus status);
 }

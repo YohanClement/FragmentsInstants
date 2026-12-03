@@ -119,5 +119,13 @@ public class PomodoroSessionEntity {
         this.actualDurationSeconds = actualDurationSeconds;
         this.completionStatus = completionStatus;
     }
+
+    public Integer getActualDurationSeconds() {
+        return actualDurationSeconds;
+    }
+
+    public void setActualDurationSeconds(Integer actualDurationSeconds) {
+        this.actualDurationSeconds = actualDurationSeconds;
+    }
     
 }

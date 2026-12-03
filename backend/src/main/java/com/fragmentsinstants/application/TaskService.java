@@ -2,7 +2,9 @@ package com.fragmentsinstants.application;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.springframework.stereotype.Service;
@@ -114,4 +116,26 @@ public class TaskService {
         }
         return tags;
     }
+
+    public List<TaskEntity> getCompletedTasks(){
+        return taskRepository.findByStatus(TaskStatus.TERMINEE);
+    }
+
+    public List<TaskEntity> getAllTasksNotCompleted(){
+        return taskRepository.findByStatusNot(TaskStatus.TERMINEE);
+    }
+
+    public List<TaskEntity> getTodaysTasks(){
+        return taskRepository.findByDueDateLessThanEqualAndStatusNot(LocalDate.now(ZoneId.of("Europe/Paris")),TaskStatus.TERMINEE);
+    }
+
+    public List<TaskEntity> getImportantTasks(){
+        List<Priority> priorities = List.of(Priority.CRITIQUE, Priority.HAUTE);
+        return taskRepository.findByPriorityInAndStatusNot(priorities, TaskStatus.TERMINEE);
+    }
+
+    public TaskEntity getTask(Long id){
+        return taskRepository.findById(id).orElseThrow();
+    }
+
 }
