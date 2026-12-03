@@ -148,6 +148,14 @@ public class TaskEntity {
         this.updatedAt = updatedAt;
     }
 
+    public Set<TagEntity> getTags() {
+        return tags;
+    }
+
+    public void setTags(Set<TagEntity> tags) {
+        this.tags = tags;
+    }
+    
     public TaskEntity() {
     }
 

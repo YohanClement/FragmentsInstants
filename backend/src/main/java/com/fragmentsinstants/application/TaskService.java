@@ -1,0 +1,117 @@
+package com.fragmentsinstants.application;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+
+import org.springframework.stereotype.Service;
+
+import com.fragmentsinstants.domain.Priority;
+import com.fragmentsinstants.domain.TaskStatus;
+import com.fragmentsinstants.infrastructure.persistence.TagEntity;
+import com.fragmentsinstants.infrastructure.persistence.TagRepository;
+import com.fragmentsinstants.infrastructure.persistence.TaskEntity;
+import com.fragmentsinstants.infrastructure.persistence.TaskRepository;
+
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional
+public class TaskService {
+    private final TaskRepository taskRepository;
+    private final TagRepository tagRepository;
+
+    public TaskService(TaskRepository taskRepository, TagRepository tagRepository){
+        this.taskRepository = taskRepository;
+        this.tagRepository = tagRepository;
+    }
+
+    public TaskEntity createTask(String title, Priority priority, String description, Integer estimatedMinutes, LocalDate dueDate, Set<Long> tagIds){
+        if(title == null || title.isBlank()) {
+            throw new BusinessRuleException("La tâche n'a pas de titre"); 
+        }
+        TaskEntity task = new TaskEntity(title);
+        if (priority != null) task.setPriority(priority);
+        task.setDescription(description);
+        task.setEstimatedMinutes(estimatedMinutes);
+        task.setDueDate(dueDate);
+        task.setTags(resolveTags(tagIds));
+        return taskRepository.save(task);
+    }
+
+    public TaskEntity updateTask(Long id, String title, Priority priority, String description, Integer estimatedMinutes, LocalDate dueDate, Set<Long> tagIds){
+        TaskEntity task = taskRepository.findById(id).orElseThrow();       
+        if(title == null || title.isBlank()) {
+            throw new BusinessRuleException("La tâche n'a pas de titre"); 
+        }
+        task.setTitle(title);
+        if(priority != null) task.setPriority(priority);
+        task.setDescription(description);
+        task.setEstimatedMinutes(estimatedMinutes);
+        task.setDueDate(dueDate);
+        task.setTags(resolveTags(tagIds));
+        return task;
+    }
+
+    public void deleteTask(Long id){
+        TaskEntity task = taskRepository.findById(id).orElseThrow();
+        taskRepository.delete(task);
+    }
+
+    public TaskEntity completeTask(Long id){
+        TaskEntity task = taskRepository.findById(id).orElseThrow();
+        if(task.getStatus() == TaskStatus.TERMINEE) {
+            return  task;
+        } else{ 
+            task.setCompletedAt(Instant.now()); 
+            task.setStatus(TaskStatus.TERMINEE);
+            return task;
+        }
+    }
+
+    public TaskEntity reopenTask(Long id){
+        TaskEntity task = taskRepository.findById(id).orElseThrow();
+        TaskStatus status = task.getStatus();
+        if (status == TaskStatus.TERMINEE) { 
+            task.setStatus(TaskStatus.ACTIVE);
+            task.setCompletedAt(null);
+        }
+        return task;
+    }
+
+    public TaskEntity pauseTask(Long id){
+        TaskEntity task = taskRepository.findById(id).orElseThrow();
+        TaskStatus status = task.getStatus();
+        if (status != TaskStatus.TERMINEE) { 
+            task.setStatus(TaskStatus.EN_PAUSE); 
+        }else{ 
+            throw new BusinessRuleException("Tâche déjà terminée");
+        }
+        return task;
+    }
+
+    public TaskEntity resumeTask(Long id){
+        TaskEntity task = taskRepository.findById(id).orElseThrow();
+        TaskStatus status = task.getStatus();
+        if (status != TaskStatus.TERMINEE) { 
+            task.setStatus(TaskStatus.ACTIVE); 
+        }else{ 
+            throw new BusinessRuleException("Tâche déjà terminée");
+        }
+        return task;
+    }
+    
+    private Set<TagEntity> resolveTags(Set<Long> tagIds){
+        Set<TagEntity> tags = new HashSet<>();
+        if(tagIds != null){
+            tags.addAll(tagRepository.findAllById(tagIds));
+        }
+        if (tags.isEmpty()){
+            tags.add(tagRepository.findByNameIgnoreCase("Autre").orElseThrow());
+        } else if (tags.size() > 1) {
+            tags.removeIf(tag -> tag.getName().equals("Autre"));
+        }
+        return tags;
+    }
+}

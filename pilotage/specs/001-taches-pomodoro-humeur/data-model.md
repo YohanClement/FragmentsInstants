@@ -69,6 +69,13 @@ EN_PAUSE --complete--> TERMINEE (completedAt = now)
 TERMINEE --reopen--> ACTIVE (completedAt = null, time spent unchanged — FR-032)
 ```
 
+**Other cases** (user decision, 2026-12-03):
+
+- `complete` on a `TERMINEE` task: ignored, the first `completedAt` is kept.
+- `reopen` on a task that is not `TERMINEE`: ignored, the task is unchanged.
+- `pause` or `resume` on a `TERMINEE` task: rejected as `422 REGLE_METIER_VIOLEE`, with a kind
+  message.
+
 ## PomodoroSession
 
 Represents one Pomodoro timer run, submitted by the front end only once it has ended
