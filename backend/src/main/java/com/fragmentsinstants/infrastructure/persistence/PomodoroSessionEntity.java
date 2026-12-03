@@ -111,21 +111,16 @@ public class PomodoroSessionEntity {
     public PomodoroSessionEntity() {
     }
 
+    public Integer getActualDurationSeconds() {
+        return actualDurationSeconds;
+    }
+
     public PomodoroSessionEntity(Mode mode, Instant startedAt, Instant endedAt, Integer actualDurationSeconds,
-            CompletionStatus completionStatus) {
+        CompletionStatus completionStatus) {
         this.mode = mode;
         this.startedAt = startedAt;
         this.endedAt = endedAt;
         this.actualDurationSeconds = actualDurationSeconds;
         this.completionStatus = completionStatus;
     }
-
-    public Integer getActualDurationSeconds() {
-        return actualDurationSeconds;
-    }
-
-    public void setActualDurationSeconds(Integer actualDurationSeconds) {
-        this.actualDurationSeconds = actualDurationSeconds;
-    }
-    
 }

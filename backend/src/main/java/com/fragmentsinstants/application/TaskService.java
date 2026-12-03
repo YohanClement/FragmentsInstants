@@ -10,7 +10,10 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 
 import com.fragmentsinstants.domain.Priority;
+import com.fragmentsinstants.domain.RemainingTime;
 import com.fragmentsinstants.domain.TaskStatus;
+import com.fragmentsinstants.infrastructure.persistence.PomodoroSessionEntity;
+import com.fragmentsinstants.infrastructure.persistence.PomodoroSessionRepository;
 import com.fragmentsinstants.infrastructure.persistence.TagEntity;
 import com.fragmentsinstants.infrastructure.persistence.TagRepository;
 import com.fragmentsinstants.infrastructure.persistence.TaskEntity;
@@ -23,10 +26,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class TaskService {
     private final TaskRepository taskRepository;
     private final TagRepository tagRepository;
+    private final PomodoroSessionRepository pomodoroRepository;
 
-    public TaskService(TaskRepository taskRepository, TagRepository tagRepository){
+    public TaskService(TaskRepository taskRepository, TagRepository tagRepository, PomodoroSessionRepository pomodoroSessionRepository){
         this.taskRepository = taskRepository;
         this.tagRepository = tagRepository;
+        this.pomodoroRepository = pomodoroSessionRepository;
     }
 
     public TaskEntity createTask(String title, Priority priority, String description, Integer estimatedMinutes, LocalDate dueDate, Set<Long> tagIds){
@@ -136,6 +141,31 @@ public class TaskService {
 
     public TaskEntity getTask(Long id){
         return taskRepository.findById(id).orElseThrow();
+    }
+
+    public Integer getRealMinutes(TaskEntity task){
+        Integer realTime = 0;
+        for(PomodoroSessionEntity pomodoro : pomodoroRepository.findByTask(task)){
+            realTime += pomodoro.getActualDurationSeconds(); 
+        };
+        realTime = realTime /60 ;
+        return realTime;
+    }
+
+    public Integer getRemainingMinutes(TaskEntity task){
+        return RemainingTime.computeRemaining(task.getEstimatedMinutes(), getRealMinutes(task));
+    }
+
+    public List<TaskEntity> getPlannedTodayTasks(){
+        List<TaskEntity> tasks = getTodaysTasks();
+        ZoneId paris = ZoneId.of("Europe/Paris");
+        LocalDate day = LocalDate.now(paris);
+
+        Instant start = day.atStartOfDay(paris).toInstant();              // début du jour
+        Instant end = day.plusDays(1).atStartOfDay(paris).toInstant();    // début du jour suivant
+        tasks.addAll(taskRepository.findByCompletedAtBetween(start, end));
+        return tasks;
+
     }
 
 }
