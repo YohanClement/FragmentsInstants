@@ -19,3 +19,6 @@ springdoc:
 fragments-instants:
   cors: 
     origine-frontend: http://localhost:4200
+server:
+  servlet:
+    context-path: /api
