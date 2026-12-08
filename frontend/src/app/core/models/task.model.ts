@@ -16,8 +16,8 @@ export interface Task {
   createdAt: string;
   updatedAt: string;
   tags: Tag[];
-  realTimeMinutes: number;
-  remainingTimeMinutes: number;
+  realMinutes: number;
+  remainingMinutes: number;
 }
 
 export interface TaskRequest {
