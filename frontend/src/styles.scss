@@ -30,3 +30,16 @@ a {
 :focus-visible {
   outline: 2px solid var(--color-focus);
 }
+
+button {
+  background: var(--color-vert-foret);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background: var(--color-surface);
+}

@@ -1,1 +1,13 @@
-<p>task-list works!</p>
+
+<h1>Liste des tâches</h1>
+<button type="button" [attr.aria-pressed]="filter() === 'all'" (click)="selectFilter('all')">Toutes</button>
+<button type="button" [attr.aria-pressed]="filter() === 'today'" (click)="selectFilter('today')">Aujourd'hui</button>
+<button type="button" [attr.aria-pressed]="filter() === 'important'" (click)="selectFilter('important')">Importantes</button>
+<button type="button" [attr.aria-pressed]="filter() === 'completed'" (click)="selectFilter('completed')">Terminées</button>
+<ul>
+  @for (task of tasks(); track task.id) {
+    <li>{{ task.title }}</li>
+  } @empty {
+    <li>Aucune tâche pour le moment.</li>
+  }
+</ul>
