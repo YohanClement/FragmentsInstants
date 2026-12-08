@@ -4,6 +4,8 @@ export type TaskStatus = 'ACTIVE' | 'EN_PAUSE' | 'TERMINEE';
 
 export type TaskPriority = 'BASSE' | 'NORMALE' | 'HAUTE' | 'CRITIQUE';
 
+export type TaskFilter = 'all' | 'today' | 'important' | 'completed';
+
 export interface Task {
   id: number;
   title: string;
