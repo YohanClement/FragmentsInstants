@@ -127,7 +127,7 @@ shared frontend scaffolding every user story builds on.
 
 ### Implementation for User Story 8
 
-- [ ] T042 [US8] Implement `SettingsService` in `backend/src/main/java/com/fragmentsinstants/application/SettingsService.java` (get-or-create the single row, partial update with `> 0` validation raising `BusinessRuleException`).
+- [X] T042 [US8] Implement `SettingsService` in `backend/src/main/java/com/fragmentsinstants/application/SettingsService.java` (get-or-create the single row, partial update with `> 0` validation raising `BusinessRuleException`).
 - [ ] T043 [US8] Implement `SettingsDto` + `SettingsController` (`GET`/`PUT /settings`) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/SettingsController.java`.
 - [ ] T044 [P] [US8] Implement the `SettingsApi` Angular service in `frontend/src/app/core/services/settings-api.ts`.
 - [ ] T045 [US8] Implement the settings screen in `frontend/src/app/features/settings/settings-page/` (`settings-page.ts`/`.html`/`.scss`): the three Pomodoro durations, the long-break threshold, the four priority coefficients, and the sound-notifications toggle.
