@@ -1,14 +1,19 @@
 
 <h1>Liste des tâches</h1>
+<p role="status">{{ message() }}</p> 
 <a routerLink="/tasks/new">Nouvelle tâche</a>
 <button type="button" [attr.aria-pressed]="filter() === 'all'" (click)="selectFilter('all')">Toutes</button>
 <button type="button" [attr.aria-pressed]="filter() === 'today'" (click)="selectFilter('today')">Aujourd'hui</button>
 <button type="button" [attr.aria-pressed]="filter() === 'important'" (click)="selectFilter('important')">Importantes</button>
 <button type="button" [attr.aria-pressed]="filter() === 'completed'" (click)="selectFilter('completed')">Terminées</button>
+
 <ul>
   @for (task of tasks(); track task.id) {
-    <li>{{ task.title }}
-      <a [routerLink]="['/tasks', task.id, 'edit']">Modifier</a>
+    <li>
+      <app-task-item [task]="task" 
+        (taskOutput)="changeTaskStatus($event)"  
+        (askDeleteTask)="suppression($event)">
+      </app-task-item>
     </li>
   } @empty {
     <li>Aucune tâche pour le moment.</li>

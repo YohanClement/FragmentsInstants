@@ -6,6 +6,8 @@ export type TaskPriority = 'BASSE' | 'NORMALE' | 'HAUTE' | 'CRITIQUE';
 
 export type TaskFilter = 'all' | 'today' | 'important' | 'completed';
 
+export type TaskAction = 'complete' | 'reopen' | 'pause' | 'resume';
+
 export interface Task {
   id: number;
   title: string;
