@@ -80,7 +80,7 @@ T025/T027 contract tests.
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/settings` | Fetch the single settings row (creates the default row on first read if absent). |
+| GET | `/settings` | Fetch the single settings row (`id = 1`, seeded with the defaults by migration `V3`; the application never creates it). |
 | PUT | `/settings` | Update any subset of settings fields (FR-025); subsequent Pomodoros/calculations use the new values immediately (FR-026, Acceptance Scenarios of US8). |
 
 ## Error shape
