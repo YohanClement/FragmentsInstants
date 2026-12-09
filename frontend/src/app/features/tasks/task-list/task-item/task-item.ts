@@ -1,0 +1,34 @@
+import { Component, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Task, TaskAction, TaskStatus } from '../../../../core/models/task.model';
+
+@Component({
+  imports: [RouterLink],
+  selector: 'app-task-item',
+  styleUrl: './task-item.scss',
+  templateUrl: './task-item.html',
+})
+export class TaskItem {
+  task = input.required<Task>();
+  askDeleteTask = output<number>();
+  taskOutput = output<{action: TaskAction, taskId: number, taskTitle: string, taskStatus: TaskStatus}>();
+  
+  protected outputTask(action : TaskAction){
+    this.taskOutput.emit({action, taskId: this.task().id, taskTitle: this.task().title, taskStatus: this.task().status});
+  }
+  protected toDelete = signal(false);
+
+  protected askDeletion(){
+    this.toDelete.set(true);
+  }
+
+  protected cancelDeletion(){
+    this.toDelete.set(false);
+  }
+
+  protected confirmDeletion() {
+    this.askDeleteTask.emit(this.task().id);
+    this.toDelete.set(false);
+  }
+
+}

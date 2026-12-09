@@ -1,0 +1,27 @@
+<h1>Nouvelle Tâche</h1>
+
+<form (submit)="save($event)">
+  <label for="title">Titre</label>
+  <input id="title" type="text" [formField]="taskForm.title" />
+  <label for="description">Description</label>
+    <textarea id="description" [formField]="taskForm.description"></textarea>
+
+    <label for="priority">Priorité</label>
+    <select id="priority" [formField]="taskForm.priority">
+        <option value="BASSE">Basse</option>
+        <option value="NORMALE">Normale</option>  
+        <option value="HAUTE">Haute</option>
+        <option value="CRITIQUE">Critique</option>
+    </select>
+    <label for="estimatedMinutes">Temps estimé (minutes)</label>
+    <input id="estimatedMinutes" type="number" [formField]="taskForm.estimatedMinutes" />
+
+    <label for="dueDate">Echéance</label>
+    <input id="dueDate" type="date" [formField]="taskForm.dueDate" />
+    <label for="tags">Etiquette</label>
+    <select id="tags" multiple disabled>
+        <option>La séléction des tags est pour tout bientôt</option>
+    </select>
+
+  <button type="submit">Enregistrer</button>
+</form>

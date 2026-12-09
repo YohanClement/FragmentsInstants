@@ -1,0 +1,20 @@
+.task {
+  display: flex;                          // titre et actions côte à côte
+  align-items: center;                    // alignés verticalement
+  justify-content: space-between;         // titre à gauche, actions à droite
+  gap: 1rem;                              // espace entre les deux
+  padding: 0.75rem 1rem;
+  background: var(--color-surface);       // jeton de rôle, pas une couleur de palette
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.task-nom{
+  
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;                            // espace entre les boutons
+  flex-wrap: wrap;                        // les boutons passent à la ligne si l'écran est étroit
+}
