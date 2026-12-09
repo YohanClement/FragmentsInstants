@@ -1,6 +1,5 @@
 package com.fragmentsinstants.infrastructure.web;
 
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -14,7 +13,6 @@ import com.fragmentsinstants.infrastructure.web.dto.SettingsDto.SettingsResponse
 
 
 @RestController
-@Transactional
 @RequestMapping ("/settings")
 public class SettingsController {
     private final SettingsService settingsService;
@@ -29,7 +27,7 @@ public class SettingsController {
     }
 
     @PutMapping
-    public SettingsResponse updatePreferences(@RequestBody SettingsRequest request) {
+    public SettingsResponse updateSettings(@RequestBody SettingsRequest request) {
         UpdatedSettings changements = new UpdatedSettings(
                 request.focusDurationMinutes(),
                 request.shortBreakDurationMinutes(),  
