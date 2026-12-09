@@ -61,13 +61,13 @@ public class SettingsService {
 
     private void verifierPositif(Integer valeur, String nom) {
         if (valeur != null && valeur <= 0) {
-            throw new BusinessRuleException("Merci de choisir une valeur supérieure à zéro pour " + nom);
+            throw new BusinessRuleException("Merci de choisir une valeur supérieure à zéro pour " + nom + '.');
         }
     }
 
     private void verifierPositif(BigDecimal valeur, String nom) {
         if (valeur != null && valeur.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new BusinessRuleException("Merci de choisir une valeur supérieure à zéro pour " + nom);
+            throw new BusinessRuleException("Merci de choisir une valeur supérieure à zéro pour " + nom + '.');
         }
     }
 }
