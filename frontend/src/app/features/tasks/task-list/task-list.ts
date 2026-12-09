@@ -1,9 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { TasksApi } from '../../../core/services/tasks-api';
 import { Task, TaskFilter } from '../../../core/models/task.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-task-list',
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
