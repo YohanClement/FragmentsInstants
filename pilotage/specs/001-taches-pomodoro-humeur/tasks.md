@@ -109,7 +109,7 @@ shared frontend scaffolding every user story builds on.
 - [X] T037 [US1] Implement the task list component in `frontend/src/app/features/tasks/task-list/` (`task-list.ts`/`.html`/`.scss`) with the four filter tabs (Toutes/Aujourd'hui/Importantes/Terminées).
 - [X] T038 [US1] Implement the task form component in `frontend/src/app/features/tasks/task-form/` (`task-form.ts`/`.html`/`.scss`) for create/edit: title (required), description, tags (placeholder multi-select until T065 wires the live list), `estimatedMinutes`, priority, `dueDate`.
 - [x] T039 [US1] Wire per-task actions (complete/reopen/pause/resume/delete) into the task list, rendering overdue-but-active tasks with no alert styling or red accent (Bienveillance, FR-006) — `frontend/src/app/features/tasks/task-list/task-item/` (`task-item.ts`/`.html`/`.scss`).
-- [ ] T040 [P] [US1] Angular component test for the task list's filter behavior (critical screen) in `frontend/src/app/features/tasks/task-list/task-list.spec.ts` (Vitest + `TestBed`), covering the four filters and the "completed hidden by default" rule.
+- [X] T040 [P] [US1] Angular component test for the task list's filter behavior (critical screen) in `frontend/src/app/features/tasks/task-list/task-list.spec.ts` (Vitest + `TestBed`), covering the four filters and the "completed hidden by default" rule.
 
 **Checkpoint**: User Story 1 is fully functional and independently testable (quickstart.md scenario 1).
 
