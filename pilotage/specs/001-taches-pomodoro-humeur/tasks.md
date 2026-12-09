@@ -123,7 +123,7 @@ shared frontend scaffolding every user story builds on.
 
 ### Tests for User Story 8 ⚠️
 
-- [ ] T041 [P] [US8] Contract tests for `GET`/`PUT /settings` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/SettingsControllerTest.java`: `GET` returns the FR-009/FR-026 defaults on first read; `PUT` with a partial body updates only the given fields (FR-025); `PUT` with a non-positive duration or coefficient is rejected as `422 REGLE_METIER_VIOLEE`.
+- [X] T041 [P] [US8] Contract tests for `GET`/`PUT /settings` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/SettingsControllerTest.java`: `GET` returns the FR-009/FR-026 defaults on first read; `PUT` with a partial body updates only the given fields (FR-025); `PUT` with a non-positive duration or coefficient is rejected as `422 REGLE_METIER_VIOLEE`.
 
 ### Implementation for User Story 8
 
