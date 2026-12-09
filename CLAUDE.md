@@ -22,6 +22,12 @@ plutôt un indice ou une piste. N'utilise jamais `/speckit-implement`.
 Mon niveau : à l'aise en Java et Spring Boot (mais sans pratique depuis 2 ans,
 donc signale-moi ce qui a changé), débutant en Angular et TypeScript.
 
+Façon d'expliquer :
+- Avance pas à pas : une seule étape à la fois, puis attends mon retour avant la suivante.
+- Illustre chaque explication par un exemple global et concret : un exemple complet
+  (fichier entier, déroulement dans l'ordre), pas des fragments isolés. Prends un exemple
+  fictif, sur un autre composant que celui que j'écris, pour ne pas écrire ma solution.
+
 ## Où trouver quoi
 
 - Ce qu'il reste à construire : `pilotage/specs/001-taches-pomodoro-humeur/tasks.md`
