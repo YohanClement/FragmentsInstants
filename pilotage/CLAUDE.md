@@ -115,7 +115,33 @@ It checks: context loads, 8 tags with `Autre` protected, 1 settings row with the
 (`BigDecimal` compared with `isEqualByComparingTo`, never `isEqualTo`). Before T024 the generated
 `contextLoads()` ran Flyway against the real `data/fragments-instants.db`; no test uses it anymore.
 Full backend suite: 24 tests pass. **Phase 2 (Foundational) is complete.**
-**Resume at T025 (Phase 3, US1: `TaskControllerTest` contract tests, written before the controller)**.
+**Phase 3 (US1, tasks, T025–T040) and Phase 4 (US8, settings, T041–T045) are complete** (2026-12-12),
+both merged into `master` with a `--no-ff` merge commit per user story ("US1 : …", "US8 : …");
+daily work stays on `dev`. Details of what each task built: see `git log` (one commit per task).
+Frontend conventions set during these phases:
+- Services in `core/services/` (`TasksApi`, `SettingsApi`): `@Service()`, `inject(HttpClient)`,
+  URL from `environment.apiBaseUrl`, explicit `Observable<…>` return types.
+- Forms use Signal Forms (`@angular/forms/signals`): `signal<Model>(initial)` + `form(signal, rules)`
+  + `[formField]` + `FormField` in `imports`. Rules (`required`, `min` with `{ message }`) live in
+  the `.ts`; never `min`/`required` attributes in the HTML (error NG8022). Put `novalidate` on
+  `<form>`: Angular copies `min` onto the native input, and without `novalidate` the browser's own
+  validation blocks the `submit` event, so the component's method and kind messages never run.
+  `min` is inclusive, and must match the input's `step` (the browser counts steps from `min`).
+- Errors shown under a field only when `touched() && invalid()`, in `<p class="field-hint">`
+  (global style, token `--color-hint` = doré ancien, no red); form-level messages in an always-present
+  `<p role="status">` (class `status-message`, emptied with `:empty`).
+- Component tests replace the whole API service with a fake (`{ provide: XApi, useValue: fake }`,
+  `vi.fn().mockReturnValue(of(...))`, see `task-list.spec.ts`); a component that calls the real
+  `HttpClient` in a test makes a real request (`ECONNREFUSED` "Unhandled Errors" in Vitest).
+- Pitfall met: the editor's auto-import added `import { error } from 'console'` when typing the
+  `error:` key of `subscribe({ next, error })`; `ng build` passed, `ng test` failed (TS2591).
+- `SETTINGS_DEFAULT` (`settings.model.ts`) feeds the settings form and its "Revenir aux valeurs par
+  défaut" button (user addition, noted in tasks.md T045); it must stay equal to `V3`.
+- Prettier was run on the whole front (commit "Prettier sur le front"): 2-space indent everywhere.
+Polish deliberately left for later is tracked in `specs/001-taches-pomodoro-humeur/deferred-work.md`
+(checkboxes; closed items are checked with date and commit, never deleted).
+**Resume at T046 (Phase 5, US2: `FocusTimeTotalTest` domain unit tests, written before the
+formula)**.
 
 Open points to revisit (not blockers):
 - `PomodoroSessionEntity` (T009): FR-012 says `actualDurationSeconds` must be server-computed with
