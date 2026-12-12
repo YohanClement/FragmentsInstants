@@ -93,7 +93,7 @@ describe('TaskList', () => {
     await fixture.whenStable();
 
     // Avant le clic : un seul appel, celui du démarrage
-    expect(fauxTasksApi.list).toHaveBeenCalledTimes(1)
+    expect(fauxTasksApi.list).toHaveBeenCalledTimes(1);
 
     // 2. On retrouve tous les boutons, puis celui dont le texte est dans le each
     const boutons: HTMLButtonElement[] = Array.from(
