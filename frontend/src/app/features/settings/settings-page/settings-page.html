@@ -1,1 +1,153 @@
-<p>settings-page works!</p>
+<h1>Paramétrage</h1>
+
+<form (submit)="saveSettings($event)" novalidate>
+  <button type="button" (click)="resetToDefaults()">Revenir aux valeurs par défaut</button>
+  <p role="status" class="status-message">{{ message() }}</p>
+  <fieldset>
+    <legend>Cycle Pomodoro</legend>
+
+    <div class="field">
+      <label for="focusDurationMinutes">Période de concentration (min)</label>
+      <input
+        id="focusDurationMinutes"
+        type="number"
+        [formField]="settingsForm.focusDurationMinutes"
+      />
+      @if (
+        settingsForm.focusDurationMinutes().touched() &&
+        settingsForm.focusDurationMinutes().invalid()
+      ) {
+        <p class="field-hint">{{ settingsForm.focusDurationMinutes().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="shortBreakDurationMinutes">Pause courte (min)</label>
+      <input
+        id="shortBreakDurationMinutes"
+        type="number"
+        [formField]="settingsForm.shortBreakDurationMinutes"
+      />
+      @if (
+        settingsForm.shortBreakDurationMinutes().touched() &&
+        settingsForm.shortBreakDurationMinutes().invalid()
+      ) {
+        <p class="field-hint">{{ settingsForm.shortBreakDurationMinutes().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="longBreakDurationMinutes">Pause longue (min)</label>
+      <input
+        id="longBreakDurationMinutes"
+        type="number"
+        [formField]="settingsForm.longBreakDurationMinutes"
+      />
+      @if (
+        settingsForm.longBreakDurationMinutes().touched() &&
+        settingsForm.longBreakDurationMinutes().invalid()
+      ) {
+        <p class="field-hint">{{ settingsForm.longBreakDurationMinutes().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="pomodorosBeforeLongBreak">Nombre de pomodoros avant une pause longue</label>
+      <input
+        id="pomodorosBeforeLongBreak"
+        type="number"
+        [formField]="settingsForm.pomodorosBeforeLongBreak"
+      />
+      @if (
+        settingsForm.pomodorosBeforeLongBreak().touched() &&
+        settingsForm.pomodorosBeforeLongBreak().invalid()
+      ) {
+        <p class="field-hint">{{ settingsForm.pomodorosBeforeLongBreak().errors()[0].message }}</p>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Coefficients de priorité</legend>
+
+    <div class="field">
+      <label for="priorityCoefficientLow">Priorité <strong>Basse</strong></label>
+      <input
+        id="priorityCoefficientLow"
+        type="number"
+        step="0.05"
+        [formField]="settingsForm.priorityCoefficientLow"
+      />
+      @if (
+        settingsForm.priorityCoefficientLow().touched() &&
+        settingsForm.priorityCoefficientLow().invalid()
+      ) {
+        <p class="field-hint">{{ settingsForm.priorityCoefficientLow().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="priorityCoefficientNormal">Priorité <strong>Normale</strong></label>
+      <input
+        id="priorityCoefficientNormal"
+        type="number"
+        step="0.05"
+        [formField]="settingsForm.priorityCoefficientNormal"
+      />
+      @if (
+        settingsForm.priorityCoefficientNormal().touched() &&
+        settingsForm.priorityCoefficientNormal().invalid()
+      ) {
+        <p class="field-hint">{{ settingsForm.priorityCoefficientNormal().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="priorityCoefficientHigh">Priorité <strong>Haute</strong></label>
+      <input
+        id="priorityCoefficientHigh"
+        type="number"
+        step="0.05"
+        [formField]="settingsForm.priorityCoefficientHigh"
+      />
+      @if (
+        settingsForm.priorityCoefficientHigh().touched() &&
+        settingsForm.priorityCoefficientHigh().invalid()
+      ) {
+        <p class="field-hint">{{ settingsForm.priorityCoefficientHigh().errors()[0].message }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="priorityCoefficientCritical">Priorité <strong>Critique</strong></label>
+      <input
+        id="priorityCoefficientCritical"
+        type="number"
+        step="0.05"
+        [formField]="settingsForm.priorityCoefficientCritical"
+      />
+      @if (
+        settingsForm.priorityCoefficientCritical().touched() &&
+        settingsForm.priorityCoefficientCritical().invalid()
+      ) {
+        <p class="field-hint">
+          {{ settingsForm.priorityCoefficientCritical().errors()[0].message }}
+        </p>
+      }
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Notifications</legend>
+
+    <div class="checkbox-field">
+      <input
+        id="soundNotificationsEnabled"
+        type="checkbox"
+        [formField]="settingsForm.soundNotificationsEnabled"
+      />
+      <label for="soundNotificationsEnabled">Jouer une notification</label>
+    </div>
+  </fieldset>
+  <button type="submit">Enregistrer</button>
+</form>
