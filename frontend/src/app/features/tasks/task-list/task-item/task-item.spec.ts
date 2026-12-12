@@ -13,23 +13,21 @@ describe('TaskItem', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(TaskItem);
-    fixture.componentRef.setInput(
-      'task', {
-        id: 1,
-        title: 'mytask', 
-        description: null, 
-        estimatedMinutes: null, 
-        priority: 'NORMALE', 
-        dueDate: null, 
-        status: 'ACTIVE',
-        completedAt: null, 
-        createdAt: '2026-12-01T10:00:00Z', 
-        updatedAt: '2026-12-01T10:00:00Z', 
-        tags: [],
-        realMinutes: 0, 
-        remainingMinutes: 0
-      }
-  );
+    fixture.componentRef.setInput('task', {
+      id: 1,
+      title: 'mytask',
+      description: null,
+      estimatedMinutes: null,
+      priority: 'NORMALE',
+      dueDate: null,
+      status: 'ACTIVE',
+      completedAt: null,
+      createdAt: '2026-12-01T10:00:00Z',
+      updatedAt: '2026-12-01T10:00:00Z',
+      tags: [],
+      realMinutes: 0,
+      remainingMinutes: 0,
+    });
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

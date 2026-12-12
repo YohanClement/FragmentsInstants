@@ -41,16 +41,15 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/settings/settings-page/settings-page').then((m) => m.SettingsPage),
   },
-   {
+  {
     path: 'tasks/new',
     title: 'Nouvelle Tâche',
-    loadComponent: () =>
-      import('./features/tasks/task-form/task-form').then((m) => m.TaskForm),
-  },   {
+    loadComponent: () => import('./features/tasks/task-form/task-form').then((m) => m.TaskForm),
+  },
+  {
     path: 'tasks/:id/edit',
     title: 'Modifier la tâche',
-    loadComponent: () =>
-      import('./features/tasks/task-form/task-form').then((m) => m.TaskForm),
+    loadComponent: () => import('./features/tasks/task-form/task-form').then((m) => m.TaskForm),
   },
   { path: '**', redirectTo: 'tasks' },
 ];

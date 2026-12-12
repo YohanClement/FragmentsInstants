@@ -123,14 +123,14 @@ shared frontend scaffolding every user story builds on.
 
 ### Tests for User Story 8 ⚠️
 
-- [ ] T041 [P] [US8] Contract tests for `GET`/`PUT /settings` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/SettingsControllerTest.java`: `GET` returns the FR-009/FR-026 defaults on first read; `PUT` with a partial body updates only the given fields (FR-025); `PUT` with a non-positive duration or coefficient is rejected as `422 REGLE_METIER_VIOLEE`.
+- [X] T041 [P] [US8] Contract tests for `GET`/`PUT /settings` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/SettingsControllerTest.java`: `GET` returns the FR-009/FR-026 defaults on first read; `PUT` with a partial body updates only the given fields (FR-025); `PUT` with a non-positive duration or coefficient is rejected as `422 REGLE_METIER_VIOLEE`.
 
 ### Implementation for User Story 8
 
-- [ ] T042 [US8] Implement `SettingsService` in `backend/src/main/java/com/fragmentsinstants/application/SettingsService.java` (get-or-create the single row, partial update with `> 0` validation raising `BusinessRuleException`).
-- [ ] T043 [US8] Implement `SettingsDto` + `SettingsController` (`GET`/`PUT /settings`) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/SettingsController.java`.
-- [ ] T044 [P] [US8] Implement the `SettingsApi` Angular service in `frontend/src/app/core/services/settings-api.ts`.
-- [ ] T045 [US8] Implement the settings screen in `frontend/src/app/features/settings/settings-page/` (`settings-page.ts`/`.html`/`.scss`): the three Pomodoro durations, the long-break threshold, the four priority coefficients, and the sound-notifications toggle.
+- [X] T042 [US8] Implement `SettingsService` in `backend/src/main/java/com/fragmentsinstants/application/SettingsService.java` (read the single row `id = 1` seeded by `V3` with `findById(1L).orElseThrow()` — the application never creates it; partial update with `> 0` validation raising `BusinessRuleException`).
+- [X] T043 [US8] Implement `SettingsDto` + `SettingsController` (`GET`/`PUT /settings`) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/SettingsController.java`.
+- [x] T044 [P] [US8] Implement the `SettingsApi` Angular service in `frontend/src/app/core/services/settings-api.ts`.
+- [x] T045 [US8] Implement the settings screen in `frontend/src/app/features/settings/settings-page/` (`settings-page.ts`/`.html`/`.scss`): the three Pomodoro durations, the long-break threshold, the four priority coefficients, and the sound-notifications toggle. Addition (user decision 2026-12-12, not in spec): a "Revenir aux valeurs par défaut" button that puts the front `SETTINGS_DEFAULT` values (must stay equal to `V3__seed_default_settings.sql`) back into the form without saving; the user then clicks "Enregistrer". Leftover polish: see `deferred-work.md`.
 
 **Checkpoint**: Settings are configurable end-to-end (quickstart.md scenario 8).
 

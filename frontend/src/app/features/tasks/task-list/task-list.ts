@@ -11,48 +11,58 @@ import { Observable } from 'rxjs';
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
 })
-
 export class TaskList {
   private readonly tasksApi = inject(TasksApi);
   protected readonly tasks = signal<Task[]>([]);
-  protected readonly filter = signal<TaskFilter>("all");
+  protected readonly filter = signal<TaskFilter>('all');
 
-  constructor() {this.selectFilter('all');}
+  constructor() {
+    this.selectFilter('all');
+  }
 
-  protected selectFilter(filter: TaskFilter){
+  protected selectFilter(filter: TaskFilter) {
     this.filter.set(filter);
-    this.tasksApi.list(filter).subscribe((tasks) => this.tasks.set(tasks))
+    this.tasksApi.list(filter).subscribe((fromServertasks) => this.tasks.set(fromServertasks));
   }
 
   protected message = signal('');
 
-  protected changeTaskStatus(fiche: {action: TaskAction; taskId: number, taskTitle: string} ){
+  protected changeTaskStatus(fiche: { action: TaskAction; taskId: number; taskTitle: string }) {
     let call: Observable<Task>;
     switch (fiche.action) {
-      case ('complete'):
+      case 'complete':
         call = this.tasksApi.complete(fiche.taskId);
-        break 
-      case ('resume'):
+        break;
+      case 'resume':
         call = this.tasksApi.resume(fiche.taskId);
-        break
-      case ('pause'):
-        call = this.tasksApi.pause(fiche.taskId );
-        break
-      case ('reopen'):
+        break;
+      case 'pause':
+        call = this.tasksApi.pause(fiche.taskId);
+        break;
+      case 'reopen':
         call = this.tasksApi.reopen(fiche.taskId);
-        break
+        break;
     }
 
     call.subscribe({
-      next: () => {this.selectFilter(this.filter());  this.message.set('')},
-      error: () => this.message.set('Un souci est survenu avec ' +  fiche.taskTitle + ', vous pouvez réessayer.'),
+      next: () => {
+        this.selectFilter(this.filter());
+        this.message.set('');
+      },
+      error: () =>
+        this.message.set(
+          'Un souci est survenu avec ' + fiche.taskTitle + ', vous pouvez réessayer.',
+        ),
     });
   }
 
   protected suppression(id: number) {
     this.tasksApi.delete(id).subscribe({
-      next: () => {this.selectFilter(this.filter());  this.message.set('')},
-      error: () => this.message.set('Un souci est survenu, vous pouvez réessayer.')
+      next: () => {
+        this.selectFilter(this.filter());
+        this.message.set('');
+      },
+      error: () => this.message.set('Un souci est survenu, vous pouvez réessayer.'),
     });
   }
 }

@@ -12,8 +12,14 @@
   --color-border: var(--color-dore-ancien);
   --color-link: var(--color-heliotrope);
   --color-focus: var(--color-dore-ancien);
+  --color-hint: var(--color-dore-ancien);
 
   color-scheme: dark;
+}
+
+h1 {
+  padding: auto;
+  text-align: center;
 }
 
 body {
@@ -42,4 +48,28 @@ button {
 
 button[aria-pressed='true'] {
   background: var(--color-surface);
+}
+
+.field-hint {
+  color: var(--color-hint);
+  font-weight: 600;
+  margin: 0;
+  padding: auto;
+  border-left: 3px solid var(--color-hint);
+  background: rgb(176 141 87 / 0.12); // doré ancien très transparent
+}
+
+.status-message {
+  font-weight: 600;
+  margin: 0;
+  padding: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-surface);
+}
+
+.status-message:empty {
+  padding: 0rem;
+  background: none;
+  border: none;
 }

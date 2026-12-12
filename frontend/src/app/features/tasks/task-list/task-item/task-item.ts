@@ -11,18 +11,28 @@ import { Task, TaskAction, TaskStatus } from '../../../../core/models/task.model
 export class TaskItem {
   task = input.required<Task>();
   askDeleteTask = output<number>();
-  taskOutput = output<{action: TaskAction, taskId: number, taskTitle: string, taskStatus: TaskStatus}>();
-  
-  protected outputTask(action : TaskAction){
-    this.taskOutput.emit({action, taskId: this.task().id, taskTitle: this.task().title, taskStatus: this.task().status});
+  taskOutput = output<{
+    action: TaskAction;
+    taskId: number;
+    taskTitle: string;
+    taskStatus: TaskStatus;
+  }>();
+
+  protected outputTask(action: TaskAction) {
+    this.taskOutput.emit({
+      action,
+      taskId: this.task().id,
+      taskTitle: this.task().title,
+      taskStatus: this.task().status,
+    });
   }
   protected toDelete = signal(false);
 
-  protected askDeletion(){
+  protected askDeletion() {
     this.toDelete.set(true);
   }
 
-  protected cancelDeletion(){
+  protected cancelDeletion() {
     this.toDelete.set(false);
   }
 
@@ -30,5 +40,4 @@ export class TaskItem {
     this.askDeleteTask.emit(this.task().id);
     this.toDelete.set(false);
   }
-
 }

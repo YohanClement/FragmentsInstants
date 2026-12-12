@@ -1,27 +1,27 @@
 <div class="task">
-    <span class="task-nom">{{ task().title }}</span>
-    <div class="task-actions">
-        @switch (task().status) {
-            @case ('TERMINEE') {
-                <button type="button" (click)="outputTask('reopen')">Rouvrir la tâche</button>
-            }
-            @case ('ACTIVE') {
-                <button type="button" (click)="outputTask('complete')">Terminer la tâche</button>
-                <button type="button" (click)="outputTask('pause')">Mettre en pause la tâche</button>
-            }
-            @case ('EN_PAUSE') {
-                <button type="button" (click)="outputTask('resume')">Reprendre la tâche</button>
-                <button type="button" (click)="outputTask('complete')">Terminer la tâche</button> 
-            }
-        }
+  <span class="task-nom">{{ task().title }}</span>
+  <div class="task-actions">
+    @switch (task().status) {
+      @case ('TERMINEE') {
+        <button type="button" (click)="outputTask('reopen')">Rouvrir la tâche</button>
+      }
+      @case ('ACTIVE') {
+        <button type="button" (click)="outputTask('complete')">Terminer la tâche</button>
+        <button type="button" (click)="outputTask('pause')">Mettre en pause la tâche</button>
+      }
+      @case ('EN_PAUSE') {
+        <button type="button" (click)="outputTask('resume')">Reprendre la tâche</button>
+        <button type="button" (click)="outputTask('complete')">Terminer la tâche</button>
+      }
+    }
 
-        <button type="button" [routerLink]="['/tasks', task().id, 'edit']">Modifier</button>
-        @if (toDelete()) {
-            <span>Supprimer cette tâche ?</span>
-            <button type="button" (click)="confirmDeletion()">Oui, supprimer</button>
-            <button type="button" (click)="cancelDeletion()">Garder</button>
-        } @else {
-            <button type="button" (click)="askDeletion()">Supprimer</button>
-        }
-    </div>
+    <button type="button" [routerLink]="['/tasks', task().id, 'edit']">Modifier</button>
+    @if (toDelete()) {
+      <span>Supprimer cette tâche ?</span>
+      <button type="button" (click)="confirmDeletion()">Oui, supprimer</button>
+      <button type="button" (click)="cancelDeletion()">Garder</button>
+    } @else {
+      <button type="button" (click)="askDeletion()">Supprimer</button>
+    }
+  </div>
 </div>

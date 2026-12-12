@@ -6,42 +6,42 @@ import { Observable } from 'rxjs';
 
 @Service()
 export class TasksApi {
-    private readonly http = inject(HttpClient);
-    private readonly url = `${environment.apiBaseUrl}/tasks`;
+  private readonly http = inject(HttpClient);
+  private readonly url = `${environment.apiBaseUrl}/tasks`;
 
-    list(filter: TaskFilter): Observable<Task[]> {
-        return this.http.get<Task[]>(this.url, { params: { filter } });
-    }
+  list(filter: TaskFilter): Observable<Task[]> {
+    return this.http.get<Task[]>(this.url, { params: { filter } });
+  }
 
-    get(id: number): Observable<Task> {
-        return this.http.get<Task>(`${this.url}/${id}`);
-    }
+  get(id: number): Observable<Task> {
+    return this.http.get<Task>(`${this.url}/${id}`);
+  }
 
-    create(request: TaskRequest): Observable<Task> {
-        return this.http.post<Task>(this.url, request);
-    }
+  create(request: TaskRequest): Observable<Task> {
+    return this.http.post<Task>(this.url, request);
+  }
 
-    update(id: number, request: TaskRequest): Observable<Task> {
-        return this.http.put<Task>(`${this.url}/${id}`, request);
-    }
+  update(id: number, request: TaskRequest): Observable<Task> {
+    return this.http.put<Task>(`${this.url}/${id}`, request);
+  }
 
-    delete(id: number): Observable<void> {
-        return this.http.delete<void>(`${this.url}/${id}`);
-    }
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`);
+  }
 
-    complete(id: number): Observable<Task> {
-        return this.http.post<Task>(`${this.url}/${id}/complete`, null);
-    }
+  complete(id: number): Observable<Task> {
+    return this.http.post<Task>(`${this.url}/${id}/complete`, null);
+  }
 
-    reopen(id: number): Observable<Task> {
-        return this.http.post<Task>(`${this.url}/${id}/reopen`, null);
-    }
+  reopen(id: number): Observable<Task> {
+    return this.http.post<Task>(`${this.url}/${id}/reopen`, null);
+  }
 
-    pause(id: number): Observable<Task> {
-        return this.http.post<Task>(`${this.url}/${id}/pause`, null);
-    }
-    
-    resume(id: number): Observable<Task> {
-        return this.http.post<Task>(`${this.url}/${id}/resume`, null);
-    }
+  pause(id: number): Observable<Task> {
+    return this.http.post<Task>(`${this.url}/${id}/pause`, null);
+  }
+
+  resume(id: number): Observable<Task> {
+    return this.http.post<Task>(`${this.url}/${id}/resume`, null);
+  }
 }
