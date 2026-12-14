@@ -151,7 +151,7 @@ shared frontend scaffolding every user story builds on.
 
 ### Implementation for User Story 2
 
-- [ ] T050 [US2] Implement the `FocusTimeTotal` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/FocusTimeTotal.java` to pass T046.
+- [x] T050 [US2] Implement the `FocusTimeTotal` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/FocusTimeTotal.java` to pass T046.
 - [ ] T051 [US2] Implement the `PomodoroDailyCount` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/PomodoroDailyCount.java` to pass T047.
 - [ ] T052 [US2] Implement the `PomodorosBeforeLongBreak` pure formula (returns `remaining` + `nextBreakType`) in `backend/src/main/java/com/fragmentsinstants/domain/PomodorosBeforeLongBreak.java` to pass T048.
 - [ ] T053 [US2] Implement `PomodoroSessionService` in `backend/src/main/java/com/fragmentsinstants/application/PomodoroSessionService.java`: persists a submitted session, always computing `actualDurationSeconds = endedAt - startedAt` server-side (FR-012) and deriving the session's calendar day from `startedAt` in `Europe/Paris` (plan.md Timezone).
