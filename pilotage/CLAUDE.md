@@ -140,8 +140,22 @@ Frontend conventions set during these phases:
 - Prettier was run on the whole front (commit "Prettier sur le front"): 2-space indent everywhere.
 Polish deliberately left for later is tracked in `specs/001-taches-pomodoro-humeur/deferred-work.md`
 (checkboxes; closed items are checked with date and commit, never deleted).
-**Resume at T046 (Phase 5, US2: `FocusTimeTotalTest` domain unit tests, written before the
-formula)**.
+**Phase 5 (US2) in progress (2026-12-15)**: T046–T052 done. The three formulas take domain types,
+never JPA entities: `SessionSummary(CompletionStatus status, Mode mode, int actualDurationSeconds)`
+is the input record shared by `FocusTimeTotal.sum(list)` (FOCUS with `>= 60` s, any status) and
+`PomodoroDailyCount.count(list)` (FOCUS + TERMINEE); `PomodorosBeforeLongBreak.remaining(count,
+threshold)` returns `RemainingPomodoro(int remaining, NextBreakType nextBreakType)`, with
+`NextBreakType { COURTE, LONGUE }` (not `Mode`, which also holds FOCUS). The future service maps
+entities to `SessionSummary`. 18 domain tests pass. T049 `PomodoroSessionControllerTest` (4 cases:
+duration 600 computed server-side, a client-sent `actualDurationSeconds: 42` ignored, with/without
+`taskId`, missing `completionStatus` → 400 and nothing stored) is red with 404 until T054.
+Testing lessons: Maven compiles all tests even with `-Dtest`, so one missing class blocks every
+run; VS Code's Eclipse compiler can leave stale classes in `target/` ("Unresolved compilation
+problem" at run time): use `./mvnw.cmd clean test …` when the output looks odd. Not yet checked:
+whether Jackson 3 (Boot 4) ignores the unknown `actualDurationSeconds` field or rejects it;
+T049's case 2 will tell once T054 exists.
+**Resume at T053 (`PomodoroSessionService`), starting with the `PomodoroSessionEntity` open point
+below (FR-012 setter).**
 
 Open points to revisit (not blockers):
 - `PomodoroSessionEntity` (T009): FR-012 says `actualDurationSeconds` must be server-computed with
