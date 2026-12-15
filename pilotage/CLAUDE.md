@@ -148,19 +148,41 @@ threshold)` returns `RemainingPomodoro(int remaining, NextBreakType nextBreakTyp
 `NextBreakType { COURTE, LONGUE }` (not `Mode`, which also holds FOCUS). The future service maps
 entities to `SessionSummary`. 18 domain tests pass. T049 `PomodoroSessionControllerTest` (4 cases:
 duration 600 computed server-side, a client-sent `actualDurationSeconds: 42` ignored, with/without
-`taskId`, missing `completionStatus` → 400 and nothing stored) is red with 404 until T054.
+`taskId`, missing `completionStatus` → 400 and nothing stored) is green since T054.
 Testing lessons: Maven compiles all tests even with `-Dtest`, so one missing class blocks every
 run; VS Code's Eclipse compiler can leave stale classes in `target/` ("Unresolved compilation
-problem" at run time): use `./mvnw.cmd clean test …` when the output looks odd. Not yet checked:
-whether Jackson 3 (Boot 4) ignores the unknown `actualDurationSeconds` field or rejects it;
-T049's case 2 will tell once T054 exists.
-**Resume at T053 (`PomodoroSessionService`), starting with the `PomodoroSessionEntity` open point
-below (FR-012 setter).**
+problem" at run time): use `./mvnw.cmd clean test …` when the output looks odd.
+T053–T054 done (2026-12-15, commits `eb9bf3c`, `b527c2e`):
+- FR-012 closed: `PomodoroSessionEntity`'s constructor takes no duration and computes
+  `actualDurationSeconds = Math.toIntExact(Duration.between(startedAt, endedAt).toSeconds())`
+  (not `toMinutesPart()`/`toSecondsPart()`, which return only the clock remainder); no setters on
+  `id`, `startedAt`, `endedAt`, `createdAt`; no-arg constructor `protected`.
+- `application/PomodoroSessionService`: `createPomodoro(mode, start, end, status, taskId)` rejects
+  `end` before `start` with `BusinessRuleException` (422; equal = 0 s accepted), loads the task only
+  if `taskId != null` (unknown → `orElseThrow()` → 404); `getPomodorosOfDay(LocalDate)` turns the day
+  into `[start, end[` in `Europe/Paris` with `date.plusDays(1).atStartOfDay(zone)` (never
+  `+86400 s`: DST days last 23/25 h).
+- Range queries never use `Between` (SQL `BETWEEN` includes the end bound, so a midnight session
+  would count for two days): `findByStartedAtGreaterThanEqualAndStartedAtLessThan` and
+  `findByCompletedAtGreaterThanEqualAndCompletedAtLessThan` (also fixed in `TaskService`).
+  Spring Data pitfalls met: repeat the property after `And` (else "No property 'lessThan'"), and
+  the keyword is `GreaterThanEqual`, not `…Equals` (parsed as `Equals` → "No property 'greaterThan'
+  found for type 'Instant'"). User decision: no midnight-boundary repository tests.
+- `infrastructure/web/PomodoroSessionController` (`POST` → 201, `GET ?date=` with `@RequestParam
+  @DateTimeFormat(iso = ISO.DATE)`; `@PathVariable` there gave a 500) and `dto/PomodoroSessionDto`
+  (request: `@NotNull` on mode/startedAt/endedAt/completionStatus, `taskId` optional, no duration;
+  response: the 8 fields of the front `PomodoroSession`, `taskId` null-safe). `TaskDtos` was renamed
+  `TaskDto`. Jackson 3 (Boot 4) **ignores** unknown JSON fields (T049 case 2 is green).
+- US1 bug fixed: `TaskService.deleteTask` sets `task = null` on the task's sessions (via
+  `findByTask`) before deleting it. Without this, in a `@Transactional` test the next query's flush
+  fails with `TransientPropertyValueException`: the DB's `ON DELETE SET NULL` is invisible to
+  Hibernate's in-memory objects.
+Full backend suite: 74 tests pass.
+- `ZoneId.of("Europe/Paris")` is still written inline in `TaskService` (twice) and in
+  `PomodoroSessionService`; a single shared constant would be better.
+**Resume at T055 (`PomodoroApi` Angular service, submit-session only, no duration field).**
 
 Open points to revisit (not blockers):
-- `PomodoroSessionEntity` (T009): FR-012 says `actualDurationSeconds` must be server-computed with
-  no public setter reachable from outside the entity/service layer. Not re-reviewed after the
-  `Long`→`Integer` and `@ManyToOne` fixes; check it before the session service.
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
 - The root `README.md` still describes the Angular CLI commands; move it into `frontend/` or rewrite it.
 - Case-insensitive tag uniqueness does not cover accented letters under SQLite: `upper()` and
