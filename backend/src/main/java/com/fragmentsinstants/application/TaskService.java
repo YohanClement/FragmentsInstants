@@ -63,6 +63,10 @@ public class TaskService {
 
     public void deleteTask(Long id){
         TaskEntity task = taskRepository.findById(id).orElseThrow();
+        List<PomodoroSessionEntity> pomodoros = pomodoroRepository.findByTask(task);
+        for (PomodoroSessionEntity pomodoroSession : pomodoros) {
+            pomodoroSession.setTask(null);
+        }
         taskRepository.delete(task);
     }
 
