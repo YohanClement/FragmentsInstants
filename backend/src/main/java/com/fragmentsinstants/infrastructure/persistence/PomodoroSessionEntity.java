@@ -1,5 +1,6 @@
 package com.fragmentsinstants.infrastructure.persistence;
 
+import java.time.Duration;
 import java.time.Instant;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -56,10 +57,6 @@ public class PomodoroSessionEntity {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
     public Mode getMode() {
         return mode;
     }
@@ -80,16 +77,8 @@ public class PomodoroSessionEntity {
         return startedAt;
     }
 
-    public void setStartedAt(Instant startedAt) {
-        this.startedAt = startedAt;
-    }
-
     public Instant getEndedAt() {
         return endedAt;
-    }
-
-    public void setEndedAt(Instant endedAt) {
-        this.endedAt = endedAt;
     }
 
     public CompletionStatus getCompletionStatus() {
@@ -104,23 +93,19 @@ public class PomodoroSessionEntity {
         return createdAt;
     }
 
-    public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public PomodoroSessionEntity() {
-    }
-
     public Integer getActualDurationSeconds() {
         return actualDurationSeconds;
-    }
+    }    
+    
+    protected PomodoroSessionEntity() {}
 
-    public PomodoroSessionEntity(Mode mode, Instant startedAt, Instant endedAt, Integer actualDurationSeconds,
+    public PomodoroSessionEntity(Mode mode, Instant startedAt, Instant endedAt,
         CompletionStatus completionStatus) {
         this.mode = mode;
         this.startedAt = startedAt;
         this.endedAt = endedAt;
-        this.actualDurationSeconds = actualDurationSeconds;
+        this.actualDurationSeconds = Math.toIntExact(
+            Duration.between(this.startedAt, this.endedAt).toSeconds());
         this.completionStatus = completionStatus;
     }
 }

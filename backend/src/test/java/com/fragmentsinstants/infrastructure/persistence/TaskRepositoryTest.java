@@ -31,7 +31,7 @@ public class TaskRepositoryTest {
         taskRepository.save(task2);
         taskRepository.save(task3);
 
-        List<TaskEntity> result = taskRepository.findByCompletedAtBetween(Instant.now().minusSeconds(60), Instant.now().plusSeconds(60));
+        List<TaskEntity> result = taskRepository.findByCompletedAtGreaterThanEqualAndCompletedAtLessThan(Instant.now().minusSeconds(60), Instant.now().plusSeconds(60));
 
         assertThat(result).contains(task1);
         assertThat(result).doesNotContain(task2);
