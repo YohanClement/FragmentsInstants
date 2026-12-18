@@ -52,6 +52,16 @@
   courants de sa tâche associée au moment du calcul (ou affectée entièrement à "Autre" si elle n'a
   pas de tâche associée).
 
+### Session 2026-12-18
+
+- Q: Le serveur calcule la durée d'une session par `endedAt - startedAt` ; une session mise en
+  pause puis reprise compterait donc le temps de pause comme du temps de focus. Comment l'éviter
+  sans que le front envoie de durée ? → A: Le front envoie l'horodatage de fin **effectif** :
+  `endedAt = startedAt + temps de marche réel` (somme des périodes en cours, pauses exclues), et
+  non l'heure réelle du clic de fin. `startedAt` reste l'heure réelle du démarrage. Le serveur,
+  le contrat et le calcul `endedAt - startedAt` restent inchangés ; seule la signification de
+  `endedAt` est précisée (FR-012, data-model.md, contracts/api-overview.md).
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Gérer mes tâches (Priority: P1)
@@ -370,7 +380,9 @@ comportement du Pomodoro et les calculs de progression utilisent bien les nouvel
   si celle-ci est interrompue avant son terme (pause prolongée, réinitialisation, fermeture de
   l'application). Cette durée DOIT être calculée par le serveur à partir des horodatages de début
   et de fin transmis par le front (jamais à partir d'une valeur de durée envoyée directement par
-  le front), afin de garantir une source unique de vérité.
+  le front), afin de garantir une source unique de vérité. Le temps de pause n'est pas du temps
+  écoulé de la session : le front transmet un horodatage de fin effectif, égal au début plus le
+  temps de marche réel (clarification du 2026-12-18).
 - **FR-033**: Le système DOIT distinguer une session Pomodoro menée à son terme d'une session
   interrompue ; seules les sessions Focus menées à leur terme DOIVENT incrémenter le "nombre de
   Pomodoros" et le compteur de Pomodoros avant pause longue, même si le temps d'une session

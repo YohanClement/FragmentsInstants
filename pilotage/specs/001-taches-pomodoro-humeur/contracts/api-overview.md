@@ -41,7 +41,7 @@ T025/T027 contract tests.
 
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/pomodoro-sessions` | Submit one finished/interrupted session (FR-012). Request body: `mode`, `taskId` (optional), `startedAt`, `endedAt`, `completionStatus` — **no `actualDurationSeconds` field**; the server always computes and stores it as `endedAt - startedAt` (data-model.md), never trusting a client-supplied duration. Never called while a timer is running — the front end owns the live countdown via timestamps. |
+| POST | `/pomodoro-sessions` | Submit one finished/interrupted session (FR-012). Request body: `mode`, `taskId` (optional), `startedAt`, `endedAt`, `completionStatus` — **no `actualDurationSeconds` field**; the server always computes and stores it as `endedAt - startedAt` (data-model.md), never trusting a client-supplied duration. `endedAt` is the **effective** end, `startedAt + running time` with pauses excluded, not the wall-clock time of the final click (spec clarification 2026-12-18). Never called while a timer is running — the front end owns the live countdown via timestamps. |
 | GET | `/pomodoro-sessions?date=YYYY-MM-DD` | List a day's sessions (used by the dashboard/debugging; day = `startedAt` date, per spec decision). |
 
 ## Tags

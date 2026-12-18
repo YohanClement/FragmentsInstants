@@ -59,3 +59,20 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
   created ». Deux tests vérifieraient que `get()` envoie un `GET` et `update()` un `PUT` sur
   `…/settings`. C'est le genre d'erreur que ces tests attrapent : l'URL a pointé un moment vers
   `/tasks`. Prendre `tasks-api.spec.ts` comme modèle.
+
+## T056 : minuteur `PomodoroTimerService` (`frontend/src/app/features/pomodoro/pomodoro-timer.service.ts`)
+
+- [ ] **Changer de tâche pendant une session (option B).** En V1, `selectTask` ne fonctionne qu'en
+  `STANDBY` (option A, décision du 2026-12-19). Option B possible : enregistrer la session en cours
+  comme `INTERROMPUE` sur l'ancienne tâche, puis en démarrer une sur la nouvelle. Garder le temps
+  restant demanderait de faire évoluer le modèle.
+- [ ] **Enregistrer la session quand l'onglet est fermé** (scénario 3 de US2 : « ou ferme
+  l'application »). `beforeunload` ne garantit pas qu'une requête HTTP aboutisse ; piste :
+  `navigator.sendBeacon`, ou mémoriser la session en cours dans `localStorage` et l'envoyer au
+  prochain lancement.
+- [ ] **Choisir automatiquement la pause longue.** `nextMode` passe toujours d'un Focus à la pause
+  courte. Le seuil `pomodorosBeforeLongBreak` et la formule backend `PomodorosBeforeLongBreak`
+  existent déjà ; il faudrait connaître le nombre de Pomodoros terminés du jour.
+- [ ] Facultatif : le commentaire `// --- 3. Valeurs déduites` est placé après `modeDurationMs` et
+  `nextMode`, qui sont aussi des valeurs déduites, et `tick()` est rangée entre les champs et les
+  `computed`. Regrouper : champs, valeurs déduites, constructeur, actions publiques, méthodes privées.

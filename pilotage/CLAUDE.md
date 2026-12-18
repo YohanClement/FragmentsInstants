@@ -180,7 +180,32 @@ T053–T054 done (2026-12-15, commits `eb9bf3c`, `b527c2e`):
 Full backend suite: 74 tests pass.
 - `ZoneId.of("Europe/Paris")` is still written inline in `TaskService` (twice) and in
   `PomodoroSessionService`; a single shared constant would be better.
-**Resume at T055 (`PomodoroApi` Angular service, submit-session only, no duration field).**
+T055 done (2026-12-18, commit `907688f`): `PomodoroApi` with `create` plus a user addition
+`list(date)` (`?date=YYYY-MM-DD`, built from the local date, never `toISOString()`).
+T056 done (2026-12-19), built with the user in small numbered "morceaux" (works well, see memory).
+`pomodoro-timer.service.ts` (generated with `ng generate service … --type=service`: Angular 20+
+drops the `.service` suffix otherwise). States `'STANDBY' | 'RUNNING' | 'PAUSED'` (states, not
+actions). Raw signals: `_mode`, `accumulatedMs`, `runStartedAt` (current running period),
+`sessionStartedAt` (never changes on resume), `now` (only advanced by the tick), `_taskId`,
+`settings` (starts at `SETTINGS_DEFAULT`). Overridable `protected clock()` for T058. Computed:
+`modeDurationMs` (from `settings`), `nextMode`, `elapsedMs`, `remainingMs` (`Math.max(0, …)`),
+`display` (`Math.ceil` on seconds, `Math.floor` on minutes). Private `tick()` every 250 ms: sets
+`now`, then calls `finishSession()` when `remainingMs() === 0` (chosen over `effect()`, which runs
+later and is harder to test). Public actions each read the clock once: `selectTask` (STANDBY only,
+option A), `start`, `pause`, `resume`, `reset` (saves `INTERROMPUE` with the running time computed
+from `runStartedAt`, **before** clearing), `skip` (= `reset()`, mode ← `nextMode()`, auto-`start()`
+only if the new mode is a break), `loadUserSettings()` (constructor + T057 on each display; the
+`STANDBY` guard sits in `next`, at response time). Private: `finishSession` (saves `TERMINEE` with
+the mode's full duration = theoretical end, even after sleep), `clearSession`, `saveSession`
+(`taskId` sent only for FOCUS). Decision A (2026-12-18, spec Clarifications, FR-012, data-model,
+contract): the front sends an **effective** `endedAt = startedAt + running time`, so pauses never
+count as focus time; backend unchanged. Ending a Focus early stays `INTERROMPUE` (FR-033 kept,
+user decision). All decisions are listed in tasks.md T056; open items (task switch option B, save
+on tab close, automatic long break) in `deferred-work.md`. The generated `pomodoro-timer.service.spec.ts`
+creates the real service, so it sends a real `GET /api/settings`: T058 must fake `PomodoroApi` and
+`SettingsApi`. 15 test files / 24 tests pass.
+**Resume at T057 (Pomodoro screen; call `timer.loadUserSettings()` on each display) or T058
+(timer tests, `[P]`).**
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
