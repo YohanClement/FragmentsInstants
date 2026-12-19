@@ -214,7 +214,23 @@ first tick after wake. Sent requests are read with `create.mock.calls[0][0]`, ty
 compile error); `toISOString()` always writes milliseconds (`.000Z`). The duplicate-save check stays
 green even without `finishSession`'s guard (after `clearSession`, `remainingMs` is the full duration
 again): the guard is a second safety. Full front suite: 15 files / 29 tests pass.
-**Resume at T057 (Pomodoro screen; call `timer.loadUserSettings()` on each display).**
+T057 done (2026-12-19): `pomodoro-page` injects the timer (`protected`, read by the template) and
+calls `timer.loadUserSettings()` in its constructor (the page is recreated on each visit, the root
+service survives, so the timer keeps running on other pages); loads `tasksApi.list('all')` into a
+private raw signal and a `computed` `toDoTasks` (excludes `TERMINEE`, keeps `EN_PAUSE`, user
+choice); `pomodoroModeLabels: Record<PomodoroSessionMode, string>` for gentle mode labels; buttons
+in a `@switch` on `timer.state()` (STANDBY: Démarrer; RUNNING: pause + Remise à zéro; PAUSED:
+Reprendre + Remise à zéro) with "Passer à la suite" outside it; task `<select>` (label + select in a
+flex `.pomodoro-task` wrapper) disabled unless `STANDBY`, `[selected]` read from `timer.taskId()`,
+`onTaskChange` converts the string value (`'` → `null`, else `Number`). `.scss`: column card,
+countdown `5rem` with `font-variant-numeric: tabular-nums` and `line-height: 1`, default `<h1>`/`<p>`
+margins removed. Pitfalls met: two inverted conditions (`selectTask` guard, `[disabled]`), `label
+for` not matching the `id`, labels copied from examples ("Lancer la tâche", "Tâche suivante": `skip`
+changes the mode, never the task). `pomodoro-page.spec.ts` fakes the timer with its **public** facade
+only (4 real `signal`s: `state`, `mode`, `taskId`, `display`; 7 `vi.fn()` methods; no type annotation,
+which would require every member) and `TasksApi`. Full front suite: 15 files / 29 tests pass.
+**US2 is complete on `dev`.** Next: run quickstart.md scenario 2 with both apps running, then merge
+US2 into `master` with a `--no-ff` merge commit ("US2 : …"), then the next phase in tasks.md.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
