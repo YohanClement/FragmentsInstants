@@ -204,8 +204,17 @@ user decision). All decisions are listed in tasks.md T056; open items (task swit
 on tab close, automatic long break) in `deferred-work.md`. The generated `pomodoro-timer.service.spec.ts`
 creates the real service, so it sends a real `GET /api/settings`: T058 must fake `PomodoroApi` and
 `SettingsApi`. 15 test files / 24 tests pass.
-**Resume at T057 (Pomodoro screen; call `timer.loadUserSettings()` on each display) or T058
-(timer tests, `[P]`).**
+T058 done (2026-12-19): `pomodoro-timer.service.spec.ts`, 6 tests. Setup: `vi.useFakeTimers()` +
+`vi.setSystemTime(...)` **before** `TestBed.inject` (the constructor starts the interval and reads
+the clock), fakes for `PomodoroApi` (`create`) and `SettingsApi` (`get` → `of(SETTINGS_DEFAULT)`),
+`vi.useRealTimers()` in `afterEach`. `vi.advanceTimersByTime` = normal time (ticks fire);
+`vi.setSystemTime` = system sleep (clock jumps, no tick), then `advanceTimersByTime(250)` for the
+first tick after wake. Sent requests are read with `create.mock.calls[0][0]`, typed as
+`PomodoroSessionRequest` (it is `any` otherwise, so a wrong field name gives `undefined` instead of a
+compile error); `toISOString()` always writes milliseconds (`.000Z`). The duplicate-save check stays
+green even without `finishSession`'s guard (after `clearSession`, `remainingMs` is the full duration
+again): the guard is a second safety. Full front suite: 15 files / 29 tests pass.
+**Resume at T057 (Pomodoro screen; call `timer.loadUserSettings()` on each display).**
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
