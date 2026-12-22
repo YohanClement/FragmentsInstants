@@ -1,5 +1,7 @@
 package com.fragmentsinstants.application;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,6 +52,10 @@ public class TagService {
             if(task.getTags().isEmpty()) task.getTags().add(tagAutre);
         } 
         tagRepository.delete(tag);
+    }
+
+    public List<TagEntity> getTags(){
+        return tagRepository.findAll();
     }
 
 }
