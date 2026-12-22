@@ -229,16 +229,34 @@ for` not matching the `id`, labels copied from examples ("Lancer la tâche", "T�
 changes the mode, never the task). `pomodoro-page.spec.ts` fakes the timer with its **public** facade
 only (4 real `signal`s: `state`, `mode`, `taskId`, `display`; 7 `vi.fn()` methods; no type annotation,
 which would require every member) and `TasksApi`. Full front suite: 15 files / 29 tests pass.
-**US2 is complete on `dev`.** Next: run quickstart.md scenario 2 with both apps running, then merge
-US2 into `master` with a `--no-ff` merge commit ("US2 : …"), then the next phase in tasks.md.
+**US2 is complete.**
+**Phase 6 (US4, tags, T059–T065) is complete** (2026-12-22). US2 and US4 were merged into `master`
+(`befe90b`, `3467ddb`) and pushed; `dev` and `master` have the same content. The user validated US4;
+whether quickstart.md scenario 2 (Pomodoro) was run by hand is not recorded. Backend suite: 80 tests
+pass; front suite: 16 files / 31 tests pass.
+- `application/TagService`: create, rename, delete, list. `Autre` is protected; duplicate names are
+  compared in Java (`findAll` + `equalsIgnoreCase`, accents included), excluding the renamed tag;
+  delete detaches the tag from its tasks (`findByTagsContaining`) and gives `Autre` to tasks left
+  with none. `TagController` + `dto/TagDto`; `DELETE /tags/{id}` returns 200 (added to the contract).
+- Front: `TagsApi`; `tags-page` (list, create with Signal Forms, inline rename, delete with
+  `confirm`, form in a sticky column). User decision: `Autre`'s buttons are hidden, with no
+  "protected" label (recorded in tasks.md T064). `task-form`: tag checkboxes (`tagIds` in the form
+  model, prefilled on edit), title depends on create/edit.
+- Testing lesson: after a request in a `@Transactional` test, `entityManager.flush()` + `clear()`
+  before re-reading, else the cached objects hide what was (not) written.
+- Left over: `task-form.spec.ts` fakes neither `TasksApi` nor `TagsApi` (real requests in tests);
+  `task-form.ts` has a `tagsId` field duplicating `taskId` (it holds the task id); typos "Echéance"
+  (task form), "Nom de la tag" and missing final periods (tags page); tag names are not `strip()`ped;
+  `TaskDto` still has its own `TagResponse`, identical to `TagDto`'s.
+**Resume at T066 (Phase 7, US5: mood and fatigue; `WeeklyMoodFatigueAverage` domain tests first).**
+See the FR-018 open point below before T070.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
 - The root `README.md` still describes the Angular CLI commands; move it into `frontend/` or rewrite it.
-- Case-insensitive tag uniqueness does not cover accented letters under SQLite: `upper()` and
-  `COLLATE NOCASE` only fold A–Z, so `findByNameIgnoreCase("écriture")` does not find `Écriture`
-  (documented by `TagRepositoryTest`). Handle it in the tag service (e.g. Java
-  `equalsIgnoreCase`) in T061 `TagService`, with a case in T059.
+- SQLite's case folding covers A–Z only: `findByNameIgnoreCase("écriture")` does not find `Écriture`
+  (documented by `TagRepositoryTest`). Handled for tags in `TagService` (T061); keep it in mind for
+  any other case-insensitive lookup.
 - SQLite stores `NUMERIC(4,2)` as a float; `BigDecimal` stays the Java type for exact calculations.
 - Never edit an applied migration, even for whitespace: Flyway checksums the file text and refuses
   to start (`Migration checksum mismatch`), in tests (`target/spike-test.db`) and in the app
