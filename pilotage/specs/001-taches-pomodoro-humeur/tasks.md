@@ -178,7 +178,7 @@ shared frontend scaffolding every user story builds on.
 
 ### Implementation for User Story 4
 
-- [ ] T061 [US4] Implement `TagService` in `backend/src/main/java/com/fragmentsinstants/application/TagService.java`: create, rename (throws `BusinessRuleException` if `isProtected`), delete (throws `BusinessRuleException` if `isProtected`; otherwise reassigns orphaned tasks to `Autre` before deleting, per T060).
+- [X] T061 [US4] Implement `TagService` in `backend/src/main/java/com/fragmentsinstants/application/TagService.java`: create, rename (throws `BusinessRuleException` if `isProtected`), delete (throws `BusinessRuleException` if `isProtected`; otherwise reassigns orphaned tasks to `Autre` before deleting, per T060).
 - [ ] T062 [US4] Implement `TagRequest`/`TagResponse` DTOs + `TagController` in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/TagController.java`.
 - [ ] T063 [P] [US4] Implement the `TagsApi` Angular service in `frontend/src/app/core/services/tags-api.ts`.
 - [ ] T064 [US4] Implement the tag management screen in `frontend/src/app/features/tags/tags-page/` (`tags-page.ts`/`.html`/`.scss`): list, create, rename, delete, with `Autre`'s rename/delete controls disabled and labeled as protected.
