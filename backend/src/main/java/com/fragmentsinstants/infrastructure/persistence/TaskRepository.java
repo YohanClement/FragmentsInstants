@@ -26,7 +26,7 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
     
     List<TaskEntity> findByDueDateLessThanEqualAndStatusNot(LocalDate dueDate, TaskStatus status);
 
-    List<TaskEntity> findByCompletedAtBetween(Instant start, Instant end);
+    List<TaskEntity> findByCompletedAtGreaterThanEqualAndCompletedAtLessThan(Instant start, Instant end);
 
     List<TaskEntity> findByPriorityInAndStatusNot(List<Priority> priorities, TaskStatus status);
 }

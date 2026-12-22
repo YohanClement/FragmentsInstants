@@ -1,1 +1,39 @@
-<p>pomodoro-page works!</p>
+<section class="pomodoro">
+  <h1>Pomodoro</h1>
+
+  <p class="pomodoro-mode">{{ pomodoroModeLabels[timer.mode()] }}</p>
+
+  <div class="pomodoro-task">
+    <label for="pomodoro-task-field">Tâche à associer</label>
+    <select
+      id="pomodoro-task-field"
+      [disabled]="timer.state() !== 'STANDBY'"
+      (change)="onTaskChange($event)"
+    >
+      <option value="" [selected]="timer.taskId() === null">Aucune tâche</option>
+      @for (task of toDoTasks(); track task.id) {
+        <option [value]="task.id" [selected]="task.id === timer.taskId()">{{ task.title }}</option>
+      }
+    </select>
+  </div>
+
+  <p class="pomodoro-countdown">{{ timer.display() }}</p>
+
+  <div class="pomodoro-controls">
+    @switch (timer.state()) {
+      @case ('STANDBY') {
+        <button type="button" (click)="timer.start()">Démarrer</button>
+      }
+      @case ('PAUSED') {
+        <button type="button" (click)="timer.resume()">Reprendre</button>
+        <button type="button" (click)="timer.reset()">Remise à zéro</button>
+      }
+      @case ('RUNNING') {
+        <button type="button" (click)="timer.pause()">Mettre en pause</button>
+        <button type="button" (click)="timer.reset()">Remise à zéro</button>
+      }
+    }
+    <!-- Hors du @switch : affiché dans tous les états -->
+    <button type="button" (click)="timer.skip()">Passer à la suite</button>
+  </div>
+</section>

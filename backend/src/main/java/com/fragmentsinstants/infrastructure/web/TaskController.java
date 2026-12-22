@@ -14,8 +14,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.fragmentsinstants.application.TaskService;
 import com.fragmentsinstants.infrastructure.persistence.TaskEntity;
-import com.fragmentsinstants.infrastructure.web.dto.TaskDtos.TaskRequest;
-import com.fragmentsinstants.infrastructure.web.dto.TaskDtos.TaskResponse;
+import com.fragmentsinstants.infrastructure.web.dto.TaskDto.TaskRequest;
+import com.fragmentsinstants.infrastructure.web.dto.TaskDto.TaskResponse;
 
 import jakarta.validation.Valid;
 

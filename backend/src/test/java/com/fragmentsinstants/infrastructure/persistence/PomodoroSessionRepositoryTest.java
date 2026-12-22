@@ -24,13 +24,13 @@ public class PomodoroSessionRepositoryTest {
     
     @Test
     void testFindByStartedAtBetween() {
-        PomodoroSessionEntity pomodoro1 = new PomodoroSessionEntity(Mode.FOCUS, Instant.now(), Instant.now().plusSeconds(604800), 604800, CompletionStatus.TERMINEE);
-        PomodoroSessionEntity pomodoro2 = new PomodoroSessionEntity(Mode.FOCUS, Instant.now().minusSeconds(604800), Instant.now(), 3600, CompletionStatus.INTERROMPUE);
+        PomodoroSessionEntity pomodoro1 = new PomodoroSessionEntity(Mode.FOCUS, Instant.now(), Instant.now().plusSeconds(604800), CompletionStatus.TERMINEE);
+        PomodoroSessionEntity pomodoro2 = new PomodoroSessionEntity(Mode.FOCUS, Instant.now().minusSeconds(604800), Instant.now(), CompletionStatus.INTERROMPUE);
 
         pomodoroRepository.save(pomodoro1);
         pomodoroRepository.save(pomodoro2);
 
-        List<PomodoroSessionEntity> result = pomodoroRepository.findByStartedAtBetween(Instant.now().minusSeconds(60), Instant.now().plusSeconds(1209600));
+        List<PomodoroSessionEntity> result = pomodoroRepository.findByStartedAtGreaterThanEqualAndStartedAtLessThan(Instant.now().minusSeconds(60), Instant.now().plusSeconds(1209600));
         
         assertThat(result).contains(pomodoro1);
         assertThat(result).doesNotContain(pomodoro2);
@@ -38,8 +38,8 @@ public class PomodoroSessionRepositoryTest {
 
     @Test
     void testFindByTask() {
-        PomodoroSessionEntity pomodoro1 = new PomodoroSessionEntity(Mode.PAUSE_COURTE, Instant.now(), Instant.now(), 60, CompletionStatus.INTERROMPUE);
-        PomodoroSessionEntity pomodoro2 = new PomodoroSessionEntity(Mode.PAUSE_LONGUE, Instant.now(), Instant.now(), 120, CompletionStatus.INTERROMPUE);
+        PomodoroSessionEntity pomodoro1 = new PomodoroSessionEntity(Mode.PAUSE_COURTE, Instant.now(), Instant.now(), CompletionStatus.INTERROMPUE);
+        PomodoroSessionEntity pomodoro2 = new PomodoroSessionEntity(Mode.PAUSE_LONGUE, Instant.now(), Instant.now(), CompletionStatus.INTERROMPUE);
         TaskEntity task1 = new TaskEntity("task1");
         TaskEntity task2 = new TaskEntity("task2");
 

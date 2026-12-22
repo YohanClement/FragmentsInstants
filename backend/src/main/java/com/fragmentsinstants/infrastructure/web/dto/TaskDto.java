@@ -13,8 +13,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.PositiveOrZero;
 
-public final class TaskDtos {
-    private TaskDtos(){}
+public final class TaskDto {
+    private TaskDto(){}
 
     public record TaskRequest( 
         @NotBlank @Size(max= 100) String title,

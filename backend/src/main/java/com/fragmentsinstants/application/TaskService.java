@@ -63,6 +63,10 @@ public class TaskService {
 
     public void deleteTask(Long id){
         TaskEntity task = taskRepository.findById(id).orElseThrow();
+        List<PomodoroSessionEntity> pomodoros = pomodoroRepository.findByTask(task);
+        for (PomodoroSessionEntity pomodoroSession : pomodoros) {
+            pomodoroSession.setTask(null);
+        }
         taskRepository.delete(task);
     }
 
@@ -163,7 +167,7 @@ public class TaskService {
 
         Instant start = day.atStartOfDay(paris).toInstant();              // début du jour
         Instant end = day.plusDays(1).atStartOfDay(paris).toInstant();    // début du jour suivant
-        tasks.addAll(taskRepository.findByCompletedAtBetween(start, end));
+        tasks.addAll(taskRepository.findByCompletedAtGreaterThanEqualAndCompletedAtLessThan(start, end));
         return tasks;
 
     }

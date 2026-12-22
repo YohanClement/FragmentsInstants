@@ -59,7 +59,7 @@ class TaskLifecycleControllerTest {
         taskId = taskEntity.getId();
 
         pomodoroSessionEntity = new PomodoroSessionEntity(Mode.FOCUS, now, now.plusSeconds(3600), 
-        3600, CompletionStatus.TERMINEE);
+        CompletionStatus.TERMINEE);
         pomodoroSessionEntity.setTask(taskEntity);
         pomodoroSessionRepository.save(pomodoroSessionEntity);
         pomodoroId = pomodoroSessionEntity.getId();

@@ -140,13 +140,99 @@ Frontend conventions set during these phases:
 - Prettier was run on the whole front (commit "Prettier sur le front"): 2-space indent everywhere.
 Polish deliberately left for later is tracked in `specs/001-taches-pomodoro-humeur/deferred-work.md`
 (checkboxes; closed items are checked with date and commit, never deleted).
-**Resume at T046 (Phase 5, US2: `FocusTimeTotalTest` domain unit tests, written before the
-formula)**.
+**Phase 5 (US2) in progress (2026-12-15)**: T046–T052 done. The three formulas take domain types,
+never JPA entities: `SessionSummary(CompletionStatus status, Mode mode, int actualDurationSeconds)`
+is the input record shared by `FocusTimeTotal.sum(list)` (FOCUS with `>= 60` s, any status) and
+`PomodoroDailyCount.count(list)` (FOCUS + TERMINEE); `PomodorosBeforeLongBreak.remaining(count,
+threshold)` returns `RemainingPomodoro(int remaining, NextBreakType nextBreakType)`, with
+`NextBreakType { COURTE, LONGUE }` (not `Mode`, which also holds FOCUS). The future service maps
+entities to `SessionSummary`. 18 domain tests pass. T049 `PomodoroSessionControllerTest` (4 cases:
+duration 600 computed server-side, a client-sent `actualDurationSeconds: 42` ignored, with/without
+`taskId`, missing `completionStatus` → 400 and nothing stored) is green since T054.
+Testing lessons: Maven compiles all tests even with `-Dtest`, so one missing class blocks every
+run; VS Code's Eclipse compiler can leave stale classes in `target/` ("Unresolved compilation
+problem" at run time): use `./mvnw.cmd clean test …` when the output looks odd.
+T053–T054 done (2026-12-15, commits `eb9bf3c`, `b527c2e`):
+- FR-012 closed: `PomodoroSessionEntity`'s constructor takes no duration and computes
+  `actualDurationSeconds = Math.toIntExact(Duration.between(startedAt, endedAt).toSeconds())`
+  (not `toMinutesPart()`/`toSecondsPart()`, which return only the clock remainder); no setters on
+  `id`, `startedAt`, `endedAt`, `createdAt`; no-arg constructor `protected`.
+- `application/PomodoroSessionService`: `createPomodoro(mode, start, end, status, taskId)` rejects
+  `end` before `start` with `BusinessRuleException` (422; equal = 0 s accepted), loads the task only
+  if `taskId != null` (unknown → `orElseThrow()` → 404); `getPomodorosOfDay(LocalDate)` turns the day
+  into `[start, end[` in `Europe/Paris` with `date.plusDays(1).atStartOfDay(zone)` (never
+  `+86400 s`: DST days last 23/25 h).
+- Range queries never use `Between` (SQL `BETWEEN` includes the end bound, so a midnight session
+  would count for two days): `findByStartedAtGreaterThanEqualAndStartedAtLessThan` and
+  `findByCompletedAtGreaterThanEqualAndCompletedAtLessThan` (also fixed in `TaskService`).
+  Spring Data pitfalls met: repeat the property after `And` (else "No property 'lessThan'"), and
+  the keyword is `GreaterThanEqual`, not `…Equals` (parsed as `Equals` → "No property 'greaterThan'
+  found for type 'Instant'"). User decision: no midnight-boundary repository tests.
+- `infrastructure/web/PomodoroSessionController` (`POST` → 201, `GET ?date=` with `@RequestParam
+  @DateTimeFormat(iso = ISO.DATE)`; `@PathVariable` there gave a 500) and `dto/PomodoroSessionDto`
+  (request: `@NotNull` on mode/startedAt/endedAt/completionStatus, `taskId` optional, no duration;
+  response: the 8 fields of the front `PomodoroSession`, `taskId` null-safe). `TaskDtos` was renamed
+  `TaskDto`. Jackson 3 (Boot 4) **ignores** unknown JSON fields (T049 case 2 is green).
+- US1 bug fixed: `TaskService.deleteTask` sets `task = null` on the task's sessions (via
+  `findByTask`) before deleting it. Without this, in a `@Transactional` test the next query's flush
+  fails with `TransientPropertyValueException`: the DB's `ON DELETE SET NULL` is invisible to
+  Hibernate's in-memory objects.
+Full backend suite: 74 tests pass.
+- `ZoneId.of("Europe/Paris")` is still written inline in `TaskService` (twice) and in
+  `PomodoroSessionService`; a single shared constant would be better.
+T055 done (2026-12-18, commit `907688f`): `PomodoroApi` with `create` plus a user addition
+`list(date)` (`?date=YYYY-MM-DD`, built from the local date, never `toISOString()`).
+T056 done (2026-12-19), built with the user in small numbered "morceaux" (works well, see memory).
+`pomodoro-timer.service.ts` (generated with `ng generate service … --type=service`: Angular 20+
+drops the `.service` suffix otherwise). States `'STANDBY' | 'RUNNING' | 'PAUSED'` (states, not
+actions). Raw signals: `_mode`, `accumulatedMs`, `runStartedAt` (current running period),
+`sessionStartedAt` (never changes on resume), `now` (only advanced by the tick), `_taskId`,
+`settings` (starts at `SETTINGS_DEFAULT`). Overridable `protected clock()` for T058. Computed:
+`modeDurationMs` (from `settings`), `nextMode`, `elapsedMs`, `remainingMs` (`Math.max(0, …)`),
+`display` (`Math.ceil` on seconds, `Math.floor` on minutes). Private `tick()` every 250 ms: sets
+`now`, then calls `finishSession()` when `remainingMs() === 0` (chosen over `effect()`, which runs
+later and is harder to test). Public actions each read the clock once: `selectTask` (STANDBY only,
+option A), `start`, `pause`, `resume`, `reset` (saves `INTERROMPUE` with the running time computed
+from `runStartedAt`, **before** clearing), `skip` (= `reset()`, mode ← `nextMode()`, auto-`start()`
+only if the new mode is a break), `loadUserSettings()` (constructor + T057 on each display; the
+`STANDBY` guard sits in `next`, at response time). Private: `finishSession` (saves `TERMINEE` with
+the mode's full duration = theoretical end, even after sleep), `clearSession`, `saveSession`
+(`taskId` sent only for FOCUS). Decision A (2026-12-18, spec Clarifications, FR-012, data-model,
+contract): the front sends an **effective** `endedAt = startedAt + running time`, so pauses never
+count as focus time; backend unchanged. Ending a Focus early stays `INTERROMPUE` (FR-033 kept,
+user decision). All decisions are listed in tasks.md T056; open items (task switch option B, save
+on tab close, automatic long break) in `deferred-work.md`. The generated `pomodoro-timer.service.spec.ts`
+creates the real service, so it sends a real `GET /api/settings`: T058 must fake `PomodoroApi` and
+`SettingsApi`. 15 test files / 24 tests pass.
+T058 done (2026-12-19): `pomodoro-timer.service.spec.ts`, 6 tests. Setup: `vi.useFakeTimers()` +
+`vi.setSystemTime(...)` **before** `TestBed.inject` (the constructor starts the interval and reads
+the clock), fakes for `PomodoroApi` (`create`) and `SettingsApi` (`get` → `of(SETTINGS_DEFAULT)`),
+`vi.useRealTimers()` in `afterEach`. `vi.advanceTimersByTime` = normal time (ticks fire);
+`vi.setSystemTime` = system sleep (clock jumps, no tick), then `advanceTimersByTime(250)` for the
+first tick after wake. Sent requests are read with `create.mock.calls[0][0]`, typed as
+`PomodoroSessionRequest` (it is `any` otherwise, so a wrong field name gives `undefined` instead of a
+compile error); `toISOString()` always writes milliseconds (`.000Z`). The duplicate-save check stays
+green even without `finishSession`'s guard (after `clearSession`, `remainingMs` is the full duration
+again): the guard is a second safety. Full front suite: 15 files / 29 tests pass.
+T057 done (2026-12-19): `pomodoro-page` injects the timer (`protected`, read by the template) and
+calls `timer.loadUserSettings()` in its constructor (the page is recreated on each visit, the root
+service survives, so the timer keeps running on other pages); loads `tasksApi.list('all')` into a
+private raw signal and a `computed` `toDoTasks` (excludes `TERMINEE`, keeps `EN_PAUSE`, user
+choice); `pomodoroModeLabels: Record<PomodoroSessionMode, string>` for gentle mode labels; buttons
+in a `@switch` on `timer.state()` (STANDBY: Démarrer; RUNNING: pause + Remise à zéro; PAUSED:
+Reprendre + Remise à zéro) with "Passer à la suite" outside it; task `<select>` (label + select in a
+flex `.pomodoro-task` wrapper) disabled unless `STANDBY`, `[selected]` read from `timer.taskId()`,
+`onTaskChange` converts the string value (`'` → `null`, else `Number`). `.scss`: column card,
+countdown `5rem` with `font-variant-numeric: tabular-nums` and `line-height: 1`, default `<h1>`/`<p>`
+margins removed. Pitfalls met: two inverted conditions (`selectTask` guard, `[disabled]`), `label
+for` not matching the `id`, labels copied from examples ("Lancer la tâche", "Tâche suivante": `skip`
+changes the mode, never the task). `pomodoro-page.spec.ts` fakes the timer with its **public** facade
+only (4 real `signal`s: `state`, `mode`, `taskId`, `display`; 7 `vi.fn()` methods; no type annotation,
+which would require every member) and `TasksApi`. Full front suite: 15 files / 29 tests pass.
+**US2 is complete on `dev`.** Next: run quickstart.md scenario 2 with both apps running, then merge
+US2 into `master` with a `--no-ff` merge commit ("US2 : …"), then the next phase in tasks.md.
 
 Open points to revisit (not blockers):
-- `PomodoroSessionEntity` (T009): FR-012 says `actualDurationSeconds` must be server-computed with
-  no public setter reachable from outside the entity/service layer. Not re-reviewed after the
-  `Long`→`Integer` and `@ManyToOne` fixes; check it before the session service.
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
 - The root `README.md` still describes the Angular CLI commands; move it into `frontend/` or rewrite it.
 - Case-insensitive tag uniqueness does not cover accented letters under SQLite: `upper()` and
