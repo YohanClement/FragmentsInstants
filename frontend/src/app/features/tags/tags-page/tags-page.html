@@ -21,12 +21,10 @@
           <span class="tag-name">
             {{ tag.name }}
           </span>
-          @if(!tag.isProtected){
-          <button type="button" (click)="update(tag)">Renommer</button>
-          <button type="button" (click)="delete(tag)">
-            Supprimer
-          </button>
-        }
+          @if (!tag.isProtected) {
+            <button type="button" (click)="update(tag)">Renommer</button>
+            <button type="button" (click)="delete(tag)">Supprimer</button>
+          }
         }
       </li>
     }
