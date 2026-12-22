@@ -174,7 +174,7 @@ shared frontend scaffolding every user story builds on.
 ### Tests for User Story 4 ⚠️
 
 - [X] T059 [P] [US4] Contract tests for tag CRUD + protection in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/TagControllerTest.java`: `POST /tags` creates a custom tag (FR-015); `PUT /tags/{id}` on `Autre` returns `422 REGLE_METIER_VIOLEE`; `DELETE /tags/{id}` on `Autre` returns `422 REGLE_METIER_VIOLEE` (FR-036).
-- [ ] T060 [P] [US4] Contract test for the delete-cascade in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/TagDeletionCascadeTest.java`: deleting a custom tag that is a task's *only* tag reassigns that task to `Autre` before the tag row is removed; deleting a tag that is one of several on a task only removes that association (FR-036). Distinct from T030's task-update-triggered `Autre` rule.
+- [X] T060 [P] [US4] Contract test for the delete-cascade in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/TagDeletionCascadeTest.java`: deleting a custom tag that is a task's *only* tag reassigns that task to `Autre` before the tag row is removed; deleting a tag that is one of several on a task only removes that association (FR-036). Distinct from T030's task-update-triggered `Autre` rule.
 
 ### Implementation for User Story 4
 
