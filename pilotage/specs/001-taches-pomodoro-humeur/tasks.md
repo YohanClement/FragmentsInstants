@@ -182,7 +182,7 @@ shared frontend scaffolding every user story builds on.
 - [X] T062 [US4] Implement `TagRequest`/`TagResponse` DTOs + `TagController` in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/TagController.java`.
 - [X] T063 [P] [US4] Implement the `TagsApi` Angular service in `frontend/src/app/core/services/tags-api.ts`.
 - [X] T064 [US4] Implement the tag management screen in `frontend/src/app/features/tags/tags-page/` (`tags-page.ts`/`.html`/`.scss`): list, create, rename, delete, with `Autre`'s rename/delete controls hidden, without any "protected" label (user decision, 2026-12-22, replaces "disabled and labeled as protected").
-- [ ] T065 [US4] Wire the live tag list from `TagsApi` into the US1 task form's tag selector, replacing the T038 placeholder, in `frontend/src/app/features/tasks/task-form/task-form.ts`.
+- [X] T065 [US4] Wire the live tag list from `TagsApi` into the US1 task form's tag selector, replacing the T038 placeholder, in `frontend/src/app/features/tasks/task-form/task-form.ts`.
 
 **Checkpoint**: Tag CRUD, protection, and cascade reassignment are functional (quickstart.md scenario 4).
 
