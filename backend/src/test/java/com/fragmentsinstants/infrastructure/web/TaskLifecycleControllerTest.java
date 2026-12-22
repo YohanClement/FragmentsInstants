@@ -30,23 +30,13 @@ import com.fragmentsinstants.infrastructure.persistence.TaskRepository;
 @AutoConfigureMockMvc
 @Transactional
 class TaskLifecycleControllerTest {
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private TaskRepository taskRepository;
-
-    @Autowired
-    private PomodoroSessionRepository pomodoroSessionRepository;
-
+    @Autowired private MockMvc mockMvc;
+    @Autowired private TaskRepository taskRepository;
+    @Autowired private PomodoroSessionRepository pomodoroSessionRepository;
     Long taskId;
-
     TaskEntity taskEntity;
-
     Long pomodoroId;
-
-    PomodoroSessionEntity pomodoroSessionEntity;
-    
+    PomodoroSessionEntity pomodoroSessionEntity;   
     Instant now = Instant.now();
     LocalDate dateofNow = LocalDate.ofInstant(now, ZoneId.of("Europe/Paris"));
 

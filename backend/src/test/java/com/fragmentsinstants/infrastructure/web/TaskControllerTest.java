@@ -22,12 +22,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @Transactional 
 class TaskControllerTest {
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private TaskRepository taskRepository;
-
+    @Autowired private MockMvc mockMvc;
+    @Autowired private TaskRepository taskRepository;
     Long taskId;
 
     @BeforeEach 

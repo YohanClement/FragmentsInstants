@@ -25,11 +25,8 @@ import com.fragmentsinstants.infrastructure.persistence.TaskRepository;
 @AutoConfigureMockMvc 
 @Transactional 
 class TaskFilterControllerTest {
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private TaskRepository taskRepository;
+    @Autowired private MockMvc mockMvc;
+    @Autowired private TaskRepository taskRepository;
 
     @BeforeEach 
     void createTasks(){

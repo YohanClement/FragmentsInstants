@@ -23,12 +23,8 @@ import com.fragmentsinstants.infrastructure.persistence.TagRepository;
 @AutoConfigureMockMvc
 @Transactional
 class TagControllerTest {
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private TagRepository tagRepository;
-
+    @Autowired private MockMvc mockMvc;
+    @Autowired private TagRepository tagRepository;
     Long tagId;
 
     @BeforeEach

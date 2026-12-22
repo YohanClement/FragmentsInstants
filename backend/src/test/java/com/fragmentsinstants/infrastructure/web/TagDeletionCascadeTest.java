@@ -19,8 +19,6 @@ import com.fragmentsinstants.infrastructure.persistence.TaskRepository;
 
 import jakarta.persistence.EntityManager;
 
-
-
 @SpringBootTest (properties = "spring.datasource.url=jdbc:sqlite:target/tagDeletion-controller-test.db?foreign_keys=on")
 @AutoConfigureMockMvc
 @Transactional
@@ -52,7 +50,7 @@ class TagDeletionCascadeTest {
         assertEquals("Autre", newTask.getTags().iterator().next().getName());
     }
 
-     @Test
+    @Test
     void testDeletedTagTaskAsMoreThanOneTag() throws Exception{
         TagEntity tag = tagRepository.save(new TagEntity("Ordures"));
         TagEntity maison = tagRepository.findByNameIgnoreCase("Maison").orElseThrow();

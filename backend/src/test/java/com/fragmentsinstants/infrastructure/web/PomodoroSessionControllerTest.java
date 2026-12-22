@@ -23,15 +23,9 @@ import com.fragmentsinstants.infrastructure.persistence.TaskRepository;
 @AutoConfigureMockMvc
 @Transactional
 class PomodoroSessionControllerTest {
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private TaskRepository taskRepository;
-
-    @Autowired
-    private PomodoroSessionRepository pomodoroRepository;
-
+    @Autowired private MockMvc mockMvc;
+    @Autowired private TaskRepository taskRepository;
+    @Autowired private PomodoroSessionRepository pomodoroRepository;
     Long taskId;
 
     @BeforeEach
