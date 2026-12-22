@@ -1,1 +1,44 @@
-<p>tags-page works!</p>
+<h1>Étiquettes</h1>
+
+<p role="status" class="status-message">{{ message() }}</p>
+<div class="tag-layout">
+  <ul class="tag-list">
+    @for (tag of tags(); track tag.id) {
+      <li>
+        @if (idToUpdate() === tag.id) {
+          <span class="tag-name">
+            <label for="tag-{{ tag.id }}">Nom de la tag</label>
+            <input
+              id="tag-{{ tag.id }}"
+              type="text"
+              [value]="newTagName()"
+              (input)="newTagName.set($any($event.target).value)"
+            />
+          </span>
+          <button type="button" (click)="save(tag.id)">Enregistrer</button>
+          <button type="button" (click)="cancel()">Annuler</button>
+        } @else {
+          <span class="tag-name">
+            {{ tag.name }}
+          </span>
+          @if (!tag.isProtected) {
+            <button type="button" (click)="update(tag)">Renommer</button>
+            <button type="button" (click)="delete(tag)">Supprimer</button>
+          }
+        }
+      </li>
+    }
+  </ul>
+
+  <form class="tag-form" novalidate (submit)="creer($event)">
+    <label for="nom">Nouvelle étiquette</label>
+    <input id="nom" type="text" [formField]="form.name" />
+
+    @if (form.name().touched() && form.name().invalid()) {
+      @for (e of form.name().errors(); track e.kind) {
+        <p class="field-hint">{{ e.message }}</p>
+      }
+    }
+    <button type="submit">Ajouter</button>
+  </form>
+</div>

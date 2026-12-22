@@ -1,0 +1,33 @@
+.tag-list {
+  list-style: none; // enlève les puces
+  padding: 0; // enlève le retrait laissé par les puces
+  max-width: 20rem; // évite que les boutons partent au bout de l'écran
+
+  li {
+    display: flex; // nom et boutons sur une même ligne
+    align-items: center; // centrés en hauteur
+    gap: 0.5rem; // espace entre les éléments
+    margin-bottom: 0.5rem;
+  }
+}
+
+.tag-name {
+  flex: 1; // prend toute la place libre
+}
+
+.tag-form {
+  position: sticky; // reste à l'écran pendant le défilement
+  top: 1rem; // à 1rem du haut
+  display: flex;
+  flex-direction: column; // label, champ et bouton empilés
+  gap: 0.5rem;
+}
+
+.tag-layout {
+  display: flex;
+  justify-content: center; // centre les deux colonnes
+  align-items: flex-start; // chaque colonne garde sa propre hauteur
+  flex-wrap: wrap; // le formulaire passe dessous si l'écran est étroit
+  gap: 3rem;
+  margin-top: 2rem;
+}

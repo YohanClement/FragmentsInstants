@@ -21,11 +21,8 @@ import com.fragmentsinstants.infrastructure.persistence.TagRepository;
 
 @SpringBootTest(properties = "spring.datasource.url=jdbc:sqlite:target/smoke-test.db?foreign_keys=on")
 class FragmentsInstantsApplicationTests {
-	@Autowired
-	private TagRepository tagRepository;
-
-	@Autowired
-	private SettingsRepository settingsRepository;
+	@Autowired private TagRepository tagRepository;
+	@Autowired private SettingsRepository settingsRepository;
 
 	@BeforeAll
 	static void suppressionDBavantTest() throws IOException {

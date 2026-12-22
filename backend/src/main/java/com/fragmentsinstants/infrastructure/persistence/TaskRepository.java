@@ -29,4 +29,6 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
     List<TaskEntity> findByCompletedAtGreaterThanEqualAndCompletedAtLessThan(Instant start, Instant end);
 
     List<TaskEntity> findByPriorityInAndStatusNot(List<Priority> priorities, TaskStatus status);
+
+    List<TaskEntity> findByTagsContaining(TagEntity tag);
 }

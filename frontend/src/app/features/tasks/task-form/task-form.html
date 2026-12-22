@@ -1,6 +1,6 @@
-<h1>Nouvelle Tâche</h1>
+<h1>{{ tagsId ? 'Modifier ' + intituleInitial() : 'Nouvelle tâche' }}</h1>
 
-<form (submit)="save($event)">
+<form class="task-form" (submit)="save($event)">
   <label for="title">Titre</label>
   <input id="title" type="text" [formField]="taskForm.title" />
   <label for="description">Description</label>
@@ -18,10 +18,19 @@
 
   <label for="dueDate">Echéance</label>
   <input id="dueDate" type="date" [formField]="taskForm.dueDate" />
-  <label for="tags">Etiquette</label>
-  <select id="tags" multiple disabled>
-    <option>La séléction des tags est pour tout bientôt</option>
-  </select>
+  <fieldset class="tags-choice">
+  <legend>Étiquettes</legend>
+  @for (tag of tags(); track tag.id) {
+    <label>
+      <input
+        type="checkbox"
+        [checked]="model().tagIds.includes(tag.id)"
+        (change)="basculerTag(tag.id, $any($event.target).checked)"
+      />
+      {{ tag.name }}
+    </label>
+  }
+</fieldset>
 
   <button type="submit">Enregistrer</button>
 </form>

@@ -51,7 +51,7 @@ T025/T027 contract tests.
 | GET | `/tags` | List all tags (default + custom), with `isDefault`/`isProtected` flags. |
 | POST | `/tags` | Create a custom tag (FR-015). |
 | PUT | `/tags/{id}` | Rename a tag; `422 REGLE_METIER_VIOLEE` if the tag is protected (FR-036, FR-040). |
-| DELETE | `/tags/{id}` | Delete a custom tag; `422 REGLE_METIER_VIOLEE` if protected; reassigns orphaned tasks to `Autre` (FR-036). |
+| DELETE | `/tags/{id}` | Delete a custom tag; `422 REGLE_METIER_VIOLEE` if protected; reassigns orphaned tasks to `Autre` (FR-036). Returns `200 OK`. |
 
 ## Mood / fatigue
 

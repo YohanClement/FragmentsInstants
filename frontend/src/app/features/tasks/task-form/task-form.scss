@@ -1,0 +1,53 @@
+.task-form {
+  display: flex;
+  flex-direction: column;      // tout empilé
+  gap: 0.4rem;
+  max-width: 50rem;
+  margin: 0 auto;              // colonne centrée
+  padding: 0 1rem 2rem;
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font: inherit;             // même police que la page
+    margin-bottom: 0.8rem;     // sépare les groupes
+  }
+
+  textarea {
+
+    field-sizing: content;   // la hauteur suit le contenu
+    min-height: 3rem;        // taille de départ
+    overflow: hidden;        // pas de barre de défilement
+    resize: none;            // plus de poignée d'étirement          // étirable en hauteur seulement
+  }
+
+  button {
+    align-self: center;        // pas étiré sur toute la largeur
+    margin-top: 1rem;
+  }
+}
+
+.tags-choice {
+  display: flex;
+  flex-wrap: wrap;             // à la ligne quand la place manque
+  gap: 0.75rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  
+  label {
+    display: inline-flex;  // case et texte forment un seul bloc
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;   // jamais de coupure à l'intérieur
+  }
+
+  input {
+    accent-color: var(--color-heliotrope);  // couleur de la case cochée
+  }
+}

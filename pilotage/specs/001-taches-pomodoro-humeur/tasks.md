@@ -173,16 +173,16 @@ shared frontend scaffolding every user story builds on.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T059 [P] [US4] Contract tests for tag CRUD + protection in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/TagControllerTest.java`: `POST /tags` creates a custom tag (FR-015); `PUT /tags/{id}` on `Autre` returns `422 REGLE_METIER_VIOLEE`; `DELETE /tags/{id}` on `Autre` returns `422 REGLE_METIER_VIOLEE` (FR-036).
-- [ ] T060 [P] [US4] Contract test for the delete-cascade in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/TagDeletionCascadeTest.java`: deleting a custom tag that is a task's *only* tag reassigns that task to `Autre` before the tag row is removed; deleting a tag that is one of several on a task only removes that association (FR-036). Distinct from T030's task-update-triggered `Autre` rule.
+- [X] T059 [P] [US4] Contract tests for tag CRUD + protection in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/TagControllerTest.java`: `POST /tags` creates a custom tag (FR-015); `PUT /tags/{id}` on `Autre` returns `422 REGLE_METIER_VIOLEE`; `DELETE /tags/{id}` on `Autre` returns `422 REGLE_METIER_VIOLEE` (FR-036).
+- [X] T060 [P] [US4] Contract test for the delete-cascade in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/TagDeletionCascadeTest.java`: deleting a custom tag that is a task's *only* tag reassigns that task to `Autre` before the tag row is removed; deleting a tag that is one of several on a task only removes that association (FR-036). Distinct from T030's task-update-triggered `Autre` rule.
 
 ### Implementation for User Story 4
 
-- [ ] T061 [US4] Implement `TagService` in `backend/src/main/java/com/fragmentsinstants/application/TagService.java`: create, rename (throws `BusinessRuleException` if `isProtected`), delete (throws `BusinessRuleException` if `isProtected`; otherwise reassigns orphaned tasks to `Autre` before deleting, per T060).
-- [ ] T062 [US4] Implement `TagRequest`/`TagResponse` DTOs + `TagController` in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/TagController.java`.
-- [ ] T063 [P] [US4] Implement the `TagsApi` Angular service in `frontend/src/app/core/services/tags-api.ts`.
-- [ ] T064 [US4] Implement the tag management screen in `frontend/src/app/features/tags/tags-page/` (`tags-page.ts`/`.html`/`.scss`): list, create, rename, delete, with `Autre`'s rename/delete controls disabled and labeled as protected.
-- [ ] T065 [US4] Wire the live tag list from `TagsApi` into the US1 task form's tag selector, replacing the T038 placeholder, in `frontend/src/app/features/tasks/task-form/task-form.ts`.
+- [X] T061 [US4] Implement `TagService` in `backend/src/main/java/com/fragmentsinstants/application/TagService.java`: create, rename (throws `BusinessRuleException` if `isProtected`), delete (throws `BusinessRuleException` if `isProtected`; otherwise reassigns orphaned tasks to `Autre` before deleting, per T060).
+- [X] T062 [US4] Implement `TagRequest`/`TagResponse` DTOs + `TagController` in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/TagController.java`.
+- [X] T063 [P] [US4] Implement the `TagsApi` Angular service in `frontend/src/app/core/services/tags-api.ts`.
+- [X] T064 [US4] Implement the tag management screen in `frontend/src/app/features/tags/tags-page/` (`tags-page.ts`/`.html`/`.scss`): list, create, rename, delete, with `Autre`'s rename/delete controls hidden, without any "protected" label (user decision, 2026-12-22, replaces "disabled and labeled as protected").
+- [X] T065 [US4] Wire the live tag list from `TagsApi` into the US1 task form's tag selector, replacing the T038 placeholder, in `frontend/src/app/features/tasks/task-form/task-form.ts`.
 
 **Checkpoint**: Tag CRUD, protection, and cascade reassignment are functional (quickstart.md scenario 4).
 
