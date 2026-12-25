@@ -196,12 +196,12 @@ shared frontend scaffolding every user story builds on.
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T066 [P] [US5] Domain unit tests for `WeeklyMoodFatigueAverage` in `backend/src/test/java/com/fragmentsinstants/domain/WeeklyMoodFatigueAverageTest.java`: averages each of the 3 scales only over days present in the current week; an empty week returns an explicit "no data" marker, never `0` (FR-030, constitution V).
+- [x] T066 [P] [US5] Domain unit tests for `WeeklyMoodFatigueAverage` in `backend/src/test/java/com/fragmentsinstants/domain/WeeklyMoodFatigueAverageTest.java`: averages each of the 3 scales only over days present in the current week; an empty week returns an explicit "no data" marker, never `0` (FR-030, constitution V).
 - [ ] T067 [P] [US5] Contract tests for `GET`/`PUT /mood-entries/today` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/MoodEntryControllerTest.java`: first `PUT` creates the day's entry; a second `PUT` the same day updates it in place (no duplicate row, FR-019); any score outside 1–7 is rejected as `422 REGLE_METIER_VIOLEE`.
 
 ### Implementation for User Story 5
 
-- [ ] T068 [US5] Implement the `WeeklyMoodFatigueAverage` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/WeeklyMoodFatigueAverage.java` to pass T066.
+- [x] T068 [US5] Implement the `WeeklyMoodFatigueAverage` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/WeeklyMoodFatigueAverage.java` to pass T066.
 - [ ] T069 [US5] Implement `MoodEntryService` in `backend/src/main/java/com/fragmentsinstants/application/MoodEntryService.java`: upsert-by-date (FR-019), range fetch for trend charts.
 - [ ] T070 [US5] Implement `MoodEntryRequest`/`Response` DTOs (including the static extremes-explanation text, FR-018) + `MoodEntryController` in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/MoodEntryController.java`.
 - [ ] T071 [P] [US5] Implement the `MoodApi` Angular service in `frontend/src/app/core/services/mood-api.ts`.
