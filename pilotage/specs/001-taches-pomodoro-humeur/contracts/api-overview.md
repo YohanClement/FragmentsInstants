@@ -57,7 +57,7 @@ T025/T027 contract tests.
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/mood-entries/today` | Fetch today's entry if it exists (FR-017), plus static extremes-explanation text (FR-018). |
+| GET | `/mood-entries/today` | Fetch today's entry (FR-017): `200` with the entry itself (`MoodEntry`, no envelope), or `200` with an empty body when today has no entry yet (read as `null` by the front; never a 404, never 0-value scores). The extremes-explanation text (FR-018) is static UI wording held by the Angular mood page, not returned here (user decision 2026-12-26). |
 | PUT | `/mood-entries/today` | Upsert today's three scores (FR-019) — create if absent, overwrite in place if present. |
 | GET | `/mood-entries?from=&to=` | Range fetch for the trend charts (FR-022); days without an entry are simply absent from the response (never a 0-value entry — FR-030). |
 
