@@ -248,8 +248,22 @@ pass; front suite: 16 files / 31 tests pass.
   `task-form.ts` has a `tagsId` field duplicating `taskId` (it holds the task id); typos "Echéance"
   (task form), "Nom de la tag" and missing final periods (tags page); tag names are not `strip()`ped;
   `TaskDto` still has its own `TagResponse`, identical to `TagDto`'s.
-**Resume at T066 (Phase 7, US5: mood and fatigue; `WeeklyMoodFatigueAverage` domain tests first).**
-See the FR-018 open point below before T070.
+**Phase 7 (US5, mood and fatigue) in progress (2026-12-26)**: the backend is complete (T066–T070, all
+ticked, committed and pushed on `dev`). Full backend suite: 87 tests pass.
+- `domain/`: `MoodSummary` (the 3 `int` scores, no date) → `WeeklyMoodFatigueAverage.of(list)` returns
+  `Optional<GlobalAverageMood>` (3 `double`s; empty week = `Optional.empty()`, never 0). The mapping
+  to `null` per scale is left to the dashboard DTO (T077).
+- `application/MoodEntryService`: `saveToday` (create or update, score outside 1–7 → 422), `getToday`
+  (`Optional`), `getBetween`. User decision: the three rejection messages stay identical for now
+  (they do not name the score concerned).
+- `MoodEntryRepository.findByDateBetweenOrderByDateAsc` returns a sorted `List` (it was an `Optional`,
+  which would fail with two entries in the range). `Between` is right here: whole days, both ends included.
+- `MoodEntryController` + `dto/MoodEntryDto`: `GET`/`PUT /mood-entries/today` (`GET` = 200 with an empty
+  body when today has no entry) and `GET /mood-entries?from=&to=`, which has no web test yet (add one
+  with the charts, Phase 9). `@NotNull` needs `Integer`: it does nothing on an `int`.
+**Resume at T071 (front, not started).** First remove `TodayMoodResponse` from
+`mood-entry.model.ts`, then create `MoodApi` in `core/services/mood-api.ts` (`getToday` →
+`MoodEntry | null`, `saveToday`, `list(from, to)`), then T072 (entry screen).
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
@@ -264,13 +278,9 @@ Open points to revisit (not blockers):
   files (disconnect DBeaver first). Real changes go in a new `V4__…` migration.
 - The spike files (`V0__spike.sql`, `SpikeItem`, `SpikeItemRepository`, `SpikeRepositoryTest`) can
   now be deleted, since T005–T017 have landed; the test DB name `spike-test.db` can be renamed then.
-- FR-018 extremes-explanation text (decided 2026-11-20: keep option A for now). The contract makes
-  `GET /mood-entries/today` return an envelope `{ entry: MoodEntry | null, <explanation text> }`
-  (front model `TodayMoodResponse`, T021; back DTO T070). Option B, preferred on reflection: the
-  text is static UI wording, so it could live in the Angular mood component, and the endpoint
-  would return `MoodEntry | null` directly. Reminder: the text must differ per scale (mood 7 = good,
-  fatigue 7 = very tired). Revisit before T070; if B, update `contracts/api-overview.md`, T070, the
-  front mood component task, and `TodayMoodResponse`.
+- FR-018 extremes-explanation text: decided 2026-12-26, option B. It is static text in the Angular
+  mood page (T072), different per scale (mood 7 = good, fatigue 7 = very tired), not sent by the
+  backend. The contract, T070 and T072 are updated; `TodayMoodResponse` is still to be removed (T071).
 - Tag breakdown (`GET /stats/tag-breakdown`): the front model `TagShare` (T021) carries a
   `durationMinutes` field in addition to the percentage, kept by choice for tooltips. This is an
   addition to `contracts/api-overview.md` (which only promises percentages): add it to the contract
