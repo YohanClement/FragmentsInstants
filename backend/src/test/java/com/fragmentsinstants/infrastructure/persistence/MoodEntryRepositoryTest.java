@@ -3,6 +3,7 @@ package com.fragmentsinstants.infrastructure.persistence;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
@@ -33,12 +34,14 @@ public class MoodEntryRepositoryTest {
     void testFindByDateBetween() {
         MoodEntryEntity mood1 = new MoodEntryEntity(LocalDate.now(), 1, 7,5);
         MoodEntryEntity mood2 = new MoodEntryEntity(LocalDate.now().minusDays(2), 5, 6,4);
-
+        MoodEntryEntity mood3 = new MoodEntryEntity(LocalDate.now().minusDays(1), 5, 6,4);
+        
         moodEntryRepository.save(mood1);
         moodEntryRepository.save(mood2);
+        moodEntryRepository.save(mood3);
 
-        Optional<MoodEntryEntity> result = moodEntryRepository.findByDateBetween(LocalDate.now().minusDays(1), LocalDate.now().plusDays(1));
+        List<MoodEntryEntity> result = moodEntryRepository.findByDateBetweenOrderByDateAsc(LocalDate.now().minusDays(1), LocalDate.now().plusDays(1));
 
-        assertThat(result).contains(mood1);
+        assertThat(result).containsExactly(mood3, mood1);
     }
 }

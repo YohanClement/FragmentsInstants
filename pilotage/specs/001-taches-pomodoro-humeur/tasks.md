@@ -202,7 +202,7 @@ shared frontend scaffolding every user story builds on.
 ### Implementation for User Story 5
 
 - [x] T068 [US5] Implement the `WeeklyMoodFatigueAverage` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/WeeklyMoodFatigueAverage.java` to pass T066.
-- [ ] T069 [US5] Implement `MoodEntryService` in `backend/src/main/java/com/fragmentsinstants/application/MoodEntryService.java`: upsert-by-date (FR-019), range fetch for trend charts.
+- [x] T069 [US5] Implement `MoodEntryService` in `backend/src/main/java/com/fragmentsinstants/application/MoodEntryService.java`: upsert-by-date (FR-019), range fetch for trend charts.
 - [ ] T070 [US5] Implement `MoodEntryRequest`/`Response` DTOs (three scores in the request, no date; no extremes-explanation text: it lives in the front, see T072, user decision 2026-12-26) + `MoodEntryController` in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/MoodEntryController.java`.
 - [ ] T071 [P] [US5] Implement the `MoodApi` Angular service in `frontend/src/app/core/services/mood-api.ts`.
 - [ ] T072 [US5] Implement the daily mood/fatigue entry screen in `frontend/src/app/features/mood/mood-entry-page/` (`mood-entry-page.ts`/`.html`/`.scss`): three 1–7 inputs, the extremes-explanation text per scale (FR-018, static text written in this component, different for each scale: 7 = good for mood but very tired for fatigue; user decision 2026-12-26), upsert on submit. Remove the `TodayMoodResponse` envelope from `mood-entry.model.ts` (T021): `GET /mood-entries/today` returns `MoodEntry | null`.
