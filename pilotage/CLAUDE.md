@@ -244,12 +244,11 @@ pass; front suite: 16 files / 31 tests pass.
   model, prefilled on edit), title depends on create/edit.
 - Testing lesson: after a request in a `@Transactional` test, `entityManager.flush()` + `clear()`
   before re-reading, else the cached objects hide what was (not) written.
-- Left over: `task-form.spec.ts` fakes neither `TasksApi` nor `TagsApi` (real requests in tests);
-  `task-form.ts` has a `tagsId` field duplicating `taskId` (it holds the task id); typos "Echéance"
+- Left over (`task-form.spec.ts` fakes `TagsApi` since 2026-12-26, no real request left): `task-form.ts` has a `tagsId` field duplicating `taskId` (it holds the task id); typos "Echéance"
   (task form), "Nom de la tag" and missing final periods (tags page); tag names are not `strip()`ped;
   `TaskDto` still has its own `TagResponse`, identical to `TagDto`'s.
-**Phase 7 (US5, mood and fatigue) in progress (2026-12-26)**: the backend is complete (T066–T070, all
-ticked, committed and pushed on `dev`). Full backend suite: 87 tests pass.
+**Phase 7 (US5, mood and fatigue, T066–T072) is complete** (2026-12-26), merged into `master`. Backend
+suite: 87 tests pass; front suite: 17 files / 34 tests pass, with no unhandled error.
 - `domain/`: `MoodSummary` (the 3 `int` scores, no date) → `WeeklyMoodFatigueAverage.of(list)` returns
   `Optional<GlobalAverageMood>` (3 `double`s; empty week = `Optional.empty()`, never 0). The mapping
   to `null` per scale is left to the dashboard DTO (T077).
@@ -261,9 +260,16 @@ ticked, committed and pushed on `dev`). Full backend suite: 87 tests pass.
 - `MoodEntryController` + `dto/MoodEntryDto`: `GET`/`PUT /mood-entries/today` (`GET` = 200 with an empty
   body when today has no entry) and `GET /mood-entries?from=&to=`, which has no web test yet (add one
   with the charts, Phase 9). `@NotNull` needs `Integer`: it does nothing on an `int`.
-**Resume at T071 (front, not started).** First remove `TodayMoodResponse` from
-`mood-entry.model.ts`, then create `MoodApi` in `core/services/mood-api.ts` (`getToday` →
-`MoodEntry | null`, `saveToday`, `list(from, to)`), then T072 (entry screen).
+- Front: `MoodApi` (`getToday` → `MoodEntry | null`, `putToday`, `get(from, to)`); `TodayMoodResponse` removed.
+- `mood-entry-page`: three `type="range"` sliders with Signal Forms (`min` 1, `max` 7). User decision:
+  they start at 4 when today has no entry, with no "not chosen" state; nothing is saved without a click
+  on "Enregistrer". Loaded scores are copied one by one, so `id`/`date`/`updatedAt` are never sent back.
+  The value follows the thumb: `[style.--ratio]="(score - 1) / 6"` read by `left: calc(…)` in the `.scss`.
+  Each slider's `aria-describedby` points at its `.scale-bounds` block, which holds the FR-018 texts.
+- The spec uses three different scores, so that two swapped fields are detected.
+- Left over: the `=== 0 ? '–' :` tests in `mood-entry-page.html` are dead code (0 can no longer occur).
+**Resume at T073 (Phase 8, US3, dashboard; backend, not started)**: `DailyProgressTest`, before the
+`DailyProgress` formula (T075).
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
@@ -280,7 +286,7 @@ Open points to revisit (not blockers):
   now be deleted, since T005–T017 have landed; the test DB name `spike-test.db` can be renamed then.
 - FR-018 extremes-explanation text: decided 2026-12-26, option B. It is static text in the Angular
   mood page (T072), different per scale (mood 7 = good, fatigue 7 = very tired), not sent by the
-  backend. The contract, T070 and T072 are updated; `TodayMoodResponse` is still to be removed (T071).
+  backend. The contract, T070 and T072 are updated; `TodayMoodResponse` was removed (T071).
 - Tag breakdown (`GET /stats/tag-breakdown`): the front model `TagShare` (T021) carries a
   `durationMinutes` field in addition to the percentage, kept by choice for tooltips. This is an
   addition to `contracts/api-overview.md` (which only promises percentages): add it to the contract
