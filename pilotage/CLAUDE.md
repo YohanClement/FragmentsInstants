@@ -229,16 +229,54 @@ for` not matching the `id`, labels copied from examples ("Lancer la tâche", "T�
 changes the mode, never the task). `pomodoro-page.spec.ts` fakes the timer with its **public** facade
 only (4 real `signal`s: `state`, `mode`, `taskId`, `display`; 7 `vi.fn()` methods; no type annotation,
 which would require every member) and `TasksApi`. Full front suite: 15 files / 29 tests pass.
-**US2 is complete on `dev`.** Next: run quickstart.md scenario 2 with both apps running, then merge
-US2 into `master` with a `--no-ff` merge commit ("US2 : …"), then the next phase in tasks.md.
+**US2 is complete.**
+**Phase 6 (US4, tags, T059–T065) is complete** (2026-12-22). US2 and US4 were merged into `master`
+(`befe90b`, `3467ddb`) and pushed; `dev` and `master` have the same content. The user validated US4;
+whether quickstart.md scenario 2 (Pomodoro) was run by hand is not recorded. Backend suite: 80 tests
+pass; front suite: 16 files / 31 tests pass.
+- `application/TagService`: create, rename, delete, list. `Autre` is protected; duplicate names are
+  compared in Java (`findAll` + `equalsIgnoreCase`, accents included), excluding the renamed tag;
+  delete detaches the tag from its tasks (`findByTagsContaining`) and gives `Autre` to tasks left
+  with none. `TagController` + `dto/TagDto`; `DELETE /tags/{id}` returns 200 (added to the contract).
+- Front: `TagsApi`; `tags-page` (list, create with Signal Forms, inline rename, delete with
+  `confirm`, form in a sticky column). User decision: `Autre`'s buttons are hidden, with no
+  "protected" label (recorded in tasks.md T064). `task-form`: tag checkboxes (`tagIds` in the form
+  model, prefilled on edit), title depends on create/edit.
+- Testing lesson: after a request in a `@Transactional` test, `entityManager.flush()` + `clear()`
+  before re-reading, else the cached objects hide what was (not) written.
+- Left over (`task-form.spec.ts` fakes `TagsApi` since 2026-12-26, no real request left): `task-form.ts` has a `tagsId` field duplicating `taskId` (it holds the task id); typos "Echéance"
+  (task form), "Nom de la tag" and missing final periods (tags page); tag names are not `strip()`ped;
+  `TaskDto` still has its own `TagResponse`, identical to `TagDto`'s.
+**Phase 7 (US5, mood and fatigue, T066–T072) is complete** (2026-12-26), merged into `master`. Backend
+suite: 87 tests pass; front suite: 17 files / 34 tests pass, with no unhandled error.
+- `domain/`: `MoodSummary` (the 3 `int` scores, no date) → `WeeklyMoodFatigueAverage.of(list)` returns
+  `Optional<GlobalAverageMood>` (3 `double`s; empty week = `Optional.empty()`, never 0). The mapping
+  to `null` per scale is left to the dashboard DTO (T077).
+- `application/MoodEntryService`: `saveToday` (create or update, score outside 1–7 → 422), `getToday`
+  (`Optional`), `getBetween`. User decision: the three rejection messages stay identical for now
+  (they do not name the score concerned).
+- `MoodEntryRepository.findByDateBetweenOrderByDateAsc` returns a sorted `List` (it was an `Optional`,
+  which would fail with two entries in the range). `Between` is right here: whole days, both ends included.
+- `MoodEntryController` + `dto/MoodEntryDto`: `GET`/`PUT /mood-entries/today` (`GET` = 200 with an empty
+  body when today has no entry) and `GET /mood-entries?from=&to=`, which has no web test yet (add one
+  with the charts, Phase 9). `@NotNull` needs `Integer`: it does nothing on an `int`.
+- Front: `MoodApi` (`getToday` → `MoodEntry | null`, `putToday`, `get(from, to)`); `TodayMoodResponse` removed.
+- `mood-entry-page`: three `type="range"` sliders with Signal Forms (`min` 1, `max` 7). User decision:
+  they start at 4 when today has no entry, with no "not chosen" state; nothing is saved without a click
+  on "Enregistrer". Loaded scores are copied one by one, so `id`/`date`/`updatedAt` are never sent back.
+  The value follows the thumb: `[style.--ratio]="(score - 1) / 6"` read by `left: calc(…)` in the `.scss`.
+  Each slider's `aria-describedby` points at its `.scale-bounds` block, which holds the FR-018 texts.
+- The spec uses three different scores, so that two swapped fields are detected.
+- Left over: the `=== 0 ? '–' :` tests in `mood-entry-page.html` are dead code (0 can no longer occur).
+**Resume at T073 (Phase 8, US3, dashboard; backend, not started)**: `DailyProgressTest`, before the
+`DailyProgress` formula (T075).
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
 - The root `README.md` still describes the Angular CLI commands; move it into `frontend/` or rewrite it.
-- Case-insensitive tag uniqueness does not cover accented letters under SQLite: `upper()` and
-  `COLLATE NOCASE` only fold A–Z, so `findByNameIgnoreCase("écriture")` does not find `Écriture`
-  (documented by `TagRepositoryTest`). Handle it in the tag service (e.g. Java
-  `equalsIgnoreCase`) in T061 `TagService`, with a case in T059.
+- SQLite's case folding covers A–Z only: `findByNameIgnoreCase("écriture")` does not find `Écriture`
+  (documented by `TagRepositoryTest`). Handled for tags in `TagService` (T061); keep it in mind for
+  any other case-insensitive lookup.
 - SQLite stores `NUMERIC(4,2)` as a float; `BigDecimal` stays the Java type for exact calculations.
 - Never edit an applied migration, even for whitespace: Flyway checksums the file text and refuses
   to start (`Migration checksum mismatch`), in tests (`target/spike-test.db`) and in the app
@@ -246,13 +284,9 @@ Open points to revisit (not blockers):
   files (disconnect DBeaver first). Real changes go in a new `V4__…` migration.
 - The spike files (`V0__spike.sql`, `SpikeItem`, `SpikeItemRepository`, `SpikeRepositoryTest`) can
   now be deleted, since T005–T017 have landed; the test DB name `spike-test.db` can be renamed then.
-- FR-018 extremes-explanation text (decided 2026-11-20: keep option A for now). The contract makes
-  `GET /mood-entries/today` return an envelope `{ entry: MoodEntry | null, <explanation text> }`
-  (front model `TodayMoodResponse`, T021; back DTO T070). Option B, preferred on reflection: the
-  text is static UI wording, so it could live in the Angular mood component, and the endpoint
-  would return `MoodEntry | null` directly. Reminder: the text must differ per scale (mood 7 = good,
-  fatigue 7 = very tired). Revisit before T070; if B, update `contracts/api-overview.md`, T070, the
-  front mood component task, and `TodayMoodResponse`.
+- FR-018 extremes-explanation text: decided 2026-12-26, option B. It is static text in the Angular
+  mood page (T072), different per scale (mood 7 = good, fatigue 7 = very tired), not sent by the
+  backend. The contract, T070 and T072 are updated; `TodayMoodResponse` was removed (T071).
 - Tag breakdown (`GET /stats/tag-breakdown`): the front model `TagShare` (T021) carries a
   `durationMinutes` field in addition to the percentage, kept by choice for tooltips. This is an
   addition to `contracts/api-overview.md` (which only promises percentages): add it to the contract

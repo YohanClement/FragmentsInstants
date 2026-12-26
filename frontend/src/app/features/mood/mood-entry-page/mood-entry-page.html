@@ -1,1 +1,79 @@
-<p>mood-entry-page works!</p>
+<h1>Humeur du jour</h1>
+<p role="status" class="status-message">{{ message() }}</p>
+<form (submit)="saveMoodEntry($event)" novalidate>
+  <div class="field">
+    <label for="moodScore">Humeur</label>
+    <input
+      id="moodScore"
+      type="range"
+      aria-describedby="moodScoreHelp"
+      [formField]="moodForm.moodScore"
+    />
+    <div class="scale-track">
+      <span class="scale-value" aria-hidden="true" [style.--ratio]="(mood().moodScore - 1) / 6">
+        {{ mood().moodScore === 0 ? '–' : mood().moodScore }}
+      </span>
+    </div>
+    <div class="scale-bounds" id="moodScoreHelp">
+      <span>1 : pas le moral</span>
+      <span>7 : très bonne</span>
+    </div>
+    @if (moodForm.moodScore().touched() && moodForm.moodScore().invalid()) {
+      <p class="field-hint">{{ moodForm.moodScore().errors()[0].message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="physicalFatigueScore">Fatigue Physique</label>
+    <input
+      id="physicalFatigueScore"
+      type="range"
+      aria-describedby="physicalFatigueScoreHelp"
+      [formField]="moodForm.physicalFatigueScore"
+    />
+    <div class="scale-track">
+      <span
+        class="scale-value"
+        aria-hidden="true"
+        [style.--ratio]="(mood().physicalFatigueScore - 1) / 6"
+      >
+        {{ mood().physicalFatigueScore === 0 ? '–' : mood().physicalFatigueScore }}
+      </span>
+    </div>
+    <div class="scale-bounds" id="physicalFatigueScoreHelp">
+      <span>1 : en pleine forme</span>
+      <span>7 : épuisée</span>
+    </div>
+    @if (moodForm.physicalFatigueScore().touched() && moodForm.physicalFatigueScore().invalid()) {
+      <p class="field-hint">{{ moodForm.physicalFatigueScore().errors()[0].message }}</p>
+    }
+  </div>
+
+  <div class="field">
+    <label for="mentalFatigueScore">Fatigue Mentale</label>
+    <input
+      id="mentalFatigueScore"
+      type="range"
+      aria-describedby="mentalFatigueScoreHelp"
+      [formField]="moodForm.mentalFatigueScore"
+    />
+    <div class="scale-track">
+      <span
+        class="scale-value"
+        aria-hidden="true"
+        [style.--ratio]="(mood().mentalFatigueScore - 1) / 6"
+      >
+        {{ mood().mentalFatigueScore === 0 ? '–' : mood().mentalFatigueScore }}
+      </span>
+    </div>
+    <div class="scale-bounds" id="mentalFatigueScoreHelp">
+      <span>1 : en pleine forme</span>
+      <span>7 : épuisée</span>
+    </div>
+    @if (moodForm.mentalFatigueScore().touched() && moodForm.mentalFatigueScore().invalid()) {
+      <p class="field-hint">{{ moodForm.mentalFatigueScore().errors()[0].message }}</p>
+    }
+  </div>
+
+  <button type="submit">Enregistrer</button>
+</form>

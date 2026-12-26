@@ -7,11 +7,6 @@ export interface MoodEntry {
   updatedAt: string;
 }
 
-export interface TodayMoodResponse {
-  moodEntry: MoodEntry | null;
-  extremesExplanation: string;
-}
-
 export interface MoodEntryRequest {
   moodScore: number;
   physicalFatigueScore: number;
