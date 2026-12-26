@@ -30,7 +30,7 @@ public class MoodEntryService {
         Optional<MoodEntryEntity> alreadyPresent = moodEntryRepository.findByDate(today);
 
         if(alreadyPresent.isPresent()) {
-            MoodEntryEntity moodEntry = alreadyPresent.orElseThrow();
+            MoodEntryEntity moodEntry = alreadyPresent.get();
             moodEntry.setMoodScore(moodScore);
             moodEntry.setMentalFatigueScore(mentalFatigueScore);
             moodEntry.setPhysicalFatigueScore(physicalFatigueScore);
