@@ -82,6 +82,7 @@ public class DashboardControllerTest {
         mockMvc.perform(get("/dashboard/today"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.todaysTasks[?(@.title == 'DueYesterday')]").exists())
+        .andExpect(jsonPath("$.todaysTasks[?(@.title == 'DoneNow')]").exists())
         .andExpect(jsonPath("$.todaysTasks[?(@.title == 'ToDO')]").doesNotExist())
         .andExpect(jsonPath("$.completedTaskTodayCount").value(1))
         .andExpect(jsonPath("$.weightedProgress").value(25.0));
