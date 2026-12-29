@@ -268,8 +268,24 @@ suite: 87 tests pass; front suite: 17 files / 34 tests pass, with no unhandled e
   Each slider's `aria-describedby` points at its `.scale-bounds` block, which holds the FR-018 texts.
 - The spec uses three different scores, so that two swapped fields are detected.
 - Left over: the `=== 0 ? '–' :` tests in `mood-entry-page.html` are dead code (0 can no longer occur).
-**Resume at T073 (Phase 8, US3, dashboard; backend, not started)**: `DailyProgressTest`, before the
-`DailyProgress` formula (T075).
+**Phase 8 (US3, dashboard) in progress (2026-12-29)**: T073–T076 done, committed and pushed on `dev`.
+Backend suite: 94 tests, 90 pass; the 4 `DashboardControllerTest` tests are red on purpose (404) until T077.
+- `DailyProgress.percentage(finished weight, planned weight)`: `BigDecimal`, 2 decimals half up, `× 100`
+  **before** dividing (rounding last). Left over: `DailyProgressTest` still rounds 1/6, which also passes
+  when `100 ÷ planned` is rounded first; 100/150 → 66.67 would catch that mistake.
+- `application/DashboardService.getToday()` returns the record `DashboardSummary` (domain types and
+  entities, not JSON). User decision: `todaysTasks` includes the tasks completed today
+  (`TaskService.getPlannedTodayTasks()`), unlike the `today` filter. Focus time: seconds summed, then `/ 60`.
+  Mood week: Monday to Sunday (`TemporalAdjusters.previousOrSame`).
+- Pitfalls met: a `@Service` with `@Transactional` needs a visible constructor (CGLIB subclass); two Maven
+  runs at once on the same `target/` give false failures ("No qualifying bean").
+- The user asked for very small steps ("petit bout par petit bout"), with a table "example → your code".
+**Resume at T077, petit bout 1 (nothing written yet)**: 1) `dto/DashboardDto` with
+`WeeklyMoodFatigueAveragesResponse(Double mood, Double physicalFatigue, Double mentalFatigue)` (`Double`,
+so that an empty week gives `null`); 2) `DashboardResponse`, with the JSON names of `dashboard.model.ts`
+(they differ from `DashboardSummary`: `completedTaskTodayCount`, `cumulativeFocusTimeMinutes`,
+`pomodorosRemainingBeforeLongBreak`, `nextBreakType`, `weeklyMoodFatigueAverages`); 3) the conversion
+(`TaskResponse.from` needs the real and remaining minutes, from `TaskService`); 4) `DashboardController`.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
