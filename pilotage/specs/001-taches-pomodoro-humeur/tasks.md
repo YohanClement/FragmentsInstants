@@ -224,7 +224,7 @@ shared frontend scaffolding every user story builds on.
 
 ### Implementation for User Story 3
 
-- [ ] T075 [US3] Implement the `DailyProgress` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/DailyProgress.java` to pass T073.
+- [x] T075 [US3] Implement the `DailyProgress` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/DailyProgress.java` to pass T073.
 - [ ] T076 [US3] Implement `DashboardService` in `backend/src/main/java/com/fragmentsinstants/application/DashboardService.java`, composing `TaskService` (FR-006 "prévue aujourd'hui" set + `TaskWeight`), `PomodoroSessionService`/`FocusTimeTotal`/`PomodoroDailyCount`/`PomodorosBeforeLongBreak` (reading the threshold from `SettingsService`), and `MoodEntryService`/`WeeklyMoodFatigueAverage` into one aggregate — nothing here is persisted (constitution III).
 - [ ] T077 [US3] Implement `DashboardResponse` DTO + `DashboardController` (`GET /dashboard/today`) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/DashboardController.java`.
 - [ ] T078 [P] [US3] Implement the `DashboardApi` Angular service in `frontend/src/app/core/services/dashboard-api.ts`.
