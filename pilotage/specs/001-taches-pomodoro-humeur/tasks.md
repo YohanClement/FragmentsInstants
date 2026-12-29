@@ -219,7 +219,7 @@ shared frontend scaffolding every user story builds on.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T073 [P] [US3] Domain unit tests for `DailyProgress` in `backend/src/test/java/com/fragmentsinstants/domain/DailyProgressTest.java`: `(sum weights completed today ÷ sum weights planned today) × 100`; denominator `0` → `0%`, never an error (FR-028).
+- [x] T073 [P] [US3] Domain unit tests for `DailyProgress` in `backend/src/test/java/com/fragmentsinstants/domain/DailyProgressTest.java`: `(sum weights completed today ÷ sum weights planned today) × 100`; denominator `0` → `0%`, never an error (FR-028). User decision 2026-12-29: `percentage(finished weight, planned weight)` takes and returns `BigDecimal`, rounded to 2 decimals (half up).
 - [ ] T074 [P] [US3] Contract tests for `GET /dashboard/today` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/DashboardControllerTest.java`: weighted progress %, cumulative focus time, completed-today count, Pomodoro-completed-today count, `pomodorosRemainingBeforeLongBreak` + `nextBreakType` (FR-038), `weeklyMoodFatigueAverages` with `null` per scale when the week is empty (FR-039).
 
 ### Implementation for User Story 3
