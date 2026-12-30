@@ -268,8 +268,8 @@ suite: 87 tests pass; front suite: 17 files / 34 tests pass, with no unhandled e
   Each slider's `aria-describedby` points at its `.scale-bounds` block, which holds the FR-018 texts.
 - The spec uses three different scores, so that two swapped fields are detected.
 - Left over: the `=== 0 ? '–' :` tests in `mood-entry-page.html` are dead code (0 can no longer occur).
-**Phase 8 (US3, dashboard) in progress (2026-12-29)**: T073–T076 done, committed and pushed on `dev`.
-Backend suite: 94 tests, 90 pass; the 4 `DashboardControllerTest` tests are red on purpose (404) until T077.
+**Phase 8 (US3, dashboard, T073–T080) is complete** (2026-12-30), merged into `master`. Backend suite:
+94 tests pass; front suite: 18 files / 37 tests pass.
 - `DailyProgress.percentage(finished weight, planned weight)`: `BigDecimal`, 2 decimals half up, `× 100`
   **before** dividing (rounding last). Left over: `DailyProgressTest` still rounds 1/6, which also passes
   when `100 ÷ planned` is rounded first; 100/150 → 66.67 would catch that mistake.
@@ -280,12 +280,20 @@ Backend suite: 94 tests, 90 pass; the 4 `DashboardControllerTest` tests are red 
 - Pitfalls met: a `@Service` with `@Transactional` needs a visible constructor (CGLIB subclass); two Maven
   runs at once on the same `target/` give false failures ("No qualifying bean").
 - The user asked for very small steps ("petit bout par petit bout"), with a table "example → your code".
-**Resume at T077, petit bout 1 (nothing written yet)**: 1) `dto/DashboardDto` with
-`WeeklyMoodFatigueAveragesResponse(Double mood, Double physicalFatigue, Double mentalFatigue)` (`Double`,
-so that an empty week gives `null`); 2) `DashboardResponse`, with the JSON names of `dashboard.model.ts`
-(they differ from `DashboardSummary`: `completedTaskTodayCount`, `cumulativeFocusTimeMinutes`,
-`pomodorosRemainingBeforeLongBreak`, `nextBreakType`, `weeklyMoodFatigueAverages`); 3) the conversion
-(`TaskResponse.from` needs the real and remaining minutes, from `TaskService`); 4) `DashboardController`.
+- `DashboardController` + `dto/DashboardDto`: a controller that converts tasks to `TaskResponse` needs
+  Spring's `@Transactional` on the class (like `TaskController`), because `TaskEntity.tags` is `LAZY` and
+  `open-in-view` is `false`. Without it: 500 (`LazyInitializationException`) in the real app, while the
+  `@Transactional` tests stay green. Check such endpoints on the running app.
+- Always compile with `clean`: VS Code compiles into the same `target/`, so `mvnw compile` alone can
+  report success on code that does not compile.
+- Front: `DashboardApi.getToday()`; `dashboard-page` shows the running timer (`PomodoroTimerService`, hidden
+  in `STANDBY`), cards (`.cards`/`.card`), next break, and two lists side by side, `toDoTasks` and
+  `completedTasks` (`computed`; user decision). Averages use `DecimalPipe` (`'1.0-1'`). The spec fakes
+  `DashboardApi` and the timer.
+- Left over: example names remain in the front (`.loan-lists`, two test names of `dashboard-page.spec.ts`),
+  and the sentence before the long break reads "1 pomodoros" and suggests there is no rest until then.
+**Resume at T081 (Phase 9, US6, charts; backend, not started)**: `TagPercentageBreakdownTest`, before the
+`TagPercentageBreakdown` formula (T083). Read the "Tag breakdown" open point below first.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
