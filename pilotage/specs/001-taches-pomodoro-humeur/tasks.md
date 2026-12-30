@@ -244,7 +244,7 @@ shared frontend scaffolding every user story builds on.
 ### Tests for User Story 6 ⚠️
 
 - [x] T081 [P] [US6] Domain unit tests for `TagPercentageBreakdown` in `backend/src/test/java/com/fragmentsinstants/domain/TagPercentageBreakdownTest.java`: percentages from a pre-aggregated tag→time map; total `0` → every tag `0%` (FR-031).
-- [ ] T082 [P] [US6] Contract tests for the four stats endpoints in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/StatsControllerTest.java`: `/stats/tag-breakdown` sums to 100% once ≥1 minute is recorded (SC-008) and attributes a taskless/orphaned-task Focus session's time entirely to `Autre` (FR-031); `/stats/weekly-focus` returns all 7 days Monday→Sunday including 0-value days (FR-021); `/stats/mood-fatigue-trend` returns 3 independent series with no entry substituted as 0 on missing days; `/stats/completed-tasks-by-day` counts by `completedAt` date (FR-023).
+- [x] T082 [P] [US6] Contract tests for the four stats endpoints in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/StatsControllerTest.java`: `/stats/tag-breakdown` sums to 100% once ≥1 minute is recorded (SC-008) and attributes a taskless/orphaned-task Focus session's time entirely to `Autre` (FR-031); `/stats/weekly-focus` returns all 7 days Monday→Sunday including 0-value days (FR-021); `/stats/mood-fatigue-trend` returns 3 independent series with no entry substituted as 0 on missing days; `/stats/completed-tasks-by-day` counts by `completedAt` date (FR-023).
 
 ### Implementation for User Story 6
 
