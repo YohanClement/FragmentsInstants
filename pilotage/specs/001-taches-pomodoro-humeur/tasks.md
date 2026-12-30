@@ -229,7 +229,7 @@ shared frontend scaffolding every user story builds on.
 - [x] T077 [US3] Implement `DashboardResponse` DTO + `DashboardController` (`GET /dashboard/today`) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/DashboardController.java`.
 - [x] T078 [P] [US3] Implement the `DashboardApi` Angular service in `frontend/src/app/core/services/dashboard-api.ts`.
 - [x] T079 [US3] Implement the dashboard screen in `frontend/src/app/features/dashboard/dashboard-page/` (`dashboard-page.ts`/`.html`/`.scss`): current Pomodoro state, today's tasks, weighted progress, focus time, completed/Pomodoro counts, remaining-before-long-break + next break type, and the three weekly mood/fatigue cards (each showing "aucune donnée" when `null`). User decision 2026-12-30: the tasks completed today are shown in their own list, next to the tasks still to do.
-- [ ] T080 [P] [US3] Angular component test for the dashboard (critical screen) in `frontend/src/app/features/dashboard/dashboard-page/dashboard-page.spec.ts`: renders `0%` progress without error when no tasks are planned; renders "aucune donnée" cards when the week has no mood entries.
+- [x] T080 [P] [US3] Angular component test for the dashboard (critical screen) in `frontend/src/app/features/dashboard/dashboard-page/dashboard-page.spec.ts`: renders `0%` progress without error when no tasks are planned; renders "aucune donnée" cards when the week has no mood entries.
 
 **Checkpoint**: The dashboard is functional end-to-end (quickstart.md scenario 3).
 
