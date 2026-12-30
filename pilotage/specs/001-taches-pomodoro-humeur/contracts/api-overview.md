@@ -71,7 +71,7 @@ T025/T027 contract tests.
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/stats/tag-breakdown?period=today\|week` | Donut data: percentage per tag, computed session by session over the period — each eligible Focus session's duration is split across its task's current tags, or attributed entirely to `Autre` if it has no task (FR-031). Always sums to 100% once ≥1 minute is recorded (SC-008). |
+| GET | `/stats/tag-breakdown?period=today\|week` | Donut data (client's brief, section 7): `totalMinutes` (total focus time over the period, shown at the center) and `tags`, a list of `tagId`, `tagName`, `durationMinutes`, `percentage`. Computed session by session over the period — each eligible Focus session's duration is split across its task's current tags, or attributed entirely to `Autre` if it has no task (FR-031). Percentages always sum to 100% (rounding aside) once ≥1 minute is recorded (SC-008). |
 | GET | `/stats/weekly-focus` | Monday→Sunday focus-time histogram for the current week, including 0-value days (FR-021). |
 | GET | `/stats/mood-fatigue-trend?from=&to=` | Three independent series (mood, physical fatigue, mental fatigue) for the requested range (FR-022); front end handles per-series show/hide. |
 | GET | `/stats/completed-tasks-by-day?from=&to=` | Count of tasks completed per day (FR-023), keyed by `completedAt` date. |
