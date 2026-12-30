@@ -219,17 +219,17 @@ shared frontend scaffolding every user story builds on.
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T073 [P] [US3] Domain unit tests for `DailyProgress` in `backend/src/test/java/com/fragmentsinstants/domain/DailyProgressTest.java`: `(sum weights completed today ÷ sum weights planned today) × 100`; denominator `0` → `0%`, never an error (FR-028).
-- [ ] T074 [P] [US3] Contract tests for `GET /dashboard/today` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/DashboardControllerTest.java`: weighted progress %, cumulative focus time, completed-today count, Pomodoro-completed-today count, `pomodorosRemainingBeforeLongBreak` + `nextBreakType` (FR-038), `weeklyMoodFatigueAverages` with `null` per scale when the week is empty (FR-039).
+- [x] T073 [P] [US3] Domain unit tests for `DailyProgress` in `backend/src/test/java/com/fragmentsinstants/domain/DailyProgressTest.java`: `(sum weights completed today ÷ sum weights planned today) × 100`; denominator `0` → `0%`, never an error (FR-028). User decision 2026-12-29: `percentage(finished weight, planned weight)` takes and returns `BigDecimal`, rounded to 2 decimals (half up).
+- [x] T074 [P] [US3] Contract tests for `GET /dashboard/today` in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/DashboardControllerTest.java`: weighted progress %, cumulative focus time, completed-today count, Pomodoro-completed-today count, `pomodorosRemainingBeforeLongBreak` + `nextBreakType` (FR-038), `weeklyMoodFatigueAverages` with `null` per scale when the week is empty (FR-039).
 
 ### Implementation for User Story 3
 
-- [ ] T075 [US3] Implement the `DailyProgress` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/DailyProgress.java` to pass T073.
-- [ ] T076 [US3] Implement `DashboardService` in `backend/src/main/java/com/fragmentsinstants/application/DashboardService.java`, composing `TaskService` (FR-006 "prévue aujourd'hui" set + `TaskWeight`), `PomodoroSessionService`/`FocusTimeTotal`/`PomodoroDailyCount`/`PomodorosBeforeLongBreak` (reading the threshold from `SettingsService`), and `MoodEntryService`/`WeeklyMoodFatigueAverage` into one aggregate — nothing here is persisted (constitution III).
-- [ ] T077 [US3] Implement `DashboardResponse` DTO + `DashboardController` (`GET /dashboard/today`) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/DashboardController.java`.
-- [ ] T078 [P] [US3] Implement the `DashboardApi` Angular service in `frontend/src/app/core/services/dashboard-api.ts`.
-- [ ] T079 [US3] Implement the dashboard screen in `frontend/src/app/features/dashboard/dashboard-page/` (`dashboard-page.ts`/`.html`/`.scss`): current Pomodoro state, today's tasks, weighted progress, focus time, completed/Pomodoro counts, remaining-before-long-break + next break type, and the three weekly mood/fatigue cards (each showing "aucune donnée" when `null`).
-- [ ] T080 [P] [US3] Angular component test for the dashboard (critical screen) in `frontend/src/app/features/dashboard/dashboard-page/dashboard-page.spec.ts`: renders `0%` progress without error when no tasks are planned; renders "aucune donnée" cards when the week has no mood entries.
+- [x] T075 [US3] Implement the `DailyProgress` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/DailyProgress.java` to pass T073.
+- [x] T076 [US3] Implement `DashboardService` in `backend/src/main/java/com/fragmentsinstants/application/DashboardService.java`, composing `TaskService` (FR-006 "prévue aujourd'hui" set + `TaskWeight`), `PomodoroSessionService`/`FocusTimeTotal`/`PomodoroDailyCount`/`PomodorosBeforeLongBreak` (reading the threshold from `SettingsService`), and `MoodEntryService`/`WeeklyMoodFatigueAverage` into one aggregate — nothing here is persisted (constitution III). User decision 2026-12-29: `todaysTasks` includes the tasks completed today (unlike the `today` filter, which hides them).
+- [x] T077 [US3] Implement `DashboardResponse` DTO + `DashboardController` (`GET /dashboard/today`) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/DashboardController.java`.
+- [x] T078 [P] [US3] Implement the `DashboardApi` Angular service in `frontend/src/app/core/services/dashboard-api.ts`.
+- [x] T079 [US3] Implement the dashboard screen in `frontend/src/app/features/dashboard/dashboard-page/` (`dashboard-page.ts`/`.html`/`.scss`): current Pomodoro state, today's tasks, weighted progress, focus time, completed/Pomodoro counts, remaining-before-long-break + next break type, and the three weekly mood/fatigue cards (each showing "aucune donnée" when `null`). User decision 2026-12-30: the tasks completed today are shown in their own list, next to the tasks still to do.
+- [x] T080 [P] [US3] Angular component test for the dashboard (critical screen) in `frontend/src/app/features/dashboard/dashboard-page/dashboard-page.spec.ts`: renders `0%` progress without error when no tasks are planned; renders "aucune donnée" cards when the week has no mood entries.
 
 **Checkpoint**: The dashboard is functional end-to-end (quickstart.md scenario 3).
 

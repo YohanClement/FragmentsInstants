@@ -1,1 +1,94 @@
-<p>dashboard-page works!</p>
+<h1>Ma journée</h1>
+<p role="status" class="status-message">{{ message() }}</p>
+
+@if (timer.state() !== 'STANDBY') {
+  <p>
+    Minuteur en cours : {{ timer.display() }}
+    @if (timer.state() === 'PAUSED') {
+      (en pause)
+    }
+  </p>
+}
+
+@if (dashboard(); as day) {
+  <div class="cards">
+    <p class="card">
+      <span>Progression du jour</span> <strong>{{ day.weightedProgress }} %</strong>
+    </p>
+    <p class="card">
+      <span>Temps de focus</span> <strong>{{ day.cumulativeFocusTimeMinutes }} min </strong>
+    </p>
+    <p class="card">
+      <span>Tâches terminées</span> <strong>{{ day.completedTaskTodayCount }} </strong>
+    </p>
+    <p class="card">
+      <span>Pomodoros terminés</span> <strong>{{ day.pomodoroDailyCount }} </strong>
+    </p>
+  </div>
+  <p>
+    @if (day.nextBreakType === 'LONGUE') {
+      Une longue pause bien méritée !
+    } @else {
+      Encore {{ day.pomodorosRemainingBeforeLongBreak }} pomodoros avant de pouvoir prendre un peu
+      de repos.
+    }
+  </p>
+
+  <div class="task-lists">
+    <section>
+      <h2>Tâches du jour</h2>
+      <ul>
+        @for (task of toDoTasks(); track task.id) {
+          <li>{{ task.title }}</li>
+        } @empty {
+          <li>Aucune tâche aujourd'hui</li>
+        }
+      </ul>
+    </section>
+
+    @if (completedTasks().length > 0) {
+      <section>
+        <h2>Tâches terminées du jour</h2>
+        <ul>
+          @for (task of completedTasks(); track task.id) {
+            <li class="completed">{{ task.title }}</li>
+          }
+        </ul>
+      </section>
+    }
+  </div>
+  <h2>Ma semaine</h2>
+  <div class="cards">
+    <p class="card">
+      <span>Humeur</span>
+      <strong>
+        @if (day.weeklyMoodFatigueAverages.mood) {
+          {{ day.weeklyMoodFatigueAverages.mood | number: '1.0-1' }} / 7
+        } @else {
+          aucune donnée
+        }
+      </strong>
+    </p>
+    <p class="card">
+      <span>Fatigue physique</span>
+      <strong>
+        @if (day.weeklyMoodFatigueAverages.physicalFatigue !== null) {
+          {{ day.weeklyMoodFatigueAverages.physicalFatigue | number: '1.0-1' }} / 7
+        } @else {
+          aucune donnée
+        }
+      </strong>
+    </p>
+
+    <p class="card">
+      <span>Fatigue mentale</span>
+      <strong>
+        @if (day.weeklyMoodFatigueAverages.mentalFatigue !== null) {
+          {{ day.weeklyMoodFatigueAverages.mentalFatigue | number: '1.0-1' }} / 7
+        } @else {
+          aucune donnée
+        }
+      </strong>
+    </p>
+  </div>
+}
