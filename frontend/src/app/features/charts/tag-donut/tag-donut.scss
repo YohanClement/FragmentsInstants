@@ -1,5 +1,21 @@
+:host {
+  display: block;
+  max-width: 60rem;
+  margin: 1rem 0; // centre la page
+  padding: 0 3rem; // évite de coller aux bords
+}
+
+.chart-layout {
+  display: flex; // les deux blocs côte à côte
+  flex-wrap: wrap; // la liste repasse dessous sur un petit écran
+  align-items: center; // centrés en hauteur l'un par rapport à l'autre
+  gap: 2rem; // l'espace entre les deux
+  margin-top: 2rem; // l'espace sous les boutons
+}
+
 .chart {
   position: relative;
+  flex: 1 1 16rem; // occupe la place disponible, à partir de 16rem
   max-width: 20rem;
 }
 
@@ -11,6 +27,16 @@
   place-items: center; // au milieu, dans les deux sens
   font-weight: 600;
   pointer-events: none; // laisse passer la souris vers le graphique
+}
+
+.chart-list {
+  list-style: none; // enlève les points
+  margin: 0;
+  padding: 0; // enlève le décalage à gauche laissé par les points
+}
+
+.chart-list li {
+  margin-bottom: 0.5rem; // un peu d'air entre les lignes
 }
 
 .swatch {

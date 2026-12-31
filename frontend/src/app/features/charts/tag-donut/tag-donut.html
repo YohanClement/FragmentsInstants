@@ -6,17 +6,19 @@
 <button type="button" [attr.aria-pressed]="period() === 'week'" (click)="selectPeriod('week')">
   Cette semaine
 </button>
-<div class="chart">
-  <canvas baseChart type="doughnut" [data]="chartData()" [legend]="false"></canvas>
-  <p class="chart-center">{{ breakdown()?.totalMinutes ?? 0 }} min</p>
+<div class="chart-layout">
+  <div class="chart">
+    <canvas baseChart type="doughnut" [data]="chartData()" [legend]="false"></canvas>
+    <p class="chart-center">{{ breakdown()?.totalMinutes ?? 0 }} min</p>
+  </div>
+  @if (breakdown(); as tags) {
+    <ul class="chart-list">
+      @for (tag of tags.tags; track tag.tagId) {
+        <li>
+          <span class="swatch" [style.background-color]="colorOf($index)"></span>
+          {{ tag.tagName }} : {{ tag.durationMinutes }} min ({{ tag.percentage }} %)
+        </li>
+      }
+    </ul>
+  }
 </div>
-@if (breakdown(); as tags) {
-  <ul>
-    @for (tag of tags.tags; track tag.tagId) {
-      <li>
-        <span class="swatch" [style.background-color]="colorOf($index)"></span>
-        {{ tag.tagName }} : {{ tag.durationMinutes }} min ({{ tag.percentage }} %)
-      </li>
-    }
-  </ul>
-}
