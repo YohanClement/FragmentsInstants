@@ -39,6 +39,7 @@
   border-radius: 50%;
 }
 
-button{
-  gap: 200px;
+.periods {
+  display: flex; // les boutons côte à côte
+  gap: 1rem; // l'espace entre les boutons
 }

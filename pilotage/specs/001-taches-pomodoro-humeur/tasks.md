@@ -256,7 +256,7 @@ shared frontend scaffolding every user story builds on.
 - [x] T088 [P] [US6] Implement the weekly focus histogram component (Mon→Sun, including 0-value days) in `frontend/src/app/features/charts/weekly-focus-chart/`.
 - [x] T089 [P] [US6] Implement the mood/fatigue trend chart component with 3 independently toggleable series in `frontend/src/app/features/charts/mood-fatigue-trend-chart/`.
 - [x] T090 [P] [US6] Implement the completed-tasks-by-day bar chart component in `frontend/src/app/features/charts/completed-tasks-chart/`.
-- [ ] T091 [US6] Implement the visualizations screen assembling the four chart components in `frontend/src/app/features/charts/charts-page/` (`charts-page.ts`/`.html`/`.scss`).
+- [x] T091 [US6] Implement the visualizations screen assembling the four chart components in `frontend/src/app/features/charts/charts-page/` (`charts-page.ts`/`.html`/`.scss`).
 
 **Checkpoint**: All visualizations are functional (quickstart.md scenario 6).
 
