@@ -292,8 +292,31 @@ suite: 87 tests pass; front suite: 17 files / 34 tests pass, with no unhandled e
   `DashboardApi` and the timer.
 - Left over: example names remain in the front (`.loan-lists`, two test names of `dashboard-page.spec.ts`),
   and the sentence before the long break reads "1 pomodoros" and suggests there is no rest until then.
-**Resume at T081 (Phase 9, US6, charts; backend, not started)**: `TagPercentageBreakdownTest`, before the
-`TagPercentageBreakdown` formula (T083). Read the "Tag breakdown" open point below first.
+**Phase 9 (US6, charts) in progress (2026-12-31)**: T081–T086 done, the backend part is complete. Backend
+suite: 103 tests pass; front suite: 19 files / 38 tests pass.
+- `TagPercentageBreakdown.apply(Map<Long, BigDecimal>)`: tag id → seconds in, tag id → percentage out
+  (2 decimals half up). It computes the total itself; total 0 keeps every tag, at 0.
+- `application/StatsService`: `getWeeklyFocus()`, `getMoodEntries(from, to)`, `getCompletedTasksByDay(from, to)`
+  and `getTagBreakdown(from, to)`, which starts from all the tags at 0 and shares each session between the
+  current tags of its task (`Autre` without a task). The "FOCUS and >= 60 s" rule is not rewritten: each
+  session goes through `FocusTimeTotal.sum(List.of(summary))`. The period total adds up whole seconds, not
+  the shares (rounding could lose a minute).
+- `StatsController` returns the `application/` records directly (`DailyFocus`, `DailyCompletedTasks`,
+  `TagBreakdown`/`TagShare`: contract names, no entity); only the trend has a DTO
+  (`StatsDto.MoodFatigueTrendResponse`). `period` is a `String` turned into dates by a `switch`; any other
+  value gives 400 (no test for it).
+- Contract completed after the brief (user decision): the donut also returns `totalMinutes` and a duration per
+  tag (section 7); `completed-tasks-by-day` returns every day of the range, 0 included (section 11), unlike
+  the mood trend, where a day without an entry is absent.
+- Front: `StatsApi` (4 methods) and the `TagBreakdown` model. `http.get<T>` trusts the type it is given: a wrong
+  model compiles and only shows up as an empty chart.
+- Working with the user: examples need a table "example → your code"; names copied from the example are the
+  most frequent slip, so check them at each step.
+- Left over: the test name `deliveredParcelsAreCountedByDay` (`StatsControllerTest`) comes from an example.
+**Resume at T087 (tag donut), piece 1 of 4, not started**: 1) `provideCharts(withDefaultRegisterables())` in
+`app.config.ts`, generate `features/charts/tag-donut`, show `<app-tag-donut />` in `charts-page`; 2) a donut
+with made-up figures; 3) the real data; 4) today/week choice, total time in the center, duration and
+percentage of each tag (brief, section 7).
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
@@ -311,11 +334,6 @@ Open points to revisit (not blockers):
 - FR-018 extremes-explanation text: decided 2026-12-26, option B. It is static text in the Angular
   mood page (T072), different per scale (mood 7 = good, fatigue 7 = very tired), not sent by the
   backend. The contract, T070 and T072 are updated; `TodayMoodResponse` was removed (T071).
-- Tag breakdown (`GET /stats/tag-breakdown`): the front model `TagShare` (T021) carries a
-  `durationMinutes` field in addition to the percentage, kept by choice for tooltips. This is an
-  addition to `contracts/api-overview.md` (which only promises percentages): add it to the contract
-  and to the backend stats DTO when building that endpoint. The percentage still comes from the
-  backend (`TagPercentageBreakdown`), never recomputed in the front.
 - Brief-vs-spec gaps noticed while doing T023, not yet reviewed (precedence rule applies): side
   navigation with a "Bilan hebdo" entry (the app shell nav is currently a plain top `<nav>`),
   weekly synthesis (brief section 12), a quote/short sentence on the dashboard. Palette roles from
