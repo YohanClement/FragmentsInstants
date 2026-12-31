@@ -27,3 +27,8 @@ export interface DailyCompletedTask {
   date: string;
   count: number;
 }
+
+export interface TagBreakdown {
+  totalMinutes: number;
+  tags: TagShare[];
+}
