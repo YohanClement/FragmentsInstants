@@ -250,7 +250,7 @@ shared frontend scaffolding every user story builds on.
 
 - [x] T083 [US6] Implement the `TagPercentageBreakdown` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/TagPercentageBreakdown.java` to pass T081.
 - [x] T084 [US6] Implement `StatsService` in `backend/src/main/java/com/fragmentsinstants/application/StatsService.java`: the session-by-session tag allocation described in data-model.md's TaskTag section (each eligible `FOCUS` session split across its task's *current* tags, or attributed wholly to `Autre` if `taskId` is null) feeding `TagPercentageBreakdown`; the Monday→Sunday focus histogram via `FocusTimeTotal` per day; the mood/fatigue trend via `MoodEntryRepository` range queries; completed-tasks-by-day via `TaskRepository`.
-- [ ] T085 [US6] Implement the stats DTOs + `StatsController` (the four `GET` endpoints from contracts/api-overview.md) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/StatsController.java`.
+- [x] T085 [US6] Implement the stats DTOs + `StatsController` (the four `GET` endpoints from contracts/api-overview.md) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/StatsController.java`.
 - [ ] T086 [P] [US6] Implement the `StatsApi` Angular service in `frontend/src/app/core/services/stats-api.ts`.
 - [ ] T087 [US6] Implement the tag donut chart component (ng2-charts, today/week toggle) in `frontend/src/app/features/charts/tag-donut/` (`tag-donut.ts`/`.html`/`.scss`).
 - [ ] T088 [P] [US6] Implement the weekly focus histogram component (Mon→Sun, including 0-value days) in `frontend/src/app/features/charts/weekly-focus-chart/`.
