@@ -10,7 +10,7 @@ export class MoodApi {
   private readonly url = `${environment.apiBaseUrl}/mood-entries`;
 
   get(from: string, to: string): Observable<MoodEntry[]> {
-    return this.http.get<MoodEntry[]>(this.url, {params: {from, to}});
+    return this.http.get<MoodEntry[]>(this.url, { params: { from, to } });
   }
 
   getToday(): Observable<MoodEntry | null> {

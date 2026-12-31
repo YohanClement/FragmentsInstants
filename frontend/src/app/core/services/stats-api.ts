@@ -2,7 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { Observable } from 'rxjs';
-import { DailyCompletedTask, MoodFatigueTrend, StatsPeriod, TagBreakdown, WeeklyFocus } from '../models/stats.model';
+import {
+  DailyCompletedTask,
+  MoodFatigueTrend,
+  StatsPeriod,
+  TagBreakdown,
+  WeeklyFocus,
+} from '../models/stats.model';
 
 @Service()
 export class StatsApi {
@@ -18,10 +24,14 @@ export class StatsApi {
   }
 
   getCompletedTasksByDay(from: string, to: string): Observable<DailyCompletedTask[]> {
-    return this.http.get<DailyCompletedTask[]>(`${this.url}/completed-tasks-by-day`, { params: { from, to } });
+    return this.http.get<DailyCompletedTask[]>(`${this.url}/completed-tasks-by-day`, {
+      params: { from, to },
+    });
   }
 
   getMoodFatigueTrend(from: string, to: string): Observable<MoodFatigueTrend> {
-    return this.http.get<MoodFatigueTrend>(`${this.url}/mood-fatigue-trend`, { params: { from, to } });
+    return this.http.get<MoodFatigueTrend>(`${this.url}/mood-fatigue-trend`, {
+      params: { from, to },
+    });
   }
 }

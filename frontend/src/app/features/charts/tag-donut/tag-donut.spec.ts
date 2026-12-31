@@ -5,7 +5,7 @@ import { TagBreakdown } from '../../../core/models/stats.model';
 import { StatsApi } from '../../../core/services/stats-api';
 
 describe('TagDonut', () => {
-   const visits: TagBreakdown = {
+  const visits: TagBreakdown = {
     totalMinutes: 40,
     tags: [
       { tagId: 1, tagName: 'Salle A', durationMinutes: 30, percentage: 75 },
@@ -32,7 +32,6 @@ describe('TagDonut', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
 
   it('should show the duration and the share of each tag', () => {
     const page: HTMLElement = fixture.nativeElement;

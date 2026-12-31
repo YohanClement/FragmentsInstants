@@ -9,7 +9,7 @@ export function weekDays(today: Date): string[] {
   for (let i = 0; i < 7; i++) {
     const day = new Date(today);
     const daysSinceMonday = (today.getDay() + 6) % 7;
-    day.setDate((today.getDate() - daysSinceMonday) + i);
+    day.setDate(today.getDate() - daysSinceMonday + i);
     days.push(toIsoDate(day));
   }
   return days;

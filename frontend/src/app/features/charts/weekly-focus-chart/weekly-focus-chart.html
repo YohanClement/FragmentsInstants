@@ -1,5 +1,11 @@
 <h2>Focus de la semaine</h2>
-<p role="status" class="status-message">{{message()}}</p>
+<p role="status" class="status-message">{{ message() }}</p>
 <div class="chart">
-  <canvas baseChart type="bar" [data]="chartData()" [options]="chartOptions" [legend]="false"></canvas>
+  <canvas
+    baseChart
+    type="bar"
+    [data]="chartData()"
+    [options]="chartOptions"
+    [legend]="false"
+  ></canvas>
 </div>

@@ -19,18 +19,18 @@
   <label for="dueDate">Echéance</label>
   <input id="dueDate" type="date" [formField]="taskForm.dueDate" />
   <fieldset class="tags-choice">
-  <legend>Étiquettes</legend>
-  @for (tag of tags(); track tag.id) {
-    <label>
-      <input
-        type="checkbox"
-        [checked]="model().tagIds.includes(tag.id)"
-        (change)="basculerTag(tag.id, $any($event.target).checked)"
-      />
-      {{ tag.name }}
-    </label>
-  }
-</fieldset>
+    <legend>Étiquettes</legend>
+    @for (tag of tags(); track tag.id) {
+      <label>
+        <input
+          type="checkbox"
+          [checked]="model().tagIds.includes(tag.id)"
+          (change)="basculerTag(tag.id, $any($event.target).checked)"
+        />
+        {{ tag.name }}
+      </label>
+    }
+  </fieldset>
 
   <button type="submit">Enregistrer</button>
 </form>

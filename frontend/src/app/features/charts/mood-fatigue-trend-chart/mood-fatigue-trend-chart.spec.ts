@@ -5,21 +5,20 @@ import { of } from 'rxjs';
 import { StatsApi } from '../../../core/services/stats-api';
 
 describe('MoodFatigueTrendChart', () => {
-   const trend: MoodFatigueTrend = {
+  const trend: MoodFatigueTrend = {
     mood: [
       { date: '2026-12-11', value: 7 },
       { date: '2026-12-13', value: 1 },
     ],
     physicalFatigue: [
-      { date: '2026-12-11', value: 2},
-      { date: '2026-12-12', value: 4},
-      { date: '2026-12-13', value: 1}
+      { date: '2026-12-11', value: 2 },
+      { date: '2026-12-12', value: 4 },
+      { date: '2026-12-13', value: 1 },
     ],
     mentalFatigue: [
-      { date: '2026-12-12', value: 5},
-      { date: '2026-12-13', value: 6}
+      { date: '2026-12-12', value: 5 },
+      { date: '2026-12-13', value: 6 },
     ],
-
   };
 
   const fakeStatsApi = { getMoodFatigueTrend: vi.fn().mockReturnValue(of(trend)) };

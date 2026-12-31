@@ -34,7 +34,9 @@ export class CompletedTasksChart {
     this.statsApi.getCompletedTasksByDay(this.week[0], this.week[6]).subscribe({
       next: (days) => this.days.set(days),
       error: () =>
-        this.message.set("Les tâches terminées n'ont pas pu être chargées, tu peux recharger la page."),
+        this.message.set(
+          "Les tâches terminées n'ont pas pu être chargées, tu peux recharger la page.",
+        ),
     });
   }
 
