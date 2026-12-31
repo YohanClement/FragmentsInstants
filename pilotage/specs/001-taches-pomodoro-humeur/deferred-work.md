@@ -76,3 +76,12 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
 - [ ] Facultatif : le commentaire `// --- 3. Valeurs déduites` est placé après `modeDurationMs` et
   `nextMode`, qui sont aussi des valeurs déduites, et `tick()` est rangée entre les champs et les
   `computed`. Regrouper : champs, valeurs déduites, constructeur, actions publiques, méthodes privées.
+
+## T089 : courbes humeur et fatigue (`frontend/src/app/features/charts/mood-fatigue-trend-chart/`)
+
+### Accessibilité
+
+- [ ] **Masquer une courbe au clavier.** On masque une courbe en cliquant sur la légende de Chart.js, qui
+  est dessinée dans le `<canvas>` : elle n'est accessible ni au clavier, ni aux lecteurs d'écran.
+  Piste : trois boutons avec `aria-pressed`, comme les filtres de la page Tâches, et la propriété
+  `hidden` de chaque série.
