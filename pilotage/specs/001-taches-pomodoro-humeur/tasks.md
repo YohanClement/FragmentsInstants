@@ -243,20 +243,20 @@ shared frontend scaffolding every user story builds on.
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T081 [P] [US6] Domain unit tests for `TagPercentageBreakdown` in `backend/src/test/java/com/fragmentsinstants/domain/TagPercentageBreakdownTest.java`: percentages from a pre-aggregated tag→time map; total `0` → every tag `0%` (FR-031).
-- [ ] T082 [P] [US6] Contract tests for the four stats endpoints in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/StatsControllerTest.java`: `/stats/tag-breakdown` sums to 100% once ≥1 minute is recorded (SC-008) and attributes a taskless/orphaned-task Focus session's time entirely to `Autre` (FR-031); `/stats/weekly-focus` returns all 7 days Monday→Sunday including 0-value days (FR-021); `/stats/mood-fatigue-trend` returns 3 independent series with no entry substituted as 0 on missing days; `/stats/completed-tasks-by-day` counts by `completedAt` date (FR-023).
+- [x] T081 [P] [US6] Domain unit tests for `TagPercentageBreakdown` in `backend/src/test/java/com/fragmentsinstants/domain/TagPercentageBreakdownTest.java`: percentages from a pre-aggregated tag→time map; total `0` → every tag `0%` (FR-031).
+- [x] T082 [P] [US6] Contract tests for the four stats endpoints in `backend/src/test/java/com/fragmentsinstants/infrastructure/web/StatsControllerTest.java`: `/stats/tag-breakdown` sums to 100% once ≥1 minute is recorded (SC-008) and attributes a taskless/orphaned-task Focus session's time entirely to `Autre` (FR-031); `/stats/weekly-focus` returns all 7 days Monday→Sunday including 0-value days (FR-021); `/stats/mood-fatigue-trend` returns 3 independent series with no entry substituted as 0 on missing days; `/stats/completed-tasks-by-day` counts by `completedAt` date (FR-023).
 
 ### Implementation for User Story 6
 
-- [ ] T083 [US6] Implement the `TagPercentageBreakdown` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/TagPercentageBreakdown.java` to pass T081.
-- [ ] T084 [US6] Implement `StatsService` in `backend/src/main/java/com/fragmentsinstants/application/StatsService.java`: the session-by-session tag allocation described in data-model.md's TaskTag section (each eligible `FOCUS` session split across its task's *current* tags, or attributed wholly to `Autre` if `taskId` is null) feeding `TagPercentageBreakdown`; the Monday→Sunday focus histogram via `FocusTimeTotal` per day; the mood/fatigue trend via `MoodEntryRepository` range queries; completed-tasks-by-day via `TaskRepository`.
-- [ ] T085 [US6] Implement the stats DTOs + `StatsController` (the four `GET` endpoints from contracts/api-overview.md) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/StatsController.java`.
-- [ ] T086 [P] [US6] Implement the `StatsApi` Angular service in `frontend/src/app/core/services/stats-api.ts`.
-- [ ] T087 [US6] Implement the tag donut chart component (ng2-charts, today/week toggle) in `frontend/src/app/features/charts/tag-donut/` (`tag-donut.ts`/`.html`/`.scss`).
-- [ ] T088 [P] [US6] Implement the weekly focus histogram component (Mon→Sun, including 0-value days) in `frontend/src/app/features/charts/weekly-focus-chart/`.
-- [ ] T089 [P] [US6] Implement the mood/fatigue trend chart component with 3 independently toggleable series in `frontend/src/app/features/charts/mood-fatigue-trend-chart/`.
-- [ ] T090 [P] [US6] Implement the completed-tasks-by-day bar chart component in `frontend/src/app/features/charts/completed-tasks-chart/`.
-- [ ] T091 [US6] Implement the visualizations screen assembling the four chart components in `frontend/src/app/features/charts/charts-page/` (`charts-page.ts`/`.html`/`.scss`).
+- [x] T083 [US6] Implement the `TagPercentageBreakdown` pure formula in `backend/src/main/java/com/fragmentsinstants/domain/TagPercentageBreakdown.java` to pass T081.
+- [x] T084 [US6] Implement `StatsService` in `backend/src/main/java/com/fragmentsinstants/application/StatsService.java`: the session-by-session tag allocation described in data-model.md's TaskTag section (each eligible `FOCUS` session split across its task's *current* tags, or attributed wholly to `Autre` if `taskId` is null) feeding `TagPercentageBreakdown`; the Monday→Sunday focus histogram via `FocusTimeTotal` per day; the mood/fatigue trend via `MoodEntryRepository` range queries; completed-tasks-by-day via `TaskRepository`.
+- [x] T085 [US6] Implement the stats DTOs + `StatsController` (the four `GET` endpoints from contracts/api-overview.md) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/StatsController.java`.
+- [x] T086 [P] [US6] Implement the `StatsApi` Angular service in `frontend/src/app/core/services/stats-api.ts`.
+- [x] T087 [US6] Implement the tag donut chart component (ng2-charts, today/week toggle) in `frontend/src/app/features/charts/tag-donut/` (`tag-donut.ts`/`.html`/`.scss`).
+- [x] T088 [P] [US6] Implement the weekly focus histogram component (Mon→Sun, including 0-value days) in `frontend/src/app/features/charts/weekly-focus-chart/`.
+- [x] T089 [P] [US6] Implement the mood/fatigue trend chart component with 3 independently toggleable series in `frontend/src/app/features/charts/mood-fatigue-trend-chart/`.
+- [x] T090 [P] [US6] Implement the completed-tasks-by-day bar chart component in `frontend/src/app/features/charts/completed-tasks-chart/`.
+- [x] T091 [US6] Implement the visualizations screen assembling the four chart components in `frontend/src/app/features/charts/charts-page/` (`charts-page.ts`/`.html`/`.scss`).
 
 **Checkpoint**: All visualizations are functional (quickstart.md scenario 6).
 

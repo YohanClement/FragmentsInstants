@@ -19,16 +19,16 @@ export class TaskForm {
     priority: 'NORMALE' as TaskPriority,
     estimatedMinutes: null as number | null,
     dueDate: '',
-    tagIds: [] as number[], 
+    tagIds: [] as number[],
   });
   private readonly taskApi = inject(TasksApi);
   private readonly tagsApi = inject(TagsApi);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly taskId = this.route.snapshot.paramMap.get('id');
-  protected readonly tagsId = inject(ActivatedRoute).snapshot.paramMap.get('id')
+  protected readonly tagsId = inject(ActivatedRoute).snapshot.paramMap.get('id');
   protected readonly intituleInitial = signal('');
-  protected readonly tags= signal<Tag[]>([])
+  protected readonly tags = signal<Tag[]>([]);
 
   protected readonly taskForm = form(this.model, (path) => {
     required(path.title);
@@ -60,8 +60,8 @@ export class TaskForm {
           estimatedMinutes: task.estimatedMinutes,
           dueDate: task.dueDate ?? '',
           tagIds: task.tags.map((tag) => tag.id),
-        })},
-    );
+        });
+      });
     }
 
     this.tagsApi.list().subscribe((tags) => this.tags.set(tags));
@@ -69,9 +69,9 @@ export class TaskForm {
 
   protected basculerTag(id: number, cochee: boolean): void {
     this.model.update((m) => ({
-      ...m,                                      // garde les autres champs
+      ...m, // garde les autres champs
       tagIds: cochee
-        ? [...m.tagIds, id]                    // ajoute
+        ? [...m.tagIds, id] // ajoute
         : m.tagIds.filter((autre) => autre !== id), // retire
     }));
   }

@@ -12,10 +12,10 @@ describe('TaskForm', () => {
 
   beforeEach(async () => {
     fauxTagsApi = { list: vi.fn().mockReturnValue(of([])) };
-    
+
     await TestBed.configureTestingModule({
       imports: [TaskForm],
-      providers: [provideRouter([]),{ provide: TagsApi, useValue: fauxTagsApi }],
+      providers: [provideRouter([]), { provide: TagsApi, useValue: fauxTagsApi }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TaskForm);

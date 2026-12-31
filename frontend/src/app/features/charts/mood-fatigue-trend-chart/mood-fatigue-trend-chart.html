@@ -1,0 +1,11 @@
+<h2>Humeur et fatigue</h2>
+<p role="status" class="status-message">{{ message() }}</p>
+<div class="chart">
+  <canvas
+    baseChart
+    type="line"
+    [data]="chartData()"
+    [options]="chartOptions"
+    [legend]="true"
+  ></canvas>
+</div>
