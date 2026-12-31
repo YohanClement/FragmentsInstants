@@ -268,7 +268,7 @@ shared frontend scaffolding every user story builds on.
 
 **Independent Test**: Create data via every other story, fully close both processes, reopen them, and verify nothing was lost (quickstart.md scenario 7).
 
-- [ ] T092 [US7] Add/confirm a `backend/.gitignore` entry excluding the runtime database file (`data/*.db`, `data/*.db-shm`, `data/*.db-wal`) so it is never committed.
+- [x] T092 [US7] Add/confirm a `backend/.gitignore` entry excluding the runtime database file (`data/*.db`, `data/*.db-shm`, `data/*.db-wal`) so it is never committed.
 - [ ] T093 [US7] Add `backend/src/test/java/com/fragmentsinstants/PersistenceAcrossRestartTest.java`: insert one row of each kind (task, pomodoro session, tag, mood entry, non-default settings) via the repositories, close and recreate the Spring context against the same on-disk SQLite file (not `@DirtiesContext` with an in-memory DB), and assert every row is still readable — the automated equivalent of quickstart.md scenario 7.
 
 **Checkpoint**: quickstart.md scenario 7 passes.
