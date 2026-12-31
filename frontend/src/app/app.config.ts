@@ -9,6 +9,11 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideClientHydration(),
-    provideCharts(withDefaultRegisterables()),
+    provideCharts(withDefaultRegisterables(), {
+      defaults: {
+        color: '#f2e8d5', // les textes
+        borderColor: 'rgba(242, 232, 213, 0.15)', // la grille, très discrète
+      },
+    }),
   ],
 };

@@ -253,7 +253,7 @@ shared frontend scaffolding every user story builds on.
 - [x] T085 [US6] Implement the stats DTOs + `StatsController` (the four `GET` endpoints from contracts/api-overview.md) in `backend/src/main/java/com/fragmentsinstants/infrastructure/web/StatsController.java`.
 - [x] T086 [P] [US6] Implement the `StatsApi` Angular service in `frontend/src/app/core/services/stats-api.ts`.
 - [x] T087 [US6] Implement the tag donut chart component (ng2-charts, today/week toggle) in `frontend/src/app/features/charts/tag-donut/` (`tag-donut.ts`/`.html`/`.scss`).
-- [ ] T088 [P] [US6] Implement the weekly focus histogram component (Mon→Sun, including 0-value days) in `frontend/src/app/features/charts/weekly-focus-chart/`.
+- [x] T088 [P] [US6] Implement the weekly focus histogram component (Mon→Sun, including 0-value days) in `frontend/src/app/features/charts/weekly-focus-chart/`.
 - [ ] T089 [P] [US6] Implement the mood/fatigue trend chart component with 3 independently toggleable series in `frontend/src/app/features/charts/mood-fatigue-trend-chart/`.
 - [ ] T090 [P] [US6] Implement the completed-tasks-by-day bar chart component in `frontend/src/app/features/charts/completed-tasks-chart/`.
 - [ ] T091 [US6] Implement the visualizations screen assembling the four chart components in `frontend/src/app/features/charts/charts-page/` (`charts-page.ts`/`.html`/`.scss`).

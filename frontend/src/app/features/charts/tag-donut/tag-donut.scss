@@ -1,10 +1,3 @@
-:host {
-  display: block;
-  max-width: 60rem;
-  margin: 1rem 0; // centre la page
-  padding: 0 3rem; // évite de coller aux bords
-}
-
 .chart-layout {
   display: flex; // les deux blocs côte à côte
   flex-wrap: wrap; // la liste repasse dessous sur un petit écran
