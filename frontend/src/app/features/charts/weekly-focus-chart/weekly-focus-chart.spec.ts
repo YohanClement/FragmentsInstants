@@ -5,7 +5,7 @@ import { StatsApi } from '../../../core/services/stats-api';
 import { of, throwError } from 'rxjs';
 
 describe('WeeklyFocusChart', () => {
-    const focus: WeeklyFocus[] = [
+  const focus: WeeklyFocus[] = [
     { date: '2026-03-09', focusTimeMinutes: 0 },
     { date: '2026-03-10', focusTimeMinutes: 0 },
     { date: '2026-03-11', focusTimeMinutes: 40 },
@@ -21,7 +21,7 @@ describe('WeeklyFocusChart', () => {
   let fixture: ComponentFixture<WeeklyFocusChart>;
 
   beforeEach(async () => {
-     fakeStatsApi.getWeeklyFocus.mockReturnValue(of(focus));
+    fakeStatsApi.getWeeklyFocus.mockReturnValue(of(focus));
 
     await TestBed.configureTestingModule({
       imports: [WeeklyFocusChart],
@@ -36,7 +36,6 @@ describe('WeeklyFocusChart', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
 
   it('should give one bar per day, including days without figures', () => {
     const chartData = component['chartData']();

@@ -34,7 +34,7 @@ export class MoodFatigueTrendChart {
   constructor() {
     this.statsApi.getMoodFatigueTrend(this.week[0], this.week[6]).subscribe({
       next: (trend) => this.trend.set(trend),
-      error: () => this.message.set(" L'humeur et la fatigue n'ont pas pu être chargées, tu peux recharger la page."),
+      error: () => this.message.set("L'humeur et la fatigue n'ont pas pu être chargées, tu peux recharger la page."),
     });
   }
 

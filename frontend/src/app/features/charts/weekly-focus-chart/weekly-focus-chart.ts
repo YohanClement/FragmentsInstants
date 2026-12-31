@@ -23,7 +23,7 @@ export class WeeklyFocusChart {
       {
         label: 'Minutes de focus',
         data: this.days().map((focus) => focus.focusTimeMinutes),
-        backgroundColor:  '#C95FE8',
+        backgroundColor: '#C95FE8',
       },
     ],
   }));
@@ -31,16 +31,17 @@ export class WeeklyFocusChart {
   constructor() {
     this.statsApi.getWeeklyFocus().subscribe({
       next: (focus) => this.days.set(focus),
-      error: () => this.message.set("Les focus n'ont pas pu être chargés, tu peux recharger la page."),
+      error: () =>
+        this.message.set("Les focus n'ont pas pu être chargés, tu peux recharger la page."),
     });
   }
 
   protected readonly chartOptions: ChartOptions<'bar'> = {
-  scales: {
-    y: {
-      title: { display: true, text: 'Minutes' },
-      ticks: { precision: 0 }, // seulement des nombres entiers
+    scales: {
+      y: {
+        title: { display: true, text: 'Minutes' },
+        ticks: { precision: 0 }, // seulement des nombres entiers
+      },
     },
-  },
-};
+  };
 }
