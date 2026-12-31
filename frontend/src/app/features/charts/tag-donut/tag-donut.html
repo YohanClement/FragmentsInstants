@@ -1,0 +1,22 @@
+<h2>Temps par tag</h2>
+<p role="status" class="status-message">{{ message() }}</p>
+<button type="button" [attr.aria-pressed]="period() === 'today'" (click)="selectPeriod('today')">
+  Aujourd'hui
+</button>
+<button type="button" [attr.aria-pressed]="period() === 'week'" (click)="selectPeriod('week')">
+  Cette semaine
+</button>
+<div class="chart">
+  <canvas baseChart type="doughnut" [data]="chartData()" [legend]="false"></canvas>
+  <p class="chart-center">{{ breakdown()?.totalMinutes ?? 0 }} min</p>
+</div>
+@if (breakdown(); as tags) {
+  <ul>
+    @for (tag of tags.tags; track tag.tagId) {
+      <li>
+        <span class="swatch" [style.background-color]="colorOf($index)"></span>
+        {{ tag.tagName }} : {{ tag.durationMinutes }} min ({{ tag.percentage }} %)
+      </li>
+    }
+  </ul>
+}

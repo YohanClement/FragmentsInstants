@@ -1,0 +1,21 @@
+.chart {
+  position: relative;
+  max-width: 20rem;
+}
+
+.chart-center {
+  position: absolute; // posé par-dessus le graphique
+  inset: 0; // occupe toute la zone .chart
+  margin: 0;
+  display: grid;
+  place-items: center; // au milieu, dans les deux sens
+  font-weight: 600;
+  pointer-events: none; // laisse passer la souris vers le graphique
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+}
