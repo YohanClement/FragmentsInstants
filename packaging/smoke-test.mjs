@@ -1,7 +1,7 @@
 // Lance l'application empaquetée comme chez quelqu'un qui n'a ni Java ni Node, et vérifie l'essentiel.
 //   node packaging/smoke-test.mjs [chemin de l'application, ou du .jar pour l'essayer avec ton Java]
 // Les données vont dans un dossier temporaire : jamais dans celles de l'utilisatrice.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -52,8 +52,18 @@ async function start() {
   await pause(200);
   return { child, ended, seconds: (Date.now() - began) / 1000, url: `http://127.0.0.1:${readFileSync(portFile, 'utf8').trim()}` };
 }
+// Sous Windows, le .exe lance un deuxième programme qui fait le travail : il faut arrêter les deux.
+function kill(child) {
+  if (process.platform === 'win32') spawnSync('taskkill', ['/F', '/T', '/PID', String(child.pid)]);
+  else child.kill();
+}
+function processes() {
+  if (process.platform !== 'win32') return '';
+  const query = "Get-CimInstance Win32_Process -Filter \"Name='FragmentsInstants.exe'\" | ForEach-Object { '{0} parent {1} fils d''exécution {2}' -f $_.ProcessId, $_.ParentProcessId, $_.ThreadCount }";
+  return spawnSync('powershell', ['-NoProfile', '-Command', query], { encoding: 'utf8' }).stdout;
+}
 async function stop({ child, ended }) {
-  child.kill();
+  kill(child);
   await ended;
   await pause(1000);
 }
@@ -85,9 +95,15 @@ try {
   check('créer une tâche', created.status === 201, `(${created.status})`);
   check('le tableau de bord', (await get('/api/dashboard/today')).ok);
 
-  const second = spawn(command, options, { env, stdio: 'ignore' });
-  const code = await Promise.race([new Promise((done) => second.on('exit', done)), pause(30_000)]);
-  check("une deuxième ouverture s'arrête d'elle-même", code === 0, `(${code})`);
+  // Plusieurs fois : un blocage qui n'arrive que de temps en temps doit se voir.
+  for (let turn = 1; turn <= 5; turn++) {
+    const began = Date.now();
+    const second = spawn(command, options, { env, stdio: 'ignore' });
+    const code = await Promise.race([new Promise((done) => second.on('exit', done)), pause(30_000)]);
+    const seconds = ((Date.now() - began) / 1000).toFixed(1);
+    check(`une deuxième ouverture s'arrête d'elle-même (${turn}/5, ${seconds} s)`, code === 0, `(${code}) pid ${second.pid}, première ${app.child.pid}\n${code === 0 ? '' : processes()}`);
+    if (code === undefined) kill(second);
+  }
 
   await stop(app);
   app = await start();
