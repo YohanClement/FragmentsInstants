@@ -10,7 +10,7 @@ export class PomodoroApi {
   private readonly url = `${environment.apiBaseUrl}/pomodoro-sessions`;
 
   create(request: PomodoroSessionRequest): Observable<PomodoroSession> {
-    return this.http.post<PomodoroSession>(this.url, request);
+    return this.http.post<PomodoroSession>(this.url, request, { keepalive: true });
   }
 
   list(date: string): Observable<PomodoroSession[]> {

@@ -93,7 +93,12 @@ export class PomodoroTimerService {
     this.loadToday();
     this.loadUserSettings();
     const id = setInterval(() => this.tick(), 250);
-    inject(DestroyRef).onDestroy(() => clearInterval(id)); // nettoyage
+    const saveOnClose = () => this.reset();
+    window.addEventListener('pagehide', saveOnClose);
+    inject(DestroyRef).onDestroy(() => {
+      clearInterval(id);
+      window.removeEventListener('pagehide', saveOnClose);
+    }); // nettoyage
   }
 
   selectTask(taskId: number | null): void {

@@ -66,10 +66,11 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
   `STANDBY` (option A, décision du 2026-12-19). Option B possible : enregistrer la session en cours
   comme `INTERROMPUE` sur l'ancienne tâche, puis en démarrer une sur la nouvelle. Garder le temps
   restant demanderait de faire évoluer le modèle.
-- [ ] **Enregistrer la session quand l'onglet est fermé** (scénario 3 de US2 : « ou ferme
+- [x] **Enregistrer la session quand l'onglet est fermé** (scénario 3 de US2 : « ou ferme
   l'application »). `beforeunload` ne garantit pas qu'une requête HTTP aboutisse ; piste :
   `navigator.sendBeacon`, ou mémoriser la session en cours dans `localStorage` et l'envoyer au
-  prochain lancement.
+  prochain lancement. (fermé le 2027-01-01 : événement `pagehide`, qui appelle `reset()`, et requête
+  envoyée avec `keepalive` ; vérifié dans Chrome, à la fermeture et au rechargement)
 - [x] **Choisir automatiquement la pause longue.** `nextMode` passe toujours d'un Focus à la pause
   courte. Le seuil `pomodorosBeforeLongBreak` et la formule backend `PomodorosBeforeLongBreak`
   existent déjà ; il faudrait connaître le nombre de Pomodoros terminés du jour. (fermé le 2027-01-01, commit de T101)
