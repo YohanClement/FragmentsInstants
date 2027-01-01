@@ -331,9 +331,10 @@ merged into `master` and pushed. Backend suite: 104 tests pass; front suite: 23 
   404 everywhere and never 400/422: the contract stays the reference for errors.
 - User-facing texts use "tu" everywhere, and messages say what to do next.
 - T097: the 8 scenarios were run through the API on a temporary database, and the user checked the screens.
-**V1 is complete: every task of `tasks.md` is done (T004 is not applicable).** Suggested next, not decided by
-the user: 1) review the brief-vs-spec gaps (see the open points below) and decide V1 or later; 2) the open
-items of `deferred-work.md`; 3) cleanup (spike files, root `README.md`).
+**Resume at T100 (Phase 12)**: T001–T099 are done (T004 not applicable), but a comparison with the brief
+(2027-01-01) found gaps, now planned as T100–T108 in `tasks.md`, in the order approved by the user. Checks
+made only through the API miss what the screens do not show: compare the screens too. Later: the open items
+of `deferred-work.md`, and cleanup (spike files, root `README.md`).
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.

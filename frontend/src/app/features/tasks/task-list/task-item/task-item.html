@@ -1,5 +1,24 @@
 <div class="task">
-  <span class="task-nom">{{ task().title }}</span>
+  <div class="task-info">
+    <span class="task-nom">{{ task().title }}</span>
+    <p class="task-times">
+      <span>Temps réel : {{ task().realMinutes }} min</span>
+      @if (task().estimatedMinutes !== null) {
+        <span>Estimé : {{ task().estimatedMinutes }} min</span>
+        <span>Restant : {{ task().remainingMinutes }} min</span>
+      }
+    </p>
+    <p class="task-details">
+      <span>Priorité : {{ priorityLabels[task().priority] }}</span>
+      @if (task().dueDate) {
+        <span>Échéance : {{ task().dueDate | date: 'dd/MM/yyyy' }}</span>
+      }
+      @for (tag of task().tags; track tag.id) {
+        <span class="task-tag">{{ tag.name }}</span>
+      }
+    </p>
+  </div>
+
   <div class="task-actions">
     @switch (task().status) {
       @case ('TERMINEE') {
