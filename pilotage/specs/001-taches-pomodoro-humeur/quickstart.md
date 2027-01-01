@@ -18,7 +18,7 @@ cd backend
 
 - Flyway runs migrations automatically against `backend/data/fragments-instants.db` (created on
   first run).
-- Swagger UI available at `http://localhost:8080/swagger-ui.html` — use it to sanity-check any
+- Swagger UI available at `http://localhost:8080/api/swagger-ui.html` — use it to sanity-check any
   endpoint from `contracts/api-overview.md` manually.
 - Backend domain tests: `./mvnw test` — must be green (formulas in `domain/` are written and
   tested before their use cases, per the requested TDD flow).

@@ -47,7 +47,7 @@ Spec Kit artifacts:
   constitution gate check.
 - `data-model.md` — entities, the 8 pure domain formulas (numbered table), id strategy decision.
 - `contracts/api-overview.md` — REST endpoint contract (human-readable; springdoc generates the
-  live OpenAPI spec at `/v3/api-docs` once the backend runs).
+  live OpenAPI spec at `/api/v3/api-docs` once the backend runs).
 - `research.md` — dependency version research and rationale.
 - `quickstart.md` — manual validation scenarios, one per user story.
 - `tasks.md` — the dependency-ordered, numbered (T001-T099) execution plan. **This is the source
@@ -338,10 +338,8 @@ Open points to revisit (not blockers):
   navigation with a "Bilan hebdo" entry (the app shell nav is currently a plain top `<nav>`),
   weekly synthesis (brief section 12), a quote/short sentence on the dashboard. Palette roles from
   the brief (page 2) are now applied in `styles.scss` (see T023 above).
-- `PUT /tasks/{id}` semantics: the front `TaskRequest` (T021) uses `field?: T | null`, so absent
-  ("leave unchanged") and `null` ("clear it") are distinguishable. Decide which one the backend
-  implements (full replace vs partial update) when writing the task controller/service, and align
-  both sides.
+- `PUT /tasks/{id}` semantics: closed 2027-01-01 (T098). Full replacement: absent and `null` both
+  clear the field, except `priority` (unchanged when absent). The form always sends the whole task.
 
 **Current state** (as of 2026-11-15, see "Where we stopped" above for later progress; `tasks.md`
 checkboxes are the source of truth):
@@ -357,8 +355,8 @@ checkboxes are the source of truth):
   T005–T017 have landed with the real schema.
 - No Angular feature code yet beyond the `ng new` scaffold and the environment files.
 - Differences from `tasks.md` T001 text: `pom.xml` uses `spring-boot-starter-webmvc` (Boot 4
-  naming) and `flyway-database-nc-sqlite` 12.4.0 (not 13.0.0); springdoc is commented out, so
-  Swagger UI is not available yet.
+  naming) and `flyway-database-nc-sqlite` 12.4.0 (not 13.0.0); springdoc was commented out
+  until T098 (2027-01-01).
 
 If you're picking up mid-implementation, check `tasks.md` checkboxes and `git log`/`git status`
 against the plan before assuming what exists.
@@ -433,8 +431,8 @@ for `*.html`) — run via `npx prettier --write .`.
 ./mvnw test -Dtest=TaskWeightTest   # single test class
 ```
 
-Swagger UI (`http://localhost:8080/swagger-ui.html`) is only available once the springdoc
-dependency, currently commented out in `pom.xml`, is re-enabled.
+Swagger UI: `http://localhost:8080/api/swagger-ui.html` (springdoc enabled since T098; everything is
+behind the `/api` context path).
 
 ### Full-stack validation
 
