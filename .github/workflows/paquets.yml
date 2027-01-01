@@ -78,4 +78,5 @@ jobs:
         with: { path: paquets, merge-multiple: true }
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" paquets/* --repo "$GITHUB_REPOSITORY" --draft --title "Les Fragments d'Instants ${GITHUB_REF_NAME#v}" --notes "Installation : voir packaging/README.md"
+        run: |
+          gh release create "$GITHUB_REF_NAME" paquets/* --repo "$GITHUB_REPOSITORY" --draft --title "Les Fragments d'Instants ${GITHUB_REF_NAME#v}" --notes "Installation : voir packaging/README.md"
