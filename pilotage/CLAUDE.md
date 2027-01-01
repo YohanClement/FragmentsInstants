@@ -331,9 +331,8 @@ merged into `master` and pushed. Backend suite: 104 tests pass; front suite: 23 
   404 everywhere and never 400/422: the contract stays the reference for errors.
 - User-facing texts use "tu" everywhere, and messages say what to do next.
 - T097: the 8 scenarios were run through the API on a temporary database, and the user checked the screens.
-**Phase 12 (gaps with the brief, T100–T108) in progress (2027-01-01)**: T100–T106 are done and merged into
-`master`. Backend suite: 105 tests pass; front suite: 24 files / 66 tests pass. Each task of parts B and C adds
-its requirement to `spec.md` (FR-041 to FR-044 so far).
+**Phase 12 (gaps with the brief, T100–T108) is complete (2027-01-01)**, merged into `master`. Backend suite:
+116 tests pass; front suite: 69 tests pass. The requirements added on the way are FR-041 to FR-046 in `spec.md`.
 - T101, T104: `PomodoroTimerService` injects `DashboardApi`; `loadToday()` (constructor, after each saved session,
   and on each visit of the Pomodoro page) feeds `nextBreakType` and the public `today` signal.
 - T102: `core/services/chime.ts` (Web Audio API, three notes), played only if `soundNotificationsEnabled`.
@@ -346,12 +345,23 @@ its requirement to `spec.md` (FR-041 to FR-044 so far).
 - Lesson: a file changed between the tests and the commit of T105, so a red test was committed (fixed in T106). Run the
   tests right before committing, and check that nothing changed meanwhile.
 - Working with the user: when they are lost, give one file at a time, with line numbers and "ICI" markers.
-**Resume at T107 (weekly summary "Bilan hebdo")**, blocked on one user decision, the "average progress": A (proposed),
-the mean of the daily progress of the elapsed days that had planned tasks, "aucune donnée" if there is none; or B, one
-single ratio over the whole week. Past days are recomputed from raw data. Once decided: move the summary into the V1
-scope of `spec.md` (the brief only puts the comparison between weeks in V2), then start with the test of the formula.
-The menu entry "Bilan hebdo" comes with T107, before "Paramètres". Then T108 (botanical decoration), the open items of
-`deferred-work.md`, and cleanup (spike files, root `README.md`).
+- T107: `PlannedTask.isPlannedOn(day, createdOn, dueDate, completedOn)` (pure, dates only) is the single rule for
+  "planned on that day"; `TaskService.getPlannedTasks(day)` applies it, and `getPlannedTodayTasks()` uses it too.
+  `WeeklyProgressAverage.of(List<DailyWeight>)` is the mean of the daily progress (user decision); days with a planned
+  weight of 0 are skipped. `DashboardService` loops from Monday to **today**, never Sunday: an overdue task would count
+  as 0% on days to come. For a past day, "finished" means completed on that day, not status `TERMINEE`.
+- The page `features/summary/weekly-summary-page` (route `/weekly-summary`) has no endpoint of its own: it combines
+  `/dashboard/today` (`weeklyActivity`, `weeklyAverageProgress`, averages) and `/stats/tag-breakdown?period=week`.
+- `.cards`/`.card` live in `styles.scss`, shared by the dashboard and the weekly summary.
+- T108: `frontend/public/branche-fleurie.svg` and `rameau.svg` were drawn by Claude at the user's request; the user wrote
+  the integration. `h1::after`/`h2::after` show the sprig; `h2` is `width: fit-content` so that the sprig stays centered
+  under the text. Background glows on `body`: keep the heliotrope one at 0.14 opacity or less (AA contrast).
+**Resume here**: all the tasks of `tasks.md` are done (T004 not applicable). Proposed next, in this order:
+1. Two small fixes: on the task list, "Nouvelle tâche" and the filters touch the menu border and each other; `index.html`
+   still has `lang="en"` (should be `fr`).
+2. Save the session when the tab is closed (US2 scenario 3, in `deferred-work.md`): today that focus time is lost.
+3. The other open items of `deferred-work.md`, then cleanup (spike files, root `README.md`).
+4. Compare the app with the whole brief again, screen by screen, before calling V1 finished.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
@@ -369,8 +379,8 @@ Open points to revisit (not blockers):
 - FR-018 extremes-explanation text: decided 2026-12-26, option B. It is static text in the Angular
   mood page (T072), different per scale (mood 7 = good, fatigue 7 = very tired), not sent by the
   backend. The contract, T070 and T072 are updated; `TodayMoodResponse` was removed (T071).
-- Brief-vs-spec gaps noticed while doing T023: side navigation done (T106), weekly synthesis planned
-  (T107); the quote/short sentence on the dashboard ("éventuellement" in the brief) is not planned. Palette roles from
+- Brief-vs-spec gaps noticed while doing T023: side navigation (T106) and weekly synthesis (T107)
+  done; the quote/short sentence on the dashboard ("éventuellement" in the brief) is not planned. Palette roles from
   the brief (page 2) are now applied in `styles.scss` (see T023 above).
 - `PUT /tasks/{id}` semantics: closed 2027-01-01 (T098). Full replacement: absent and `null` both
   clear the field, except `priority` (unchanged when absent). The form always sends the whole task.
