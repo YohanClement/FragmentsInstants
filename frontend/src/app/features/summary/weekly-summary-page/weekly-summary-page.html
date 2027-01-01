@@ -60,7 +60,12 @@
   @if (week.totalMinutes) {
     <ul>
       @for (tag of week.tags; track tag.tagId) {
-        <li>{{ tag.tagName }} : {{ tag.durationMinutes }} min ({{ tag.percentage }} %)</li>
+        <li>
+          {{ tag.tagName }} : {{ tag.durationMinutes }} min ({{
+            tag.percentage | number: '1.0-1'
+          }}
+          %)
+        </li>
       }
     </ul>
   } @else {

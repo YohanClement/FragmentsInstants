@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ChartData } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
@@ -17,7 +18,7 @@ const TAG_COLORS = [
 const OTHER_COLOR = '#9C9C9C';
 
 @Component({
-  imports: [BaseChartDirective],
+  imports: [DecimalPipe, BaseChartDirective],
   selector: 'app-tag-donut',
   styleUrl: './tag-donut.scss',
   templateUrl: './tag-donut.html',

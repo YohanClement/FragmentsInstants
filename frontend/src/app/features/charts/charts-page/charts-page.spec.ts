@@ -34,6 +34,6 @@ describe('ChartsPage', () => {
   it('should show every chart', () => {
     const page: HTMLElement = fixture.nativeElement;
     const titles = Array.from(page.querySelectorAll('h2')).map((title) => title.textContent);
-    expect(titles).toEqual(['Temps par tag', 'Focus de la semaine', 'Humeur et fatigue', 'Tâches terminées']);
+    expect(titles).toEqual(['Temps par étiquette', 'Focus de la semaine', 'Humeur et fatigue', 'Tâches terminées']);
   });
 });
