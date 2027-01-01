@@ -33,7 +33,11 @@
         <button type="button" (click)="outputTask('complete')">Terminer la tâche</button>
       }
     }
-
+    @if (task().status !== 'TERMINEE') {
+      <button type="button" [disabled]="timerBusy()" (click)="startPomodoro.emit(task().id)">
+        Lancer un Pomodoro
+      </button>
+    }
     <button type="button" [routerLink]="['/tasks', task().id, 'edit']">Modifier</button>
     @if (toDelete()) {
       <span>Supprimer cette tâche ?</span>

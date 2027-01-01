@@ -110,6 +110,13 @@ export class PomodoroTimerService {
     this.now.set(t);
   }
 
+  startFocusOn(taskId: number): void {
+    if (this._state() !== 'STANDBY') return; // on n'interrompt pas la session en cours
+    this._mode.set('FOCUS');
+    this.selectTask(taskId);
+    this.start();
+  }
+
   pause(): void {
     const started = this.runStartedAt();
     if (this._state() !== 'RUNNING' || started === null) return;

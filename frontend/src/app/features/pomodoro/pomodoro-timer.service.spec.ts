@@ -139,7 +139,7 @@ describe('PomodoroTimerService', () => {
     expect(fauxChime.play).toHaveBeenCalledTimes(1);
   });
 
-  it('should stay silent when the baking is interrupted', () => {
+  it('should stay silent when the session is interrupted', () => {
     service.start();
     vi.advanceTimersByTime(3 * 60 * 1000);
     service.reset();
@@ -147,7 +147,7 @@ describe('PomodoroTimerService', () => {
     expect(fauxChime.play).not.toHaveBeenCalled();
   });
 
-  it('should stay silent when the bell is turned off', () => {
+  it('should stay silent when the sound is turned off', () => {
     fauxSettingsApi.get.mockReturnValue(
       of({ ...SETTINGS_DEFAULT, soundNotificationsEnabled: false }),
     );
@@ -157,5 +157,17 @@ describe('PomodoroTimerService', () => {
     vi.advanceTimersByTime(25 * 60 * 1000);
 
     expect(fauxChime.play).not.toHaveBeenCalled();
+  });
+
+  it('should start a focus on the task even if the timer was on a break', () => {
+    service.skip();
+    service.reset();
+    expect(service.mode()).toBe('PAUSE_COURTE');
+
+    service.startFocusOn(7);
+
+    expect(service.mode()).toBe('FOCUS');
+    expect(service.taskId()).toBe(7);
+    expect(service.state()).toBe('RUNNING');
   });
 });

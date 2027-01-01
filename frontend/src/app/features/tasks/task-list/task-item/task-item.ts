@@ -17,6 +17,8 @@ export class TaskItem {
     CRITIQUE: 'Critique',
   };
   task = input.required<Task>();
+  timerBusy = input(false); // false si la page parente ne dit rien
+  startPomodoro = output<number>();
   askDeleteTask = output<number>();
   taskOutput = output<{
     action: TaskAction;

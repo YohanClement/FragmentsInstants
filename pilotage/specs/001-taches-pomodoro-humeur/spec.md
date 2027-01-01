@@ -376,6 +376,9 @@ comportement du Pomodoro et les calculs de progression utilisent bien les nouvel
 - **FR-010**: Le système DOIT permettre de démarrer, mettre en pause, reprendre, réinitialiser un
   Pomodoro, et de passer manuellement à l'étape suivante.
 - **FR-011**: Le système DOIT permettre d'associer une session Pomodoro à une tâche.
+- **FR-041**: Le système DOIT permettre de lancer directement un Focus sur une tâche depuis la liste
+  des tâches, sauf si la tâche est terminée ou si une session est déjà en cours (cahier des charges,
+  section 2 ; ajouté le 2027-01-01, T103).
 - **FR-012**: Le système DOIT enregistrer le temps réellement écoulé d'une session Pomodoro même
   si celle-ci est interrompue avant son terme (pause prolongée, réinitialisation, fermeture de
   l'application). Cette durée DOIT être calculée par le serveur à partir des horodatages de début
