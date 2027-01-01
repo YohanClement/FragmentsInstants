@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [dev]
-    paths: ['packaging/**', '.github/workflows/paquets.yml']
+    paths: ['packaging/**', '.github/workflows/paquets.yml', 'backend/src/main/java/com/fragmentsinstants/desktop/**']
     tags: ['v*']
 
 permissions:

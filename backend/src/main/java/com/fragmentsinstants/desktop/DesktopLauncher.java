@@ -29,6 +29,12 @@ public class DesktopLauncher {
     private static final int PREFERRED_PORT = 47615;
     private static final String OS = System.getProperty("os.name").toLowerCase(Locale.ROOT);
 
+    /**
+     * Une seule application à la fois sur la même base : le verrou dure tant que ce fichier est ouvert.
+     * Il faut un champ statique : avec une variable locale, le ramasse-miettes fermerait le fichier.
+     */
+    private static FileChannel lockChannel;
+
     public static void main(String[] args) {
         boolean showUi = !"1".equals(System.getenv("FRAGMENTS_NO_UI"));
         Path data = dataDirectory();
@@ -48,10 +54,9 @@ public class DesktopLauncher {
         Files.createDirectories(data);
         Path portFile = data.resolve("port.txt");
 
-        // Le verrou reste posé tant que l'application tourne : une seule à la fois sur la même base.
-        FileChannel channel = FileChannel.open(data.resolve("app.lock"),
+        lockChannel = FileChannel.open(data.resolve("app.lock"),
                 StandardOpenOption.CREATE, StandardOpenOption.WRITE);
-        FileLock lock = channel.tryLock();
+        FileLock lock = lockChannel.tryLock();
         if (lock == null) {
             if (showUi && Files.exists(portFile)) {
                 openBrowser(address(Files.readString(portFile).trim()));
