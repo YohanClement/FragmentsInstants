@@ -296,7 +296,7 @@ approved by the user on 2027-01-01). Optional items of the brief ("éventuelleme
 ### A. Required by spec.md, missing on screen
 
 - [x] T100 Show on each task of the list its estimated, real and remaining time (FR-008, brief §2), plus priority, tags and due date, in `frontend/src/app/features/tasks/task-list/task-item/`. The API already returns every field.
-- [ ] T101 Make the long break reachable (FR-009, FR-037, brief §4): after a completed Focus, the next mode in `frontend/src/app/features/pomodoro/pomodoro-timer.service.ts` follows the `nextBreakType` computed by the backend (FR-038: never derived by the front). Closes the "pause longue" item of `deferred-work.md`.
+- [x] T101 Make the long break reachable (FR-009, FR-037, brief §4): after a completed Focus, the next mode in `frontend/src/app/features/pomodoro/pomodoro-timer.service.ts` follows the `nextBreakType` computed by the backend (FR-038: never derived by the front). Closes the "pause longue" item of `deferred-work.md`.
 - [ ] T102 Play a soft sound when a session reaches its end, only if `soundNotificationsEnabled` is true (FR-025, US8 scenario 3, brief §16).
 
 ### B. Required by the brief, missing from spec.md (add the requirement to spec.md with each task)

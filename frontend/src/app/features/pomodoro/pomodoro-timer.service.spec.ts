@@ -6,11 +6,13 @@ import { PomodoroApi } from '../../core/services/pomodoro-api';
 import { of } from 'rxjs';
 import { SettingsApi } from '../../core/services/settings-api';
 import { PomodoroSessionRequest } from '../../core/models/pomodoro-session.model';
+import { DashboardApi } from '../../core/services/dashboard-api';
 
 describe('PomodoroTimerService', () => {
   let service: PomodoroTimerService;
   let fauxPomodoroApi: { create: Mock };
   let fauxSettingsApi: { get: Mock };
+  let fauxDashboardApi: { getToday: Mock };
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -18,11 +20,13 @@ describe('PomodoroTimerService', () => {
 
     fauxPomodoroApi = { create: vi.fn().mockReturnValue(of({})) };
     fauxSettingsApi = { get: vi.fn().mockReturnValue(of(SETTINGS_DEFAULT)) };
+    fauxDashboardApi = { getToday: vi.fn().mockReturnValue(of({ nextBreakType: 'COURTE' })) };
 
     TestBed.configureTestingModule({
       providers: [
         { provide: PomodoroApi, useValue: fauxPomodoroApi },
         { provide: SettingsApi, useValue: fauxSettingsApi },
+        { provide: DashboardApi, useValue: fauxDashboardApi },
       ],
     });
     service = TestBed.inject(PomodoroTimerService);
@@ -105,5 +109,22 @@ describe('PomodoroTimerService', () => {
 
     vi.advanceTimersByTime(1 * minute);
     expect(fauxPomodoroApi.create).toHaveBeenCalledTimes(1);
+  });
+
+  it('should switch to a short beak when the user says so', () => {
+    service.start();
+    vi.advanceTimersByTime(25 * 60 * 1000); 
+    service.skip();
+
+    expect(service.mode()).toBe('PAUSE_COURTE');
+  });
+
+  it('should switch to a longue pause once the user says so', () => {
+    service.start();
+    fauxDashboardApi.getToday.mockReturnValue(of({ nextBreakType: 'LONGUE' }));
+    vi.advanceTimersByTime(5 * 60 * 1000);
+    service.skip();
+
+    expect(service.mode()).toBe('PAUSE_LONGUE');
   });
 });
