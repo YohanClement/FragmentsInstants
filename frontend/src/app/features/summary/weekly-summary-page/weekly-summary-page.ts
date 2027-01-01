@@ -4,9 +4,10 @@ import { DashboardApi } from '../../../core/services/dashboard-api';
 import { Dashboard } from '../../../core/models/dashboard.model';
 import { StatsApi } from '../../../core/services/stats-api';
 import { TagBreakdown } from '../../../core/models/stats.model';
+import { DurationPipe } from '../../../shared/pipes/duration-pipe';
 
 @Component({
-  imports: [DecimalPipe],
+  imports: [DurationPipe, DecimalPipe],
   selector: 'app-weekly-summary-page',
   styleUrl: './weekly-summary-page.scss',
   templateUrl: './weekly-summary-page.html',

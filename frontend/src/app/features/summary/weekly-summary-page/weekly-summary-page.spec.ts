@@ -45,12 +45,12 @@ describe('WeeklySummaryPage', () => {
     const values = Array.from(page.querySelectorAll('.card strong')).map((value) =>
       value.textContent?.trim(),
     );
-    expect(values).toEqual(['6', '150 min', '3', '62.5 %', '5 / 7', '3 / 7', 'aucune donnée']);
+    expect(values).toEqual(['6', '2 h 30', '3', '62.5 %', '5 / 7', '3 / 7', 'aucune donnée']);
   });
 
   it('should list the time per tag of the week', () => {
     const page: HTMLElement = fixture.nativeElement;
     expect(fakeStatsApi.getTagBreakdown).toHaveBeenCalledWith('week');
-    expect(page.querySelector('li')?.textContent).toContain('Écriture : 150 min (100 %)');
+    expect(page.querySelector('li')?.textContent).toContain('Écriture : 2 h 30 (100 %)');
   });
 });

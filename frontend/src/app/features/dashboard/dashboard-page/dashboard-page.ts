@@ -3,9 +3,10 @@ import { DashboardApi } from '../../../core/services/dashboard-api';
 import { Dashboard } from '../../../core/models/dashboard.model';
 import { DecimalPipe } from '@angular/common';
 import { PomodoroTimerService } from '../../pomodoro/pomodoro-timer.service';
+import { DurationPipe } from '../../../shared/pipes/duration-pipe';
 
 @Component({
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, DurationPipe],
   selector: 'app-dashboard-page',
   styleUrl: './dashboard-page.scss',
   templateUrl: './dashboard-page.html',

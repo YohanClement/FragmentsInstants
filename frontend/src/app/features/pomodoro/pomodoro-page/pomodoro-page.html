@@ -42,7 +42,7 @@
         >Pomodoros du jour : <strong>{{ day.pomodoroDailyCount }}</strong></span
       >
       <span
-        >Temps de focus : <strong>{{ day.cumulativeFocusTimeMinutes }} min</strong></span
+        >Temps de focus : <strong>{{ day.cumulativeFocusTimeMinutes | duration }}</strong></span
       >
     </p>
   }

@@ -3,9 +3,10 @@ import { PomodoroTimerService } from '../pomodoro-timer.service';
 import { PomodoroSessionMode } from '../../../core/models/pomodoro-session.model';
 import { Task } from '../../../core/models/task.model';
 import { TasksApi } from '../../../core/services/tasks-api';
+import { DurationPipe } from '../../../shared/pipes/duration-pipe';
 
 @Component({
-  imports: [],
+  imports: [DurationPipe],
   selector: 'app-pomodoro-page',
   styleUrl: './pomodoro-page.scss',
   templateUrl: './pomodoro-page.html',

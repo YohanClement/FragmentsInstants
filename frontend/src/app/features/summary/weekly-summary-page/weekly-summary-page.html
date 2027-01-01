@@ -7,7 +7,8 @@
       <span>Pomodoros terminés</span> <strong>{{ week.weeklyActivity.pomodoroCount }}</strong>
     </p>
     <p class="card">
-      <span>Temps de focus</span> <strong>{{ week.weeklyActivity.focusTimeMinutes }} min</strong>
+      <span>Temps de focus</span>
+      <strong>{{ week.weeklyActivity.focusTimeMinutes | duration }}</strong>
     </p>
     <p class="card">
       <span>Tâches terminées</span> <strong>{{ week.weeklyActivity.completedTasksCount }}</strong>
@@ -61,7 +62,7 @@
     <ul>
       @for (tag of week.tags; track tag.tagId) {
         <li>
-          {{ tag.tagName }} : {{ tag.durationMinutes }} min ({{
+          {{ tag.tagName }} : {{ tag.durationMinutes | duration }} ({{
             tag.percentage | number: '1.0-1'
           }}
           %)

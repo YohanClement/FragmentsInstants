@@ -11,14 +11,14 @@
 <div class="chart-layout">
   <div class="chart">
     <canvas baseChart type="doughnut" [data]="chartData()" [legend]="false"></canvas>
-    <p class="chart-center">{{ breakdown()?.totalMinutes ?? 0 }} min</p>
+    <p class="chart-center">{{ breakdown()?.totalMinutes ?? 0 | duration }}</p>
   </div>
   @if (breakdown(); as tags) {
     <ul class="chart-list">
       @for (tag of tags.tags; track tag.tagId) {
         <li>
           <span class="swatch" [style.background-color]="colorOf($index)"></span>
-          {{ tag.tagName }} : {{ tag.durationMinutes }} min ({{
+          {{ tag.tagName }} : {{ tag.durationMinutes | duration }} ({{
             tag.percentage | number: '1.0-1'
           }}
           %)

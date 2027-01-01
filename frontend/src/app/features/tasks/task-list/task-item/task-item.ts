@@ -2,9 +2,10 @@ import { Component, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Task, TaskAction, TaskPriority, TaskStatus } from '../../../../core/models/task.model';
 import { DatePipe } from '@angular/common';
+import { DurationPipe } from '../../../../shared/pipes/duration-pipe';
 
 @Component({
-  imports: [RouterLink, DatePipe],
+  imports: [DurationPipe, RouterLink, DatePipe],
   selector: 'app-task-item',
   styleUrl: './task-item.scss',
   templateUrl: './task-item.html',
