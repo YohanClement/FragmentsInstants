@@ -8,8 +8,7 @@ programmes en même temps, chacun dans son propre terminal.
 - **Le frontend** (Angular) : l'interface, sur `http://localhost:4200`. C'est cette adresse qu'on
   ouvre dans le navigateur.
 
-À savoir : l'application est en cours de construction. Pour l'instant on voit la barre de
-navigation et 7 pages encore vides ; les écrans arrivent au fil des prochaines étapes.
+Ce que fait l'application et la liste de ses pages sont décrits dans le [README](README.md).
 
 ## 1. Installer les logiciels
 
@@ -124,6 +123,6 @@ Facultatif : `npx ng test --watch=false` lance les tests du frontend.
 | `The engine "node" is incompatible` ou `Node.js version ... is not supported` | Node.js trop ancien | installer Node.js 24 LTS |
 | `Port 8080 was already in use` / `Port 4200 is already in use` | l'application tourne déjà dans un autre terminal | fermer l'autre terminal (ou `Ctrl+C` dedans), puis relancer |
 | `ng serve` échoue sur `esbuild`, `lmdb` ou `@parcel/watcher` | npm a bloqué leurs scripts d'installation | dans `frontend/`, lancer `npm install-scripts approve`, puis `npm install` |
-| « FlywayValidateException » ou erreur de checksum au démarrage du backend | base de données créée par une ancienne version du projet | arrêter le backend, supprimer `backend/data/fragments-instants.db`, relancer |
+| « FlywayValidateException » ou erreur de checksum au démarrage du backend | la base de données ne correspond plus aux migrations du projet | **ne pas supprimer la base** : elle contient toutes tes données. Arrêter le backend, copier `backend/data/fragments-instants.db` dans un autre dossier, puis demander de l'aide avec le message d'erreur |
 
 Si rien ne marche, envoie la dernière vingtaine de lignes du terminal (avec le message d'erreur) à Yohan.

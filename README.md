@@ -1,59 +1,76 @@
-# FragmentsInstants
+# Les Fragments d'Instants
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+Une application personnelle pour organiser ses journées en douceur : une liste de tâches, un
+minuteur Pomodoro, le suivi de l'humeur et de la fatigue, et des statistiques pour y voir clair.
 
-## Development server
+Elle fonctionne entièrement sur ton ordinateur : pas de compte à créer, et tes données restent dans
+un fichier local.
 
-To start a local development server, run:
+## Les pages
 
-```bash
-ng serve
+| Page | Ce qu'on y fait |
+| --- | --- |
+| Accueil | voir sa journée : progression, temps de focus, Pomodoros, tâches du jour |
+| Tâches | créer, modifier, filtrer et terminer ses tâches, ou lancer un Focus sur l'une d'elles |
+| Pomodoro | alterner concentration et pauses ; le temps d'une session interrompue est gardé |
+| Statistiques | temps par étiquette, focus de la semaine, humeur et fatigues, tâches terminées |
+| Étiquettes | créer, renommer et supprimer ses étiquettes |
+| Humeurs | noter son humeur et ses fatigues physique et mentale, de 1 à 7 |
+| Bilan Hebdo | retrouver l'essentiel de la semaine |
+| Paramètres | régler les durées, les coefficients de priorité et le son |
+
+## Lancer l'application
+
+Il faut Java 21 et Node.js 24. L'installation complète et les problèmes fréquents sont expliqués pas
+à pas dans [INSTALLATION.md](INSTALLATION.md).
+
+Lance les deux programmes en même temps, chacun dans son terminal. Sous Mac ou Linux, remplace
+`.\mvnw.cmd` par `./mvnw`.
+
+**Terminal 1, le backend :**
+
+```
+cd backend
+.\mvnw.cmd spring-boot:run
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Terminal 2, le frontend** (`npm install` sert la première fois, et après un `git pull`) :
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+cd frontend
+npm install
+npx ng serve
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Ouvre ensuite `http://localhost:4200`.
 
-```bash
-ng generate --help
+## Tes données
+
+Tout est enregistré dans un seul fichier : `backend/data/fragments-instants.db`. Pour faire une
+sauvegarde, arrête le backend, puis copie ce fichier ailleurs. Git ne l'enregistre pas.
+
+## Lancer les tests
+
+```
+cd backend
+.\mvnw.cmd clean test
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
+```
+cd frontend
+npx ng test --watch=false
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Comment le projet est construit
 
-## Running unit tests
+| Dossier | Contenu |
+| --- | --- |
+| `frontend/` | l'interface : Angular 22, TypeScript, Chart.js, tests avec Vitest |
+| `backend/` | le serveur : Spring Boot 4.1, Java 21, base SQLite, migrations Flyway |
+| `pilotage/` | le cahier des charges, les spécifications et le suivi des tâches |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Seules les données brutes sont enregistrées ; les statistiques sont recalculées à chaque lecture.
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Quand le backend tourne, la documentation de l'API est sur
+`http://localhost:8080/api/swagger-ui.html`. Les spécifications sont dans
+[`pilotage/specs/001-taches-pomodoro-humeur/`](pilotage/specs/001-taches-pomodoro-humeur/).
