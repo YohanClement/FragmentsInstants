@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 
-@DataJpaTest (properties = "spring.datasource.url=jdbc:sqlite:target/spike-test.db?foreign_keys=on")
+@DataJpaTest (properties = "spring.datasource.url=jdbc:sqlite:target/repository-test.db?foreign_keys=on")
 @AutoConfigureTestDatabase (replace = AutoConfigureTestDatabase.Replace.NONE)
 public class TagRepositoryTest {
     @Autowired 

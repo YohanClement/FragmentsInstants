@@ -13,7 +13,7 @@ import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabas
 import com.fragmentsinstants.domain.CompletionStatus;
 import com.fragmentsinstants.domain.Mode;
 
-@DataJpaTest (properties = "spring.datasource.url=jdbc:sqlite:target/spike-test.db?foreign_keys=on")
+@DataJpaTest (properties = "spring.datasource.url=jdbc:sqlite:target/repository-test.db?foreign_keys=on")
 @AutoConfigureTestDatabase (replace = AutoConfigureTestDatabase.Replace.NONE)
 public class PomodoroSessionRepositoryTest {
     @Autowired
