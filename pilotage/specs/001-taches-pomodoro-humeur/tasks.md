@@ -309,7 +309,7 @@ approved by the user on 2027-01-01). Optional items of the brief ("éventuelleme
 ### C. Larger items
 
 - [x] T107 Weekly summary screen "Bilan hebdo" (brief §12): total Pomodoros, focus time, completed tasks, average progress, time per tag, mood and fatigue averages. First move it into the V1 scope of `spec.md` (Assumptions exclude it today, but the brief only puts the comparison between weeks in V2) and define "average progress".
-- [ ] T108 Botanical decoration: purple flowers, discreet vegetation, golden details (brief, "Direction artistique"), without lowering AA contrast.
+- [x] T108 Botanical decoration: purple flowers, discreet vegetation, golden details (brief, "Direction artistique"), without lowering AA contrast.
 
 ---
 
