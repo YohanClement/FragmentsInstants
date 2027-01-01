@@ -374,6 +374,11 @@ pass; front suite: 73 tests pass.
   displayed duration uses it, without writing "min" after it), the motto on the dashboard (class `slogan`), the description
   in the task list, and the task buttons in a grid of 3 fixed columns of `11.5rem` (under the text below `64rem`).
 - A label longer than "Mettre en pause la tâche" would need wider columns in `task-item.scss`.
+- Packages for Windows, Linux and Mac (2027-01-01): out of the learning scope, **written by Claude at the user's request**
+  (the "never write code" rule still holds for the application itself). See `packaging/README.md`. They use the Spring
+  profile `desktop`, the Maven profile `desktop` and the Angular configuration `desktop`; development is unchanged.
+  The user's PC blocks unsigned programs (Smart App Control): test the `.exe` on GitHub Actions, and locally only the
+  `.jar` (`node packaging/smoke-test.mjs <path of the .jar>`). A new page or endpoint needs nothing in `packaging/`.
 **Resume here**: V1 is complete. Ask the user what bothered them or was missing while using the app, and start from there.
 Otherwise, only the five optional open items of `deferred-work.md` are left.
 

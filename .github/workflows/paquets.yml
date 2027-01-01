@@ -1,0 +1,81 @@
+# Fabrique et essaie un paquet par système. Voir packaging/README.md.
+name: Paquets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['packaging/**', '.github/workflows/paquets.yml']
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  paquet:
+    name: ${{ matrix.nom }}
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: windows, machine: windows-latest }
+          - { nom: linux, machine: ubuntu-latest }
+          - { nom: mac-apple, machine: macos-latest }
+          - { nom: mac-intel, machine: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '21', cache: maven }
+      - uses: actions/setup-node@v7
+        with: { node-version: '24', cache: npm, cache-dependency-path: frontend/package-lock.json }
+
+      - name: Fabriquer le paquet
+        run: node packaging/build.mjs
+      - name: Essayer l'application, sans Java ni Node
+        run: node packaging/smoke-test.mjs
+
+      - name: Essayer l'archive sur un Linux nu
+        if: matrix.nom == 'linux'
+        run: |
+          docker run --rm -v "$PWD/packaging/out:/paquet:ro" -e FRAGMENTS_NO_UI=1 debian:stable-slim sh -ec '
+            cd /root && tar -xzf /paquet/*.tar.gz && cd FragmentsInstants
+            ./ajouter-au-menu.sh && cat /root/.local/share/applications/fragments-instants.desktop
+            test -f lib/FragmentsInstants.png
+            bin/FragmentsInstants > /tmp/sortie 2>&1 &
+            for i in $(seq 60); do [ -f /root/.local/share/fragments-instants/port.txt ] && echo "Démarrée" && exit 0; sleep 1; done
+            cat /tmp/sortie; exit 1'
+      - name: Essayer la petite fenêtre
+        if: matrix.nom == 'linux'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq xvfb xdotool
+          export FRAGMENTS_DATA="$RUNNER_TEMP/fenetre"
+          xvfb-run -a sh -ec '
+            packaging/out/app/FragmentsInstants/bin/FragmentsInstants > /tmp/sortie 2>&1 &
+            for i in $(seq 60); do xdotool search --name "Les Fragments" && echo "Fenêtre affichée" && exit 0; sleep 1; done
+            cat /tmp/sortie; exit 1'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: FragmentsInstants-${{ matrix.nom }}
+          path: |
+            packaging/out/*.zip
+            packaging/out/*.tar.gz
+            packaging/out/*.dmg
+          if-no-files-found: error
+
+  # Une étiquette Git "v1.0.0" prépare une version à télécharger. Elle reste un brouillon, invisible
+  # pour les autres, jusqu'à ce qu'on clique sur "Publish release" dans GitHub.
+  brouillon:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: paquet
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: paquets, merge-multiple: true }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" paquets/* --repo "$GITHUB_REPOSITORY" --draft --title "Les Fragments d'Instants ${GITHUB_REF_NAME#v}" --notes "Installation : voir packaging/README.md"
