@@ -304,7 +304,7 @@ approved by the user on 2027-01-01). Optional items of the brief ("éventuelleme
 - [x] T103 Start a Pomodoro directly from a task of the list (brief §2).
 - [x] T104 Show today's Pomodoro count and total focus time on the Pomodoro page (brief §4).
 - [x] T105 Add the weekly cards Pomodoros, focus time and completed tasks to the dashboard (brief §13), computed on read by the backend; update `contracts/api-overview.md`.
-- [ ] T106 Turn the app shell menu into a side navigation, dashboard ("Accueil") first (brief §1), usable on a narrow screen.
+- [x] T106 Turn the app shell menu into a side navigation, dashboard ("Accueil") first (brief §1), usable on a narrow screen.
 
 ### C. Larger items
 
