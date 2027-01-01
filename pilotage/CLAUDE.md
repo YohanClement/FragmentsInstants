@@ -357,7 +357,7 @@ merged into `master` and pushed. Backend suite: 104 tests pass; front suite: 23 
   the integration. `h1::after`/`h2::after` show the sprig; `h2` is `width: fit-content` so that the sprig stays centered
   under the text. Background glows on `body`: keep the heliotrope one at 0.14 opacity or less (AA contrast).
 **After phase 12 (2027-01-01)**: small fixes, cleanup and comparison with the brief are done. Backend suite: 115 tests
-pass; front suite: 71 tests pass.
+pass; front suite: 73 tests pass.
 - Closing or reloading the page saves the running session: `PomodoroTimerService` listens to `pagehide` and calls
   `reset()`, and `PomodoroApi.create` sends the request with `keepalive: true`. Checked in Chrome. Not covered: a browser
   crash, a power cut, or a stopped backend.
@@ -370,11 +370,12 @@ pass; front suite: 71 tests pass.
   checks the constraints of the schema; the repository tests use `target/repository-test.db`.
 - The root `README.md` presents the project in French; `INSTALLATION.md` no longer advises deleting the database.
 - The screens were compared with the brief: nothing mandatory for V1 is missing.
-**Resume here**: only optional ideas are left; ask the user which ones they want, one at a time:
-1. durations written as `1 h 20` instead of `80 min` (wording of the brief, section 17), with a custom pipe;
-2. the motto "Petits instants, grands chemins." under the title of the dashboard;
-3. the description shown in the task list;
-4. the five open items of `deferred-work.md`.
+- Optional ideas done: durations (`shared/pipes/duration-pipe.ts`: `80 | duration` → `1 h 20`, `null` → empty text; every
+  displayed duration uses it, without writing "min" after it), the motto on the dashboard (class `slogan`), the description
+  in the task list, and the task buttons in a grid of 3 fixed columns of `11.5rem` (under the text below `64rem`).
+- A label longer than "Mettre en pause la tâche" would need wider columns in `task-item.scss`.
+**Resume here**: V1 is complete. Ask the user what bothered them or was missing while using the app, and start from there.
+Otherwise, only the five optional open items of `deferred-work.md` are left.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
