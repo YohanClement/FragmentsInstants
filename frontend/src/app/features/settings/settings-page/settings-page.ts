@@ -32,7 +32,7 @@ export class SettingsPage {
 
     required(path.pomodorosBeforeLongBreak, { message: 'Indique une valeur' });
     min(path.pomodorosBeforeLongBreak, 1, {
-      message: "La valeur doit être d'au moins 1",
+      message: 'Il faut au moins 1 Pomodoro',
     });
 
     required(path.priorityCoefficientLow, { message: 'Indique un coefficient de priorité' });

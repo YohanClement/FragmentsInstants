@@ -172,7 +172,7 @@ describe('PomodoroTimerService', () => {
     window.dispatchEvent(new Event('pagehide'));
   });
 
-  it('should save the position when the page is closed', () => {
+  it('should save the session when the page is closed', () => {
     service.start();
     vi.advanceTimersByTime(10 * 60 * 1000); // dix minutes d'écoute
     window.dispatchEvent(new Event('pagehide')); // « la page se ferme »
@@ -183,7 +183,7 @@ describe('PomodoroTimerService', () => {
     expect(request.endedAt).toBe('2026-12-19T09:10:00.000Z');
   });
 
-  it('should save nothing on close when nothing is playing', () => {
+  it('should save nothing on close when no session is running', () => {
     window.dispatchEvent(new Event('pagehide'));
     expect(fauxPomodoroApi.create).not.toHaveBeenCalled();
   });

@@ -16,31 +16,31 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
 
 ### Style
 
-- [ ] **`padding: auto` n'a aucun effet.** `auto` n'est pas une valeur valide pour `padding`, donc le
+- [x] **`padding: auto` n'a aucun effet.** `auto` n'est pas une valeur valide pour `padding`, donc le
   navigateur ignore la ligne sans le signaler. On le trouve dans `.field-hint` et `.status-message`
   (`src/styles.scss`), ainsi que dans `fieldset` et `legend` (`settings-page.scss`). Mettre une
-  vraie valeur, ou `0` pour `legend`, qui retire le retrait hérité, ou supprimer la ligne.
-- [ ] **`.status-message` n'utilise pas les jetons de la palette.** `border: solid` prend l'épaisseur
+  vraie valeur, ou `0` pour `legend`, qui retire le retrait hérité, ou supprimer la ligne. (fermé le 2027-01-01)
+- [x] **`.status-message` n'utilise pas les jetons de la palette.** `border: solid` prend l'épaisseur
   par défaut et la couleur du texte. Écrire plutôt `1px solid var(--color-border)`. Pour bien le
   distinguer d'un `field-hint`, envisager le fond `var(--color-surface)` (prune) avec un texte
-  ivoire, pour un aspect de panneau.
-- [ ] **Le message d'état est en haut de la page, alors que le bouton Enregistrer est en bas.** Après un
+  ivoire, pour un aspect de panneau. (fermé le 2027-01-01)
+- [x] **Le message d'état est en haut de la page, alors que le bouton Enregistrer est en bas.** Après un
   clic, il peut apparaître hors de vue. Déplacer `<p role="status">` juste sous le bouton
-  Enregistrer.
-- [ ] Détails : `padding: 0rem` s'écrit `0`, et il reste un commentaire `//padding: 1.5rem 0;` dans
-  `fieldset`.
+  Enregistrer. (fermé le 2027-01-01)
+- [x] Détails : `padding: 0rem` s'écrit `0`, et il reste un commentaire `//padding: 1.5rem 0;` dans
+  `fieldset`. (fermé le 2027-01-01)
 
 ### Textes
 
 - [x] Écrire « 0,05 » avec une virgule dans les messages des coefficients (français), même si le code
   utilise `0.05`. (fermé le 2027-01-01, commit de T099)
-- [ ] Seuil de pause longue : « Il faut au moins 1 pomodoro » est plus parlant que « La valeur doit être
-  d'au moins 1 ».
+- [x] Seuil de pause longue : « Il faut au moins 1 pomodoro » est plus parlant que « La valeur doit être
+  d'au moins 1 ». (fermé le 2027-01-01)
 
 ### Accessibilité (facultatif)
 
-- [ ] Relier chaque `<p class="field-hint">` à son champ, pour qu'un lecteur d'écran l'annonce avec le
-  champ : donner un `id` au `<p>` et mettre `aria-describedby="cet-id"` sur l'`<input>`.
+- [x] Relier chaque `<p class="field-hint">` à son champ, pour qu'un lecteur d'écran l'annonce avec le
+  champ : donner un `id` au `<p>` et mettre `aria-describedby="cet-id"` sur l'`<input>`. (fermé le 2027-01-01)
 
 ### Idées (facultatif)
 
@@ -49,9 +49,9 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
 
 ### Test (`settings-page.spec.ts`)
 
-- [ ] `provideRouter([])` est inutile, puisque la page n'a pas de `routerLink`. Le retirer, avec son
-  import.
-- [ ] Renommer le test « charge les préférences au démarrage » en « charge les réglages au démarrage ».
+- [x] `provideRouter([])` est inutile, puisque la page n'a pas de `routerLink`. Le retirer, avec son
+  import. (fermé le 2027-01-01)
+- [x] Renommer le test « charge les préférences au démarrage » en « charge les réglages au démarrage ». (fermé le 2027-01-01)
 
 ## T044 : service `SettingsApi` (`frontend/src/app/core/services/settings-api.ts`)
 
