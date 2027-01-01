@@ -356,26 +356,36 @@ merged into `master` and pushed. Backend suite: 104 tests pass; front suite: 23 
 - T108: `frontend/public/branche-fleurie.svg` and `rameau.svg` were drawn by Claude at the user's request; the user wrote
   the integration. `h1::after`/`h2::after` show the sprig; `h2` is `width: fit-content` so that the sprig stays centered
   under the text. Background glows on `body`: keep the heliotrope one at 0.14 opacity or less (AA contrast).
-**Resume here**: all the tasks of `tasks.md` are done (T004 not applicable). Proposed next, in this order:
-1. Two small fixes: on the task list, "Nouvelle tâche" and the filters touch the menu border and each other; `index.html`
-   still has `lang="en"` (should be `fr`).
-2. Save the session when the tab is closed (US2 scenario 3, in `deferred-work.md`): today that focus time is lost.
-3. The other open items of `deferred-work.md`, then cleanup (spike files, root `README.md`).
-4. Compare the app with the whole brief again, screen by screen, before calling V1 finished.
+**After phase 12 (2027-01-01)**: small fixes, cleanup and comparison with the brief are done. Backend suite: 115 tests
+pass; front suite: 71 tests pass.
+- Closing or reloading the page saves the running session: `PomodoroTimerService` listens to `pagehide` and calls
+  `reset()`, and `PomodoroApi.create` sends the request with `keepalive: true`. Checked in Chrome. Not covered: a browser
+  crash, a power cut, or a stopped backend.
+- `app.config.ts` loads the French locale (`registerLocaleData(localeFr)`) and provides `LOCALE_ID: 'fr'`. Both are
+  needed: with `LOCALE_ID` alone, every page using `number` or `date` breaks (NG0701), while `ng build` and `ng test` stay
+  green, because `TestBed` does not read `app.config.ts`. After a change in that file, open the pages in a browser.
+- Displayed decimals use `| number: '1.0-1'`.
+- The spike classes are gone and `V4__drop_spike_item.sql` drops their table. Keep `V0__spike.sql`: it is already applied in
+  the real database, so Flyway would refuse to start without it. `DatabaseConstraintsTest` (formerly `SpikeRepositoryTest`)
+  checks the constraints of the schema; the repository tests use `target/repository-test.db`.
+- The root `README.md` presents the project in French; `INSTALLATION.md` no longer advises deleting the database.
+- The screens were compared with the brief: nothing mandatory for V1 is missing.
+**Resume here**: only optional ideas are left; ask the user which ones they want, one at a time:
+1. durations written as `1 h 20` instead of `80 min` (wording of the brief, section 17), with a custom pipe;
+2. the motto "Petits instants, grands chemins." under the title of the dashboard;
+3. the description shown in the task list;
+4. the five open items of `deferred-work.md`.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
-- The root `README.md` still describes the Angular CLI commands; move it into `frontend/` or rewrite it.
 - SQLite's case folding covers A–Z only: `findByNameIgnoreCase("écriture")` does not find `Écriture`
   (documented by `TagRepositoryTest`). Handled for tags in `TagService` (T061); keep it in mind for
   any other case-insensitive lookup.
 - SQLite stores `NUMERIC(4,2)` as a float; `BigDecimal` stays the Java type for exact calculations.
 - Never edit an applied migration, even for whitespace: Flyway checksums the file text and refuses
-  to start (`Migration checksum mismatch`), in tests (`target/spike-test.db`) and in the app
-  (`backend/data/fragments-instants.db`). Revert the edit (`git restore`), or delete both `.db`
-  files (disconnect DBeaver first). Real changes go in a new `V4__…` migration.
-- The spike files (`V0__spike.sql`, `SpikeItem`, `SpikeItemRepository`, `SpikeRepositoryTest`) can
-  now be deleted, since T005–T017 have landed; the test DB name `spike-test.db` can be renamed then.
+  to start (`Migration checksum mismatch`), in tests (`target/repository-test.db`) and in the app
+  (`backend/data/fragments-instants.db`). Revert the edit (`git restore`). Never delete
+  `backend/data/fragments-instants.db`: it holds the user's real data. Real changes go in a new `V5__…` migration.
 - FR-018 extremes-explanation text: decided 2026-12-26, option B. It is static text in the Angular
   mood page (T072), different per scale (mood 7 = good, fatigue 7 = very tired), not sent by the
   backend. The contract, T070 and T072 are updated; `TodayMoodResponse` was removed (T071).
@@ -394,9 +404,7 @@ checkboxes are the source of truth):
   **T007** (`V3__seed_default_settings.sql`), **T008–T012** (all JPA entities). **T004** is marked
   not applicable (`HttpClient` is provided by default since Angular 21).
 - Next: the repositories (T013–T017), then `application.yml` (T018).
-- The `backend/` Spring Boot module exists. It still contains the throwaway spike files
-  (`V0__spike.sql`, `SpikeItem`, `SpikeItemRepository`, `SpikeRepositoryTest`), to be deleted once
-  T005–T017 have landed with the real schema.
+- The `backend/` Spring Boot module exists (its throwaway spike files were removed on 2027-01-01).
 - No Angular feature code yet beyond the `ng new` scaffold and the environment files.
 - Differences from `tasks.md` T001 text: `pom.xml` uses `spring-boot-starter-webmvc` (Boot 4
   naming) and `flyway-database-nc-sqlite` 12.4.0 (not 13.0.0); springdoc was commented out
