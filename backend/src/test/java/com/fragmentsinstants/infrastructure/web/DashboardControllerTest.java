@@ -59,7 +59,8 @@ public class DashboardControllerTest {
                 .andExpect(jsonPath("$.nextBreakType").value("COURTE"))
                 .andExpect(jsonPath("$.weeklyMoodFatigueAverages.mood").value(nullValue()))
                 .andExpect(jsonPath("$.weeklyMoodFatigueAverages.physicalFatigue").value(nullValue()))
-                .andExpect(jsonPath("$.weeklyMoodFatigueAverages.mentalFatigue").value(nullValue()));
+                .andExpect(jsonPath("$.weeklyMoodFatigueAverages.mentalFatigue").value(nullValue()))
+                .andExpect(jsonPath("$.weeklyAverageProgress").value(nullValue()));
     }
 
     @Test
@@ -91,7 +92,8 @@ public class DashboardControllerTest {
                 .andExpect(jsonPath("$.todaysTasks[?(@.title == 'DoneNow')]").exists())
                 .andExpect(jsonPath("$.todaysTasks[?(@.title == 'ToDO')]").doesNotExist())
                 .andExpect(jsonPath("$.completedTaskTodayCount").value(1))
-                .andExpect(jsonPath("$.weightedProgress").value(25.0));
+                .andExpect(jsonPath("$.weightedProgress").value(25.0))
+                .andExpect(jsonPath("$.weeklyAverageProgress").value(25.0));
     }
 
     @Test

@@ -1,0 +1,69 @@
+<h1>Mon bilan de la semaine</h1>
+<p role="status" class="status-message">{{ message() }}</p>
+
+@if (dashboard(); as week) {
+  <div class="cards">
+    <p class="card">
+      <span>Pomodoros terminés</span> <strong>{{ week.weeklyActivity.pomodoroCount }}</strong>
+    </p>
+    <p class="card">
+      <span>Temps de focus</span> <strong>{{ week.weeklyActivity.focusTimeMinutes }} min</strong>
+    </p>
+    <p class="card">
+      <span>Tâches terminées</span> <strong>{{ week.weeklyActivity.completedTasksCount }}</strong>
+    </p>
+    <p class="card">
+      <span>Progression moyenne</span>
+      <strong>
+        @if (week.weeklyAverageProgress !== null) {
+          {{ week.weeklyAverageProgress | number: '1.0-1' }} %
+        } @else {
+          aucune donnée
+        }
+      </strong>
+    </p>
+    <p class="card">
+      <span>Humeur moyenne</span>
+      <strong>
+        @if (week.weeklyMoodFatigueAverages.mood !== null) {
+          {{ week.weeklyMoodFatigueAverages.mood | number: '1.0-1' }} / 7
+        } @else {
+          aucune donnée
+        }
+      </strong>
+    </p>
+    <p class="card">
+      <span>Fatigue physique moyenne</span>
+      <strong>
+        @if (week.weeklyMoodFatigueAverages.physicalFatigue !== null) {
+          {{ week.weeklyMoodFatigueAverages.physicalFatigue | number: '1.0-1' }} / 7
+        } @else {
+          aucune donnée
+        }
+      </strong>
+    </p>
+    <p class="card">
+      <span>Fatigue mentale moyenne</span>
+      <strong>
+        @if (week.weeklyMoodFatigueAverages.mentalFatigue !== null) {
+          {{ week.weeklyMoodFatigueAverages.mentalFatigue | number: '1.0-1' }} / 7
+        } @else {
+          aucune donnée
+        }
+      </strong>
+    </p>
+  </div>
+}
+
+@if (breakdown(); as week) {
+  <h2>Temps par étiquette</h2>
+  @if (week.totalMinutes) {
+    <ul>
+      @for (tag of week.tags; track tag.tagId) {
+        <li>{{ tag.tagName }} : {{ tag.durationMinutes }} min ({{ tag.percentage }} %)</li>
+      }
+    </ul>
+  } @else {
+    <p>Pas encore de temps de focus cette semaine.</p>
+  }
+}

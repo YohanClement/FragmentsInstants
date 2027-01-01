@@ -35,6 +35,7 @@ describe('AppShell', () => {
       'Statistiques',
       'Étiquettes',
       'Humeurs',
+      'Bilan Hebdo',
       'Paramètres',
     ]);
   });
