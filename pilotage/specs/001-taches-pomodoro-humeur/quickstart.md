@@ -47,8 +47,9 @@ values.
    60 min. Filter "Importantes" shows it. Complete it, then reopen it: it returns to "Toutes"
    with temps réel unchanged.
 2. **Pomodoro** (spec US2): start a Focus session on that task, let it run ~10s, then reset it
-   before completion → dashboard focus time increases by ~10s but the Pomodoro count and
-   long-break counter do not increment (FR-033). Start another Focus session and let it complete
+   before completion → nothing changes on the dashboard: sessions under one minute are stored but
+   left out of the total focus time (FR-012), and an interrupted session never increments the
+   Pomodoro count or long-break counter (FR-033). Start another Focus session and let it complete
    normally → count increments by 1.
 3. **Journée** (spec US3): open the dashboard with the task above (partially weighted, not
    completed) → weighted progress % matches `weight(60, 1.5) → contributes only to denominator`

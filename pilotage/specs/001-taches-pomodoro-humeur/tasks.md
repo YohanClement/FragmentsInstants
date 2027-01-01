@@ -282,7 +282,7 @@ shared frontend scaffolding every user story builds on.
 - [x] T094 [P] Audit the T023 palette tokens for WCAG AA text/background contrast across every screen built in Phases 3–9, adjusting derived tokens in `frontend/src/styles.scss` if any combination fails (constitution VI).
 - [x] T095 [P] Run the full backend suite (`backend/mvnw test`) and fix any failing/flaky test surfaced across Phases 1–10.
 - [x] T096 [P] Run the full frontend suite (`ng test` from `frontend/`) and fix any failing/flaky test surfaced across Phases 1–10.
-- [ ] T097 Execute the complete [quickstart.md](./quickstart.md) validation pass (all 8 scenarios, backend + frontend running together) and fix any gap found.
+- [x] T097 Execute the complete [quickstart.md](./quickstart.md) validation pass (all 8 scenarios, backend + frontend running together) and fix any gap found.
 - [x] T098 [P] Compare the live OpenAPI document at `/v3/api-docs` against [contracts/api-overview.md](./contracts/api-overview.md) and reconcile any drift (either doc or code).
 - [x] T099 [P] Review all user-facing copy introduced in Phases 3–9 (task list, dashboard, error messages surfaced from `REGLE_METIER_VIOLEE`, mood extremes text) for Bienveillance compliance — no red-as-alarm, no punitive/blaming language (constitution I).
 
