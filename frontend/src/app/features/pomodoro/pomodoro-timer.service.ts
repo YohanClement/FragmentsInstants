@@ -8,7 +8,7 @@ import { PomodoroApi } from '../../core/services/pomodoro-api';
 import { Settings, SETTINGS_DEFAULT } from '../../core/models/settings.model';
 import { SettingsApi } from '../../core/services/settings-api';
 import { DashboardApi } from '../../core/services/dashboard-api';
-import { NextBreakType } from '../../core/models/dashboard.model';
+import { Dashboard, NextBreakType } from '../../core/models/dashboard.model';
 import { Chime } from '../../core/services/chime';
 
 type PomodoroTimerState = 'RUNNING' | 'STANDBY' | 'PAUSED';
@@ -28,12 +28,13 @@ export class PomodoroTimerService {
   private readonly now = signal(this.clock()); // avancé par l'intervalle
   private readonly _taskId = signal<number | null>(null);
   private readonly settings = signal<Settings>(SETTINGS_DEFAULT);
+  private readonly nextBreakType = signal<NextBreakType>('COURTE');
+  private readonly _today = signal<Dashboard | null>(null);
 
   readonly state = this._state.asReadonly();
   readonly mode = this._mode.asReadonly();
   readonly taskId = this._taskId.asReadonly();
-
-  private readonly nextBreakType = signal<NextBreakType>('COURTE'); // en attendant la réponse
+  readonly today = this._today.asReadonly();
 
   protected clock(): number {
     return Date.now();
@@ -89,7 +90,7 @@ export class PomodoroTimerService {
   });
 
   constructor() {
-    this.loadNextBreakType();
+    this.loadToday();
     this.loadUserSettings();
     const id = setInterval(() => this.tick(), 250);
     inject(DestroyRef).onDestroy(() => clearInterval(id)); // nettoyage
@@ -184,7 +185,7 @@ export class PomodoroTimerService {
     };
 
     this.pomodoroApi.create(request).subscribe({
-      next: () => this.loadNextBreakType(),
+      next: () => this.loadToday(),
       error: () => console.error("Une erreur est survenue lors de l'enregistrement de la session"),
     });
   }
@@ -202,9 +203,12 @@ export class PomodoroTimerService {
     });
   }
 
-  private loadNextBreakType(): void {
+  loadToday(): void {
     this.dashboardApi.getToday().subscribe({
-      next: (dashboard) => this.nextBreakType.set(dashboard.nextBreakType),
+      next: (dashboard) => {
+        this._today.set(dashboard);
+        this.nextBreakType.set(dashboard.nextBreakType);
+      },
       error: () => console.error("Le type de la prochaine pause n'a pas pu être chargé."),
     });
   }

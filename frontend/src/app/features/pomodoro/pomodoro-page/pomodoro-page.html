@@ -36,4 +36,14 @@
     <!-- Hors du @switch : affiché dans tous les états -->
     <button type="button" (click)="timer.skip()">Passer à la suite</button>
   </div>
+  @if (timer.today(); as day) {
+    <p class="pomodoro-today">
+      <span
+        >Pomodoros du jour : <strong>{{ day.pomodoroDailyCount }}</strong></span
+      >
+      <span
+        >Temps de focus : <strong>{{ day.cumulativeFocusTimeMinutes }} min</strong></span
+      >
+    </p>
+  }
 </section>

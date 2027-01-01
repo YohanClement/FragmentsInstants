@@ -27,6 +27,7 @@ export class PomodoroPage {
 
   constructor() {
     this.timer.loadUserSettings();
+    this.timer.loadToday();
     this.tasksApi.list('all').subscribe({
       next: (loaded) => this.tasks.set(loaded),
       error: () => console.error("La liste des tâches n'a pas pu être chargée."),
