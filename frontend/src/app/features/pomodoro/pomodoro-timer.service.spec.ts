@@ -169,5 +169,22 @@ describe('PomodoroTimerService', () => {
     expect(service.mode()).toBe('FOCUS');
     expect(service.taskId()).toBe(7);
     expect(service.state()).toBe('RUNNING');
+    window.dispatchEvent(new Event('pagehide'));
+  });
+
+  it('should save the session when the page is closed', () => {
+    service.start();
+    vi.advanceTimersByTime(10 * 60 * 1000); // dix minutes d'écoute
+    window.dispatchEvent(new Event('pagehide')); // « la page se ferme »
+
+    expect(fauxPomodoroApi.create).toHaveBeenCalledTimes(1);
+    const request: PomodoroSessionRequest = fauxPomodoroApi.create.mock.calls[0][0];
+    expect(request.completionStatus).toBe('INTERROMPUE');
+    expect(request.endedAt).toBe('2026-12-19T09:10:00.000Z');
+  });
+
+  it('should save nothing on close when no session is running', () => {
+    window.dispatchEvent(new Event('pagehide'));
+    expect(fauxPomodoroApi.create).not.toHaveBeenCalled();
   });
 });

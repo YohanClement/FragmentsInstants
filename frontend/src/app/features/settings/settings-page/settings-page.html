@@ -2,7 +2,6 @@
 
 <form (submit)="saveSettings($event)" novalidate>
   <button type="button" (click)="resetToDefaults()">Revenir aux valeurs par défaut</button>
-  <p role="status" class="status-message">{{ message() }}</p>
   <fieldset>
     <legend>Cycle Pomodoro</legend>
 
@@ -11,13 +10,16 @@
       <input
         id="focusDurationMinutes"
         type="number"
+        aria-describedby="focusDurationMinutesHint"
         [formField]="settingsForm.focusDurationMinutes"
       />
       @if (
         settingsForm.focusDurationMinutes().touched() &&
         settingsForm.focusDurationMinutes().invalid()
       ) {
-        <p class="field-hint">{{ settingsForm.focusDurationMinutes().errors()[0].message }}</p>
+        <p class="field-hint" id="focusDurationMinutesHint">
+          {{ settingsForm.focusDurationMinutes().errors()[0].message }}
+        </p>
       }
     </div>
 
@@ -26,13 +28,16 @@
       <input
         id="shortBreakDurationMinutes"
         type="number"
+        aria-describedby="shortBreakDurationMinutesHint"
         [formField]="settingsForm.shortBreakDurationMinutes"
       />
       @if (
         settingsForm.shortBreakDurationMinutes().touched() &&
         settingsForm.shortBreakDurationMinutes().invalid()
       ) {
-        <p class="field-hint">{{ settingsForm.shortBreakDurationMinutes().errors()[0].message }}</p>
+        <p class="field-hint" id="shortBreakDurationMinutesHint">
+          {{ settingsForm.shortBreakDurationMinutes().errors()[0].message }}
+        </p>
       }
     </div>
 
@@ -41,13 +46,16 @@
       <input
         id="longBreakDurationMinutes"
         type="number"
+        aria-describedby="longBreakDurationMinutesHint"
         [formField]="settingsForm.longBreakDurationMinutes"
       />
       @if (
         settingsForm.longBreakDurationMinutes().touched() &&
         settingsForm.longBreakDurationMinutes().invalid()
       ) {
-        <p class="field-hint">{{ settingsForm.longBreakDurationMinutes().errors()[0].message }}</p>
+        <p class="field-hint" id="longBreakDurationMinutesHint">
+          {{ settingsForm.longBreakDurationMinutes().errors()[0].message }}
+        </p>
       }
     </div>
 
@@ -56,13 +64,16 @@
       <input
         id="pomodorosBeforeLongBreak"
         type="number"
+        aria-describedby="pomodorosBeforeLongBreakHint"
         [formField]="settingsForm.pomodorosBeforeLongBreak"
       />
       @if (
         settingsForm.pomodorosBeforeLongBreak().touched() &&
         settingsForm.pomodorosBeforeLongBreak().invalid()
       ) {
-        <p class="field-hint">{{ settingsForm.pomodorosBeforeLongBreak().errors()[0].message }}</p>
+        <p class="field-hint" id="pomodorosBeforeLongBreakHint">
+          {{ settingsForm.pomodorosBeforeLongBreak().errors()[0].message }}
+        </p>
       }
     </div>
   </fieldset>
@@ -75,6 +86,7 @@
       <input
         id="priorityCoefficientLow"
         type="number"
+        aria-describedby="priorityCoefficientLowHint"
         step="0.05"
         [formField]="settingsForm.priorityCoefficientLow"
       />
@@ -82,7 +94,9 @@
         settingsForm.priorityCoefficientLow().touched() &&
         settingsForm.priorityCoefficientLow().invalid()
       ) {
-        <p class="field-hint">{{ settingsForm.priorityCoefficientLow().errors()[0].message }}</p>
+        <p class="field-hint" id="priorityCoefficientLowHint">
+          {{ settingsForm.priorityCoefficientLow().errors()[0].message }}
+        </p>
       }
     </div>
 
@@ -91,6 +105,7 @@
       <input
         id="priorityCoefficientNormal"
         type="number"
+        aria-describedby="priorityCoefficientNormalHint"
         step="0.05"
         [formField]="settingsForm.priorityCoefficientNormal"
       />
@@ -98,7 +113,9 @@
         settingsForm.priorityCoefficientNormal().touched() &&
         settingsForm.priorityCoefficientNormal().invalid()
       ) {
-        <p class="field-hint">{{ settingsForm.priorityCoefficientNormal().errors()[0].message }}</p>
+        <p class="field-hint" id="priorityCoefficientNormalHint">
+          {{ settingsForm.priorityCoefficientNormal().errors()[0].message }}
+        </p>
       }
     </div>
 
@@ -107,6 +124,7 @@
       <input
         id="priorityCoefficientHigh"
         type="number"
+        aria-describedby="priorityCoefficientHighHint"
         step="0.05"
         [formField]="settingsForm.priorityCoefficientHigh"
       />
@@ -114,7 +132,9 @@
         settingsForm.priorityCoefficientHigh().touched() &&
         settingsForm.priorityCoefficientHigh().invalid()
       ) {
-        <p class="field-hint">{{ settingsForm.priorityCoefficientHigh().errors()[0].message }}</p>
+        <p class="field-hint" id="priorityCoefficientHighHint">
+          {{ settingsForm.priorityCoefficientHigh().errors()[0].message }}
+        </p>
       }
     </div>
 
@@ -123,6 +143,7 @@
       <input
         id="priorityCoefficientCritical"
         type="number"
+        aria-describedby="priorityCoefficientCriticalHint"
         step="0.05"
         [formField]="settingsForm.priorityCoefficientCritical"
       />
@@ -130,7 +151,7 @@
         settingsForm.priorityCoefficientCritical().touched() &&
         settingsForm.priorityCoefficientCritical().invalid()
       ) {
-        <p class="field-hint">
+        <p class="field-hint" id="priorityCoefficientCriticalHint">
           {{ settingsForm.priorityCoefficientCritical().errors()[0].message }}
         </p>
       }
@@ -150,4 +171,5 @@
     </div>
   </fieldset>
   <button type="submit">Enregistrer</button>
+  <p role="status" class="status-message">{{ message() }}</p>
 </form>

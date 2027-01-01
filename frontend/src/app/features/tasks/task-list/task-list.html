@@ -1,27 +1,28 @@
 <h1>Liste des tâches</h1>
-<p role="status">{{ message() }}</p>
-<a routerLink="/tasks/new">Nouvelle tâche</a>
-<button type="button" [attr.aria-pressed]="filter() === 'all'" (click)="selectFilter('all')">
-  Toutes
-</button>
-<button type="button" [attr.aria-pressed]="filter() === 'today'" (click)="selectFilter('today')">
-  Aujourd'hui
-</button>
-<button
-  type="button"
-  [attr.aria-pressed]="filter() === 'important'"
-  (click)="selectFilter('important')"
->
-  Importantes
-</button>
-<button
-  type="button"
-  [attr.aria-pressed]="filter() === 'completed'"
-  (click)="selectFilter('completed')"
->
-  Terminées
-</button>
-
+<p class="status-message" role="status">{{ message() }}</p>
+<div class="task-toolbar">
+  <a routerLink="/tasks/new">Nouvelle tâche</a>
+  <button type="button" [attr.aria-pressed]="filter() === 'all'" (click)="selectFilter('all')">
+    Toutes
+  </button>
+  <button type="button" [attr.aria-pressed]="filter() === 'today'" (click)="selectFilter('today')">
+    Aujourd'hui
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="filter() === 'important'"
+    (click)="selectFilter('important')"
+  >
+    Importantes
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="filter() === 'completed'"
+    (click)="selectFilter('completed')"
+  >
+    Terminées
+  </button>
+</div>
 <ul>
   @for (task of tasks(); track task.id) {
     <li>

@@ -18,7 +18,6 @@
 }
 
 h1 {
-  padding: auto;
   text-align: center;
 }
 
@@ -58,7 +57,7 @@ button[aria-pressed='true'] {
   color: var(--color-hint);
   font-weight: 600;
   margin: 0;
-  padding: auto;
+  padding: 0.25rem 0.5rem;
   border-left: 3px solid var(--color-hint);
   background: rgb(176 141 87 / 0.12); // doré ancien très transparent
 }
@@ -66,14 +65,14 @@ button[aria-pressed='true'] {
 .status-message {
   font-weight: 600;
   margin: 0;
-  padding: auto;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: 5px;
   background: var(--color-surface);
 }
 
 .status-message:empty {
-  padding: 0rem;
+  padding: 0;
   background: none;
   border: none;
 }

@@ -13,7 +13,8 @@
 @if (dashboard(); as day) {
   <div class="cards">
     <p class="card">
-      <span>Progression du jour</span> <strong>{{ day.weightedProgress }} %</strong>
+      <span>Progression du jour</span>
+      <strong>{{ day.weightedProgress | number: '1.0-1' }} %</strong>
     </p>
     <p class="card">
       <span>Temps de focus</span> <strong>{{ day.cumulativeFocusTimeMinutes }} min </strong>
@@ -30,8 +31,8 @@
       Une longue pause bien méritée !
     } @else {
       Encore {{ day.pomodorosRemainingBeforeLongBreak }}
-      {{ day.pomodorosRemainingBeforeLongBreak == 1 ? 'pomodoro' : 'pomodoros' }} avant de pouvoir
-      prendre un peu de repos.
+      {{ day.pomodorosRemainingBeforeLongBreak == 1 ? 'pomodoro' : 'pomodoros' }} avant ta prochaine
+      longue pause.
     }
   </p>
 

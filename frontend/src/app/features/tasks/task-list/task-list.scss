@@ -6,3 +6,11 @@ ul {
   flex-direction: column; // les <li> s'empilent
   gap: 0.75rem; // espace entre deux tâches
 }
+
+.task-toolbar {
+  display: flex;
+  flex-wrap: wrap; // passe à la ligne sur petit écran
+  align-items: center; // le lien à la même hauteur que les boutons
+  gap: 0.75rem;
+  padding: 0 1rem; // aligné avec la liste en dessous
+}

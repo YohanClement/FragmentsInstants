@@ -9,26 +9,11 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-@DataJpaTest(properties = "spring.datasource.url=jdbc:sqlite:target/spike-test.db?foreign_keys=on")
+@DataJpaTest(properties = "spring.datasource.url=jdbc:sqlite:target/repository-test.db?foreign_keys=on")
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-public class SpikeRepositoryTest {
-    @Autowired
-    private SpikeItemRepository SIR;
-
+public class DatabaseConstraintsTest {
     @Autowired
     JdbcTemplate template;
-
-    @Test
-    public void spike() {
-        SpikeItem item = new SpikeItem("test un");
-        assertThat(item.getMyId()).isNull();
-
-        SpikeItem premierSauvegarde = SIR.save(item);
-        assertThat(premierSauvegarde.getMyId()).isNotNull();
-
-        SpikeItem item2 = SIR.save(new SpikeItem("test deux"));
-        assertThat(item2.getMyId()).isNotNull();
-    }
 
     @Test
     public void laBaseRefuseUnLienVersUneTacheInexistante() {
