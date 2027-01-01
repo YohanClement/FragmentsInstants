@@ -13,7 +13,8 @@
 @if (dashboard(); as day) {
   <div class="cards">
     <p class="card">
-      <span>Progression du jour</span> <strong>{{ day.weightedProgress }} %</strong>
+      <span>Progression du jour</span>
+      <strong>{{ day.weightedProgress | number: '1.0-1' }} %</strong>
     </p>
     <p class="card">
       <span>Temps de focus</span> <strong>{{ day.cumulativeFocusTimeMinutes }} min </strong>
