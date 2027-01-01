@@ -7,12 +7,14 @@ import { of } from 'rxjs';
 import { SettingsApi } from '../../core/services/settings-api';
 import { PomodoroSessionRequest } from '../../core/models/pomodoro-session.model';
 import { DashboardApi } from '../../core/services/dashboard-api';
+import { Chime } from '../../core/services/chime';
 
 describe('PomodoroTimerService', () => {
   let service: PomodoroTimerService;
   let fauxPomodoroApi: { create: Mock };
   let fauxSettingsApi: { get: Mock };
   let fauxDashboardApi: { getToday: Mock };
+  let fauxChime: { play: Mock };
 
   beforeEach(() => {
     vi.useFakeTimers();
@@ -21,12 +23,14 @@ describe('PomodoroTimerService', () => {
     fauxPomodoroApi = { create: vi.fn().mockReturnValue(of({})) };
     fauxSettingsApi = { get: vi.fn().mockReturnValue(of(SETTINGS_DEFAULT)) };
     fauxDashboardApi = { getToday: vi.fn().mockReturnValue(of({ nextBreakType: 'COURTE' })) };
+    fauxChime = { play: vi.fn() };
 
     TestBed.configureTestingModule({
       providers: [
         { provide: PomodoroApi, useValue: fauxPomodoroApi },
         { provide: SettingsApi, useValue: fauxSettingsApi },
         { provide: DashboardApi, useValue: fauxDashboardApi },
+        { provide: Chime, useValue: fauxChime },
       ],
     });
     service = TestBed.inject(PomodoroTimerService);
@@ -111,20 +115,47 @@ describe('PomodoroTimerService', () => {
     expect(fauxPomodoroApi.create).toHaveBeenCalledTimes(1);
   });
 
-  it('should switch to a short beak when the user says so', () => {
+  it('should switch to a short break when the server says so', () => {
     service.start();
-    vi.advanceTimersByTime(25 * 60 * 1000); 
+    vi.advanceTimersByTime(25 * 60 * 1000);
     service.skip();
 
     expect(service.mode()).toBe('PAUSE_COURTE');
   });
 
-  it('should switch to a longue pause once the user says so', () => {
+  it('should switch to a long break once the server says so', () => {
     service.start();
     fauxDashboardApi.getToday.mockReturnValue(of({ nextBreakType: 'LONGUE' }));
-    vi.advanceTimersByTime(5 * 60 * 1000);
+    vi.advanceTimersByTime(25 * 60 * 1000);
     service.skip();
 
     expect(service.mode()).toBe('PAUSE_LONGUE');
+  });
+
+  it('should ring when the baking reaches its end', () => {
+    service.start();
+    vi.advanceTimersByTime(25 * 60 * 1000);
+
+    expect(fauxChime.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('should stay silent when the baking is interrupted', () => {
+    service.start();
+    vi.advanceTimersByTime(3 * 60 * 1000);
+    service.reset();
+
+    expect(fauxChime.play).not.toHaveBeenCalled();
+  });
+
+  it('should stay silent when the bell is turned off', () => {
+    fauxSettingsApi.get.mockReturnValue(
+      of({ ...SETTINGS_DEFAULT, soundNotificationsEnabled: false }),
+    );
+    service.loadUserSettings();
+
+    service.start();
+    vi.advanceTimersByTime(25 * 60 * 1000);
+
+    expect(fauxChime.play).not.toHaveBeenCalled();
   });
 });

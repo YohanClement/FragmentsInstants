@@ -9,6 +9,7 @@ import { Settings, SETTINGS_DEFAULT } from '../../core/models/settings.model';
 import { SettingsApi } from '../../core/services/settings-api';
 import { DashboardApi } from '../../core/services/dashboard-api';
 import { NextBreakType } from '../../core/models/dashboard.model';
+import { Chime } from '../../core/services/chime';
 
 type PomodoroTimerState = 'RUNNING' | 'STANDBY' | 'PAUSED';
 
@@ -17,6 +18,7 @@ export class PomodoroTimerService {
   private readonly pomodoroApi = inject(PomodoroApi);
   private readonly settingsApi = inject(SettingsApi);
   private readonly dashboardApi = inject(DashboardApi);
+  private readonly chime = inject(Chime);
 
   private readonly _state = signal<PomodoroTimerState>('STANDBY');
   private readonly _mode = signal<PomodoroSessionMode>('FOCUS');
@@ -152,6 +154,7 @@ export class PomodoroTimerService {
     if (this._state() !== 'RUNNING') return;
     this.saveSession('TERMINEE', this.modeDurationMs());
     this.clearSession();
+    if (this.settings().soundNotificationsEnabled) this.chime.play();
   }
 
   private clearSession(): void {
