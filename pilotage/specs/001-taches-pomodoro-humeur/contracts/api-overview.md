@@ -65,7 +65,7 @@ T025/T027 contract tests.
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/dashboard/today` | Aggregate for FR-013: today's tasks, weighted progress % (FR-028), cumulative focus time (FocusTimeTotal), completed-today count, Pomodoros-completed-today count (PomodoroDailyCount), `pomodorosRemainingBeforeLongBreak` + `nextBreakType` (`COURTE`\|`LONGUE`) computed by `PomodorosBeforeLongBreak` (FR-038 — the front never derives these itself), and `weeklyMoodFatigueAverages` (mood/physical fatigue/mental fatigue, each either a number or `null` for "no data" — FR-039, `WeeklyMoodFatigueAverage`). Computed on read from raw sessions/tasks/mood entries — nothing here is stored. |
+| GET | `/dashboard/today` | Aggregate for FR-013: today's tasks, weighted progress % (FR-028), cumulative focus time (FocusTimeTotal), completed-today count, Pomodoros-completed-today count (PomodoroDailyCount), `pomodorosRemainingBeforeLongBreak` + `nextBreakType` (`COURTE`\|`LONGUE`) computed by `PomodorosBeforeLongBreak` (FR-038 — the front never derives these itself), and `weeklyMoodFatigueAverages` (mood/physical fatigue/mental fatigue, each either a number or `null` for "no data" — FR-039, `WeeklyMoodFatigueAverage`), and `weeklyActivity` (`pomodoroCount`, `focusTimeMinutes`, `completedTasksCount` for the current week, Monday to Sunday, 0 when there is none — FR-043). Computed on read from raw sessions/tasks/mood entries — nothing here is stored. |
 
 ## Statistics / visualizations
 

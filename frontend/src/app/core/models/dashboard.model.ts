@@ -11,10 +11,17 @@ export interface Dashboard {
   pomodorosRemainingBeforeLongBreak: number;
   weeklyMoodFatigueAverages: WeeklyMoodFatigueAverages;
   nextBreakType: NextBreakType;
+  weeklyActivity: WeeklyActivity;
 }
 
 export interface WeeklyMoodFatigueAverages {
   physicalFatigue: number | null;
   mentalFatigue: number | null;
   mood: number | null;
+}
+
+export interface WeeklyActivity {
+  pomodoroCount: number;
+  focusTimeMinutes: number;
+  completedTasksCount: number;
 }

@@ -405,6 +405,10 @@ comportement du Pomodoro et les calculs de progression utilisent bien les nouvel
   hebdomadaires d'humeur, de fatigue physique et de fatigue mentale portant sur les jours
   renseignés de la semaine en cours (au sens de FR-030), affichées sous forme de cartes, avec
   "aucune donnée" lorsque aucun jour de la semaine n'a été renseigné.
+- **FR-043**: Le tableau de bord DOIT aussi afficher, sous forme de cartes, l'activité de la semaine
+  en cours (du lundi au dimanche, Europe/Paris) : le nombre de Pomodoros terminés, le temps total de
+  focus (mêmes règles que pour la journée) et le nombre de tâches terminées. Une semaine sans
+  activité affiche 0 (cahier des charges, section 13 ; ajouté le 2027-01-01, T105).
 - **FR-040**: Le système DOIT rejeter toute action contraire aux règles métier (renommage ou
   suppression du tag protégé, note humeur/fatigue hors de l'intervalle 1-7, etc.) au moyen d'un
   code d'erreur métier unique et cohérent sur l'ensemble de l'API, accompagné d'un message
