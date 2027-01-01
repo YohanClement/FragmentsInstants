@@ -74,6 +74,6 @@ describe('DashboardPage', () => {
     const values = Array.from(page.querySelectorAll('.card strong')).map((value) =>
       value.textContent?.trim(),
     );
-    expect(values.slice(4, 7)).toEqual(['6', '150 min', '3']);
+    expect(values.slice(4, 7)).toEqual(['6', '2 h 30', '3']);
   });
 });

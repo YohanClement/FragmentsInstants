@@ -4,6 +4,7 @@ import { ChartData } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { StatsApi } from '../../../core/services/stats-api';
 import { StatsPeriod, TagBreakdown } from '../../../core/models/stats.model';
+import { DurationPipe } from '../../../shared/pipes/duration-pipe';
 
 const TAG_COLORS = [
   '#C95FE8',
@@ -18,7 +19,7 @@ const TAG_COLORS = [
 const OTHER_COLOR = '#9C9C9C';
 
 @Component({
-  imports: [DecimalPipe, BaseChartDirective],
+  imports: [DurationPipe, DecimalPipe, BaseChartDirective],
   selector: 'app-tag-donut',
   styleUrl: './tag-donut.scss',
   templateUrl: './tag-donut.html',

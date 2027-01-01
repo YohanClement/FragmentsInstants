@@ -1,4 +1,5 @@
 <h1>Ma journée</h1>
+<p class="slogan">Petits instants, grands chemins</p>
 <p role="status" class="status-message">{{ message() }}</p>
 
 @if (timer.state() !== 'STANDBY') {
@@ -17,7 +18,8 @@
       <strong>{{ day.weightedProgress | number: '1.0-1' }} %</strong>
     </p>
     <p class="card">
-      <span>Temps de focus</span> <strong>{{ day.cumulativeFocusTimeMinutes }} min </strong>
+      <span>Temps de focus</span>
+      <strong>{{ day.cumulativeFocusTimeMinutes | duration }}</strong>
     </p>
     <p class="card">
       <span>Tâches terminées</span> <strong>{{ day.completedTaskTodayCount }} </strong>
@@ -65,7 +67,8 @@
       <span>Pomodoros terminés</span> <strong>{{ day.weeklyActivity.pomodoroCount }}</strong>
     </p>
     <p class="card">
-      <span>Temps de focus</span> <strong>{{ day.weeklyActivity.focusTimeMinutes }} min</strong>
+      <span>Temps de focus</span>
+      <strong>{{ day.weeklyActivity.focusTimeMinutes | duration }}</strong>
     </p>
     <p class="card">
       <span>Tâches terminées</span> <strong>{{ day.weeklyActivity.completedTasksCount }}</strong>

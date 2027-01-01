@@ -42,6 +42,7 @@ describe('TaskItem', () => {
   it('should show every detail of the task', async () => {
     fixture.componentRef.setInput('task', {
       ...task,
+      description: 'Penser aux vitres',
       priority: 'HAUTE',
       estimatedMinutes: 12,
       realMinutes: 5,
@@ -59,6 +60,7 @@ describe('TaskItem', () => {
     expect(page.textContent).toContain('Échéance : 14/03/2026');
     expect(page.textContent).toContain('Maison');
     expect(page.textContent).toContain('mytask');
+    expect(page.textContent).toContain('Penser aux vitres');
   });
 
   it('should hide the estimated time when there is none', async () => {

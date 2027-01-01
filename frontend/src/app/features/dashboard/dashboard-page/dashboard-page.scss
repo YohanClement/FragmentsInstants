@@ -14,3 +14,10 @@
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 2rem;
 }
+
+.slogan {
+  text-align: center;
+  font-style: italic;
+  margin: 0 0 1.5rem; // rien au-dessus, un peu d'air en dessous
+  color: var(--color-hint);
+}

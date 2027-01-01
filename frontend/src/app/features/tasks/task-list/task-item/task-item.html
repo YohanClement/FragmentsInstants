@@ -1,11 +1,14 @@
 <div class="task">
   <div class="task-info">
     <span class="task-nom">{{ task().title }}</span>
+    @if (task().description) {
+      <p class="task-description">{{ task().description }}</p>
+    }
     <p class="task-times">
-      <span>Temps réel : {{ task().realMinutes }} min</span>
+      <span>Temps réel : {{ task().realMinutes | duration }}</span>
       @if (task().estimatedMinutes !== null) {
-        <span>Estimé : {{ task().estimatedMinutes }} min</span>
-        <span>Restant : {{ task().remainingMinutes }} min</span>
+        <span>Estimé : {{ task().estimatedMinutes | duration }}</span>
+        <span>Restant : {{ task().remainingMinutes | duration }}</span>
       }
     </p>
     <p class="task-details">
