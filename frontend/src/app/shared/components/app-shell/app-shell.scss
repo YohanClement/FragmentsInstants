@@ -32,11 +32,20 @@ nav {
   }
 }
 
-main {
-  min-width: 0; // autorise la page à rétrécir, sinon un graphique peut déborder
+.nav-rameau {
+  width: 7rem;
+  margin: 0.5rem auto;
 }
 
-// Écran étroit : le menu repasse en haut
+.nav-flower {
+  width: 7rem;
+  margin: auto auto 0;
+}
+
+main {
+  min-width: 0;
+}
+
 @media (max-width: 48rem) {
   :host {
     display: block;
@@ -46,8 +55,17 @@ main {
     position: static;
     height: auto;
     flex-direction: row;
-    flex-wrap: wrap; // passe à la ligne si besoin
+    flex-wrap: wrap;
     border-right: none;
     border-bottom: 1px solid var(--color-border);
+  }
+}
+@media (max-width: 48rem), (max-height: 42rem) {
+  .nav-rameau {
+    display: none;
+  }
+
+  .nav-flower {
+    display: none;
   }
 }

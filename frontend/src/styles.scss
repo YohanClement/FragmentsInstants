@@ -27,6 +27,10 @@ body {
   color: var(--color-text);
   margin: 0;
   font-family: system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at top right, rgb(223 115 255 / 0.12), transparent 45%),
+    radial-gradient(circle at bottom left, rgb(35 66 54 / 0.5), transparent 40%);
+  background-attachment: fixed; // la lueur ne bouge pas quand on fait défiler
 }
 
 a {
@@ -72,4 +76,48 @@ button[aria-pressed='true'] {
   padding: 0rem;
   background: none;
   border: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+
+  strong {
+    font-size: 1.75rem;
+  }
+}
+
+h1::after {
+  content: ''; // obligatoire, même vide : sans lui, rien ne s'affiche
+  display: block; // passe à la ligne, sous le texte
+  width: 20rem;
+  height: 3rem;
+  margin: 0.25rem auto 0; // un peu d'air au-dessus, et centré
+  background: url('/rameau.svg') center / contain no-repeat;
+}
+
+h2 {
+  width: fit-content; // la largeur du contenu, pas de toute la page
+  text-align: center; // le texte et le dessin sur le même axe
+}
+
+h2::after {
+  content: ''; // obligatoire, même vide : sans lui, rien ne s'affiche
+  display: block; // passe à la ligne, sous le texte
+  width: 12rem;
+  height: 2rem;
+  margin: 0.25rem auto 0; // un peu d'air au-dessus, et centré
+  background: url('/rameau.svg') center / contain no-repeat;
 }

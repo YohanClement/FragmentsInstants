@@ -36,6 +36,14 @@ export const routes: Routes = [
       import('./features/charts/charts-page/charts-page').then((m) => m.ChartsPage),
   },
   {
+    path: 'weekly-summary',
+    title: 'Bilan hebdo',
+    loadComponent: () =>
+      import('./features/summary/weekly-summary-page/weekly-summary-page').then(
+        (m) => m.WeeklySummaryPage,
+      ),
+  },
+  {
     path: 'settings',
     title: 'Paramètres',
     loadComponent: () =>

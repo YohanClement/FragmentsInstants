@@ -34,7 +34,9 @@ public class DashboardDto {
             int pomodorosRemainingBeforeLongBreak,
             NextBreakType nextBreakType,
             WeeklyMoodFatigueAveragesResponse weeklyMoodFatigueAverages,
-            WeeklyActivity weeklyActivity) {
+            WeeklyActivity weeklyActivity,
+            BigDecimal weeklyAverageProgress
+        ) {
         public static DashboardResponse from(DashboardSummary summary, List<TaskResponse> todaysTasks) {
             return new DashboardResponse(
                     todaysTasks,
@@ -45,7 +47,9 @@ public class DashboardDto {
                     summary.remainingPomodoro().remaining(),
                     summary.remainingPomodoro().nextBreakType(),
                     WeeklyMoodFatigueAveragesResponse.from(summary.weeklyMoodAverage()),
-                    summary.weeklyActivity());
+                    summary.weeklyActivity(),
+                    summary.weeklyAverageProgress(). orElse(null)
+                );
         }
     }
 

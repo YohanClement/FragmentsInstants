@@ -176,6 +176,7 @@ on the dashboard, see below).
 | 6 | `PomodoroDailyCount` | list of today's `PomodoroSession` | count of `FOCUS` + `TERMINEE` sessions today | interrupted/other-mode sessions excluded (FR-033). |
 | 7 | `PomodorosBeforeLongBreak` | today's completed Focus count (`count`), configured threshold (`threshold`) | `(remaining: int, nextBreakType: COURTE\|LONGUE)` | `m = count % threshold`; if `count > 0 && m == 0` → `remaining = 0`, `nextBreakType = LONGUE` (a long break is due now); else → `remaining = threshold - m`, `nextBreakType = COURTE`. Recomputed from today's sessions only — resets naturally at midnight since "today" changes (FR-037); never stored. Exposed via the dashboard (FR-038). Boundary cases (`count = 0`, `count` an exact multiple of `threshold`, `threshold = 1`) are explicit JUnit cases, not left implicit. |
 | 8 | `FocusTimeTotal` | list of today's `FOCUS` sessions (any completion status) | total seconds | sessions with `actualDurationSeconds < 60` excluded from the sum (spec decision). |
+| 9 | `WeeklyProgressAverage` | list of (finished weight, planned weight), one per elapsed day of the week | average percentage, or "no data" | days with a planned weight of 0 are skipped, never counted as 0%; each remaining day goes through `DailyProgress`; 2 decimals half up; no day left → explicit "no data" marker (FR-046, constitution V). |
 
 ## Business-rule error handling (FR-040)
 

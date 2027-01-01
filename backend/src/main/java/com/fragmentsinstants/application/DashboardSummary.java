@@ -16,5 +16,6 @@ public record DashboardSummary(
     int pomodoroDailyCount,
     RemainingPomodoro remainingPomodoro,
     Optional<GlobalAverageMood> weeklyMoodAverage,
-    WeeklyActivity weeklyActivity
+    WeeklyActivity weeklyActivity,
+    Optional<BigDecimal> weeklyAverageProgress
 ) {}

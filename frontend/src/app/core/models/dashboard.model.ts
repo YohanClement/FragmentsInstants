@@ -12,6 +12,7 @@ export interface Dashboard {
   weeklyMoodFatigueAverages: WeeklyMoodFatigueAverages;
   nextBreakType: NextBreakType;
   weeklyActivity: WeeklyActivity;
+  weeklyAverageProgress: number | null;
 }
 
 export interface WeeklyMoodFatigueAverages {

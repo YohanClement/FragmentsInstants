@@ -17,6 +17,7 @@ describe('DashboardPage', () => {
     nextBreakType: 'COURTE',
     weeklyMoodFatigueAverages: { mood: null, physicalFatigue: null, mentalFatigue: null },
     weeklyActivity: { pomodoroCount: 0, focusTimeMinutes: 0, completedTasksCount: 0 },
+    weeklyAverageProgress: null,
   };
 
   const fakeDashboardApi = { getToday: vi.fn().mockReturnValue(of(emptyDay)) };

@@ -410,9 +410,18 @@ comportement du Pomodoro et les calculs de progression utilisent bien les nouvel
   focus (mêmes règles que pour la journée) et le nombre de tâches terminées. Une semaine sans
   activité affiche 0 (cahier des charges, section 13 ; ajouté le 2027-01-01, T105).
 - **FR-044**: Le système DOIT proposer une navigation latérale, Accueil (tableau de bord) en premier,
-  puis Tâches, Pomodoro, Statistiques, Étiquettes, Humeurs et Paramètres, avec la page ouverte mise
-  en évidence. Sur un écran étroit, le menu passe en haut de la page (cahier des charges, section 1 ;
-  ajouté le 2027-01-01, T106 ; l'entrée "Bilan hebdo" arrive avec T107).
+  puis Tâches, Pomodoro, Statistiques, Étiquettes, Humeurs, Bilan hebdo et Paramètres, avec la page
+  ouverte mise en évidence. Sur un écran étroit, le menu passe en haut de la page (cahier des charges, section 1 ;
+  ajouté le 2027-01-01, T106 ; entrée "Bilan hebdo" ajoutée par T107).
+- **FR-045**: Le système DOIT proposer une page "Bilan hebdo" pour la semaine en cours (du lundi au
+  dimanche, Europe/Paris) : nombre de Pomodoros terminés, temps total de focus, nombre de tâches
+  terminées, progression moyenne (FR-046), répartition du temps par tag, humeur moyenne, fatigue
+  physique moyenne et fatigue mentale moyenne (cahier des charges, section 12 ; ajouté le
+  2027-01-01, T107). Rien n'est enregistré : tout est calculé à la lecture.
+- **FR-046**: La progression moyenne de la semaine DOIT être la moyenne des progressions pondérées
+  (FR-028) des jours écoulés, aujourd'hui compris. Un jour dont le poids prévu est nul (aucune tâche
+  prévue, ou seulement des tâches sans durée estimée) ne compte pas dans la moyenne, et n'est jamais
+  pris pour 0 %. Si aucun jour ne compte, la page affiche "aucune donnée" (décision du 2027-01-01).
 - **FR-040**: Le système DOIT rejeter toute action contraire aux règles métier (renommage ou
   suppression du tag protégé, note humeur/fatigue hors de l'intervalle 1-7, etc.) au moyen d'un
   code d'erreur métier unique et cohérent sur l'ensemble de l'API, accompagné d'un message
@@ -558,7 +567,8 @@ comportement du Pomodoro et les calculs de progression utilisent bien les nouvel
 - Les notifications sonores/visuelles sont locales à l'application (pas de service de notification
   push distant requis).
 - Hors périmètre V1 (explicitement exclu par la demande) : intégration YouTube, ambiances
-  sonores, mécaniques de gamification, comparaisons entre semaines, et bilan hebdomadaire détaillé
+  sonores, mécaniques de gamification, et comparaisons entre semaines
+  (le bilan de la semaine en cours fait partie de la V1 depuis le 2027-01-01, FR-045)
   — ces éléments pourront être considérés pour une V2/V3.
 - Toute notion de "jour calendaire" (rattachement d'une session à son jour, réinitialisation
   quotidienne du compteur de Pomodoros, moyennes hebdomadaires) s'entend dans le fuseau horaire
