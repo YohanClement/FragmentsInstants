@@ -292,8 +292,7 @@ suite: 87 tests pass; front suite: 17 files / 34 tests pass, with no unhandled e
   `DashboardApi` and the timer.
 - Left over: example names remain in the front (`.loan-lists`, two test names of `dashboard-page.spec.ts`),
   and the sentence before the long break reads "1 pomodoros" and suggests there is no rest until then.
-**Phase 9 (US6, charts) in progress (2026-12-31)**: T081–T086 done, the backend part is complete. Backend
-suite: 103 tests pass; front suite: 19 files / 38 tests pass.
+**Phase 9 (US6, charts, T081–T091) is complete** (2026-12-31), merged into `master`.
 - `TagPercentageBreakdown.apply(Map<Long, BigDecimal>)`: tag id → seconds in, tag id → percentage out
   (2 decimals half up). It computes the total itself; total 0 keeps every tag, at 0.
 - `application/StatsService`: `getWeeklyFocus()`, `getMoodEntries(from, to)`, `getCompletedTasksByDay(from, to)`
@@ -313,10 +312,28 @@ suite: 103 tests pass; front suite: 19 files / 38 tests pass.
 - Working with the user: examples need a table "example → your code"; names copied from the example are the
   most frequent slip, so check them at each step.
 - Left over: the test name `deliveredParcelsAreCountedByDay` (`StatsControllerTest`) comes from an example.
-**Resume at T087 (tag donut), piece 1 of 4, not started**: 1) `provideCharts(withDefaultRegisterables())` in
-`app.config.ts`, generate `features/charts/tag-donut`, show `<app-tag-donut />` in `charts-page`; 2) a donut
-with made-up figures; 3) the real data; 4) today/week choice, total time in the center, duration and
-percentage of each tag (brief, section 7).
+- Front charts (`features/charts/`): `tag-donut`, `weekly-focus-chart`, `mood-fatigue-trend-chart`,
+  `completed-tasks-chart`, assembled by `charts-page`. ng2-charts is set up in `app.config.ts`
+  (`provideCharts`, with light default colors for the dark background). `core/utils/week-days.ts`
+  (`weekDays(today)`) gives the 7 local dates of the week, Monday first. A day without a mood entry is
+  `null` in the chart (a hole), never 0; a day without focus or completed task is 0.
+- Series colors were checked for contrast and color blindness on `#1A053B`; the donut has 8 colors, then grey.
+- Chart tests read `component['chartData']()`: jsdom has no canvas ("Not implemented:
+  HTMLCanvasElement's getContext()" lines are harmless). Tests that depend on the week freeze the date with
+  `vi.useFakeTimers({ toFake: ['Date'] })`.
+- The initial bundle is slightly over the 500 kB budget since `provideCharts` (a warning, not an error).
+**Phase 10 (US7, persistence, T092–T093) and Phase 11 (polish, T094–T099) are complete** (2027-01-01),
+merged into `master` and pushed. Backend suite: 104 tests pass; front suite: 23 files / 51 tests pass.
+- `PersistenceAcrossRestartTest` starts the application twice with `SpringApplicationBuilder`. Pass the test
+  database URL in `run("--spring.datasource.url=…")`, never in `.properties(…)`: those are only defaults, so
+  `application.yml` would win and the test would write to the real database.
+- springdoc is enabled; everything is behind the `/api` context path (`/api/swagger-ui.html`). Swagger shows
+  404 everywhere and never 400/422: the contract stays the reference for errors.
+- User-facing texts use "tu" everywhere, and messages say what to do next.
+- T097: the 8 scenarios were run through the API on a temporary database, and the user checked the screens.
+**V1 is complete: every task of `tasks.md` is done (T004 is not applicable).** Suggested next, not decided by
+the user: 1) review the brief-vs-spec gaps (see the open points below) and decide V1 or later; 2) the open
+items of `deferred-work.md`; 3) cleanup (spike files, root `README.md`).
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
