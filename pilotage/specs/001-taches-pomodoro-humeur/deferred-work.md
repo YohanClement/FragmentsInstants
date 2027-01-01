@@ -70,9 +70,9 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
   l'application »). `beforeunload` ne garantit pas qu'une requête HTTP aboutisse ; piste :
   `navigator.sendBeacon`, ou mémoriser la session en cours dans `localStorage` et l'envoyer au
   prochain lancement.
-- [ ] **Choisir automatiquement la pause longue.** `nextMode` passe toujours d'un Focus à la pause
+- [x] **Choisir automatiquement la pause longue.** `nextMode` passe toujours d'un Focus à la pause
   courte. Le seuil `pomodorosBeforeLongBreak` et la formule backend `PomodorosBeforeLongBreak`
-  existent déjà ; il faudrait connaître le nombre de Pomodoros terminés du jour.
+  existent déjà ; il faudrait connaître le nombre de Pomodoros terminés du jour. (fermé le 2027-01-01, commit de T101)
 - [ ] Facultatif : le commentaire `// --- 3. Valeurs déduites` est placé après `modeDurationMs` et
   `nextMode`, qui sont aussi des valeurs déduites, et `tick()` est rangée entre les champs et les
   `computed`. Regrouper : champs, valeurs déduites, constructeur, actions publiques, méthodes privées.

@@ -1,11 +1,11 @@
-<nav>
-  <a routerLink="/tasks">Liste des tâches</a>
-  <a routerLink="/pomodoro">Pomodoro</a>
-  <a routerLink="/tags">Étiquettes</a>
-  <a routerLink="/mood">Humeurs</a>
-  <a routerLink="/stats">Statistiques</a>
-  <a routerLink="/settings">Paramètres</a>
-  <a routerLink="/dashboard">Tableau de bord</a>
+<nav aria-label="Menu principal">
+  <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">Accueil</a>
+  <a routerLink="/tasks" routerLinkActive="active" ariaCurrentWhenActive="page">Tâches</a>
+  <a routerLink="/pomodoro" routerLinkActive="active" ariaCurrentWhenActive="page">Pomodoro</a>
+  <a routerLink="/stats" routerLinkActive="active" ariaCurrentWhenActive="page">Statistiques</a>
+  <a routerLink="/tags" routerLinkActive="active" ariaCurrentWhenActive="page">Étiquettes</a>
+  <a routerLink="/mood" routerLinkActive="active" ariaCurrentWhenActive="page">Humeurs</a>
+  <a routerLink="/settings" routerLinkActive="active" ariaCurrentWhenActive="page">Paramètres</a>
 </nav>
 <main>
   <router-outlet></router-outlet>

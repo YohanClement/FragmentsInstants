@@ -10,10 +10,26 @@
 }
 
 .task-nom {
+  font-weight: 600;
 }
 
 .task-actions {
   display: flex;
   gap: 0.5rem; // espace entre les boutons
   flex-wrap: wrap; // les boutons passent à la ligne si l'écran est étroit
+}
+
+.task-times,
+.task-details {
+  display: flex;
+  flex-wrap: wrap; // passe à la ligne sur un écran étroit
+  gap: 0.25rem 1rem; // entre les lignes, puis entre les éléments
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.task-tag {
+  padding: 0 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px; // forme de pastille
 }

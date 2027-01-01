@@ -1,0 +1,53 @@
+:host {
+  display: grid;
+  grid-template-columns: 12rem 1fr; // le menu à gauche, la page prend le reste
+  min-height: 100vh; // au moins toute la hauteur de l'écran
+}
+
+nav {
+  position: sticky; // reste visible quand on fait défiler la page
+  top: 0;
+  box-sizing: border-box; // le padding est compris dans les 100vh
+  height: 100vh;
+  display: flex;
+  flex-direction: column; // les liens l'un sous l'autre
+  gap: 0.25rem;
+  padding: 1.5rem 0.75rem;
+  border-right: 1px solid var(--color-border);
+
+  a {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  a.active {
+    background: var(--color-surface);
+    font-weight: 600;
+  }
+}
+
+main {
+  min-width: 0; // autorise la page à rétrécir, sinon un graphique peut déborder
+}
+
+// Écran étroit : le menu repasse en haut
+@media (max-width: 48rem) {
+  :host {
+    display: block;
+  }
+
+  nav {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap; // passe à la ligne si besoin
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+}

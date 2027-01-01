@@ -288,6 +288,31 @@ shared frontend scaffolding every user story builds on.
 
 ---
 
+## Phase 12: Gaps found against the client's brief (2027-01-01)
+
+**Purpose**: Close the gaps found when comparing the finished app with the brief (order and content
+approved by the user on 2027-01-01). Optional items of the brief ("éventuellement") and V2/V3 stay out.
+
+### A. Required by spec.md, missing on screen
+
+- [x] T100 Show on each task of the list its estimated, real and remaining time (FR-008, brief §2), plus priority, tags and due date, in `frontend/src/app/features/tasks/task-list/task-item/`. The API already returns every field.
+- [x] T101 Make the long break reachable (FR-009, FR-037, brief §4): after a completed Focus, the next mode in `frontend/src/app/features/pomodoro/pomodoro-timer.service.ts` follows the `nextBreakType` computed by the backend (FR-038: never derived by the front). Closes the "pause longue" item of `deferred-work.md`.
+- [x] T102 Play a soft sound when a session reaches its end, only if `soundNotificationsEnabled` is true (FR-025, US8 scenario 3, brief §16).
+
+### B. Required by the brief, missing from spec.md (add the requirement to spec.md with each task)
+
+- [x] T103 Start a Pomodoro directly from a task of the list (brief §2).
+- [x] T104 Show today's Pomodoro count and total focus time on the Pomodoro page (brief §4).
+- [x] T105 Add the weekly cards Pomodoros, focus time and completed tasks to the dashboard (brief §13), computed on read by the backend; update `contracts/api-overview.md`.
+- [x] T106 Turn the app shell menu into a side navigation, dashboard ("Accueil") first (brief §1), usable on a narrow screen.
+
+### C. Larger items
+
+- [ ] T107 Weekly summary screen "Bilan hebdo" (brief §12): total Pomodoros, focus time, completed tasks, average progress, time per tag, mood and fatigue averages. First move it into the V1 scope of `spec.md` (Assumptions exclude it today, but the brief only puts the comparison between weeks in V2) and define "average progress".
+- [ ] T108 Botanical decoration: purple flowers, discreet vegetation, golden details (brief, "Direction artistique"), without lowering AA contrast.
+
+---
+
 ## Dependencies & Execution Order
 
 ### Phase Dependencies

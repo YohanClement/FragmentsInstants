@@ -16,6 +16,7 @@ describe('DashboardPage', () => {
     cumulativeFocusTimeMinutes: 0,
     nextBreakType: 'COURTE',
     weeklyMoodFatigueAverages: { mood: null, physicalFatigue: null, mentalFatigue: null },
+    weeklyActivity: { pomodoroCount: 0, focusTimeMinutes: 0, completedTasksCount: 0 },
   };
 
   const fakeDashboardApi = { getToday: vi.fn().mockReturnValue(of(emptyDay)) };
@@ -42,7 +43,7 @@ describe('DashboardPage', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should show 0 % when nothing is borrowed', () => {
+  it('should show 0 % when nothing is planned', () => {
     const page: HTMLElement = fixture.nativeElement;
     const firstCard = page.querySelector('.card');
     expect(firstCard?.textContent).toContain('0 %');
@@ -53,5 +54,25 @@ describe('DashboardPage', () => {
     const cards = Array.from(page.querySelectorAll('.card'));
     const emptyCards = cards.filter((card) => card.textContent?.includes('aucune donnée'));
     expect(emptyCards.length).toBe(3);
+  });
+
+  it('should show the activity of the week', async () => {
+    // 1. Une semaine remplie, avec trois nombres différents
+    const busyDay: Dashboard = {
+      ...emptyDay,
+      weeklyActivity: { pomodoroCount: 6, focusTimeMinutes: 150, completedTasksCount: 3 },
+    };
+    fakeDashboardApi.getToday.mockReturnValueOnce(of(busyDay));
+
+    // 2. On crée une nouvelle page, qui reçoit cette semaine
+    fixture = TestBed.createComponent(DashboardPage);
+    await fixture.whenStable();
+
+    // 3. On lit les valeurs de toutes les cartes
+    const page: HTMLElement = fixture.nativeElement;
+    const values = Array.from(page.querySelectorAll('.card strong')).map((value) =>
+      value.textContent?.trim(),
+    );
+    expect(values.slice(4, 7)).toEqual(['6', '150 min', '3']);
   });
 });

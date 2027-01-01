@@ -29,6 +29,8 @@
         [task]="task"
         (taskOutput)="changeTaskStatus($event)"
         (askDeleteTask)="suppression($event)"
+        [timerBusy]="timerBusy()"
+        (startPomodoro)="launchPomodoro($event)"
       >
       </app-task-item>
     </li>

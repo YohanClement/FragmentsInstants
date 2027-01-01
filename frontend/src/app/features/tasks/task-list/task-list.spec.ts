@@ -1,13 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { TasksApi } from '../../../core/services/tasks-api';
 import { TaskList } from './task-list';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import type { Mock } from 'vitest';
 import { Task } from '../../../core/models/task.model';
+import { signal } from '@angular/core';
+import { PomodoroTimerService } from '../../pomodoro/pomodoro-timer.service';
 
 describe('TaskList', () => {
   let fauxTasksApi: { list: Mock };
+  const timerState = signal<'STANDBY' | 'RUNNING'>('STANDBY');
+  const fauxTimer = { state: timerState, startFocusOn: vi.fn(), loadUserSettings: vi.fn() };
 
   const deuxTaches: Task[] = [
     {
@@ -46,11 +50,17 @@ describe('TaskList', () => {
   beforeEach(async () => {
     // Étape A : on fabrique le faux.
     fauxTasksApi = { list: vi.fn().mockReturnValue(of([])) };
+    timerState.set('STANDBY');
+    fauxTimer.startFocusOn.mockClear();
 
     // Étape B : on dit à Angular d'utiliser ce faux. Le composant n'existe pas encore.
     await TestBed.configureTestingModule({
       imports: [TaskList],
-      providers: [provideRouter([]), { provide: TasksApi, useValue: fauxTasksApi }],
+      providers: [
+        provideRouter([]),
+        { provide: TasksApi, useValue: fauxTasksApi },
+        { provide: PomodoroTimerService, useValue: fauxTimer },
+      ],
     }).compileComponents();
   });
 
@@ -155,5 +165,33 @@ describe('TaskList', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Tache3');
     expect(fixture.nativeElement.querySelectorAll('li')).toHaveLength(1);
+  });
+
+  it('launch a session and switch to pomodoros page', async () => {
+    fauxTasksApi.list.mockReturnValue(of(deuxTaches));
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const fixture = TestBed.createComponent(TaskList);
+    await fixture.whenStable();
+
+    const boutons: HTMLButtonElement[] = Array.from(
+      fixture.nativeElement.querySelectorAll('button'),
+    );
+    boutons.find((b) => b.textContent?.trim() === 'Lancer un Pomodoro')!.click();
+
+    expect(fauxTimer.startFocusOn).toHaveBeenCalledWith(1);
+    expect(navigate).toHaveBeenCalledWith(['/pomodoro']);
+  });
+
+  it('disable button when pomodoro is running', async () => {
+    fauxTasksApi.list.mockReturnValue(of(deuxTaches));
+    timerState.set('RUNNING');
+    const fixture = TestBed.createComponent(TaskList);
+    await fixture.whenStable();
+
+    const boutons: HTMLButtonElement[] = Array.from(
+      fixture.nativeElement.querySelectorAll('button'),
+    );
+    const bouton = boutons.find((b) => b.textContent?.trim() === 'Lancer un Pomodoro')!;
+    expect(bouton.disabled).toBe(true);
   });
 });

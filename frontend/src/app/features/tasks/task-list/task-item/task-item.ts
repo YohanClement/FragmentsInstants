@@ -1,15 +1,24 @@
 import { Component, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Task, TaskAction, TaskStatus } from '../../../../core/models/task.model';
+import { Task, TaskAction, TaskPriority, TaskStatus } from '../../../../core/models/task.model';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   selector: 'app-task-item',
   styleUrl: './task-item.scss',
   templateUrl: './task-item.html',
 })
 export class TaskItem {
+  protected readonly priorityLabels: Record<TaskPriority, string> = {
+    BASSE: 'Basse',
+    NORMALE: 'Normale',
+    HAUTE: 'Haute',
+    CRITIQUE: 'Critique',
+  };
   task = input.required<Task>();
+  timerBusy = input(false); // false si la page parente ne dit rien
+  startPomodoro = output<number>();
   askDeleteTask = output<number>();
   taskOutput = output<{
     action: TaskAction;
@@ -26,6 +35,7 @@ export class TaskItem {
       taskStatus: this.task().status,
     });
   }
+
   protected toDelete = signal(false);
 
   protected askDeletion() {

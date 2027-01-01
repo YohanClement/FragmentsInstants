@@ -61,6 +61,15 @@
   <h2>Ma semaine</h2>
   <div class="cards">
     <p class="card">
+      <span>Pomodoros terminés</span> <strong>{{ day.weeklyActivity.pomodoroCount }}</strong>
+    </p>
+    <p class="card">
+      <span>Temps de focus</span> <strong>{{ day.weeklyActivity.focusTimeMinutes }} min</strong>
+    </p>
+    <p class="card">
+      <span>Tâches terminées</span> <strong>{{ day.weeklyActivity.completedTasksCount }}</strong>
+    </p>
+    <p class="card">
       <span>Humeur</span>
       <strong>
         @if (day.weeklyMoodFatigueAverages.mood) {

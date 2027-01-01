@@ -5,6 +5,7 @@ import { PomodoroTimerService } from '../pomodoro-timer.service';
 import { signal } from '@angular/core';
 import { TasksApi } from '../../../core/services/tasks-api';
 import { of } from 'rxjs';
+import { Dashboard } from '../../../core/models/dashboard.model';
 
 describe('PomodoroPage', () => {
   let component: PomodoroPage;
@@ -16,6 +17,9 @@ describe('PomodoroPage', () => {
     mode: signal('FOCUS'),
     taskId: signal(null),
     display: signal('25:00'),
+
+    today: signal<Partial<Dashboard> | null>(null),
+    loadToday: vi.fn(),
 
     loadUserSettings: vi.fn(),
     selectTask: vi.fn(),
@@ -44,5 +48,15 @@ describe('PomodoroPage', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('affiche les chiffres du jour', async () => {
+    fauxTimer.today.set({ pomodoroDailyCount: 3, cumulativeFocusTimeMinutes: 12 });
+    await fixture.whenStable();
+
+    const page: HTMLElement = fixture.nativeElement;
+    expect(page.textContent).toContain('Pomodoros du jour : 3');
+    expect(page.textContent).toContain('Temps de focus : 12 min');
+    expect(fauxTimer.loadToday).toHaveBeenCalled();
   });
 });

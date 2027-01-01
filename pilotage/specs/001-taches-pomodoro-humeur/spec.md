@@ -376,6 +376,12 @@ comportement du Pomodoro et les calculs de progression utilisent bien les nouvel
 - **FR-010**: Le système DOIT permettre de démarrer, mettre en pause, reprendre, réinitialiser un
   Pomodoro, et de passer manuellement à l'étape suivante.
 - **FR-011**: Le système DOIT permettre d'associer une session Pomodoro à une tâche.
+- **FR-041**: Le système DOIT permettre de lancer directement un Focus sur une tâche depuis la liste
+  des tâches, sauf si la tâche est terminée ou si une session est déjà en cours (cahier des charges,
+  section 2 ; ajouté le 2027-01-01, T103).
+- **FR-042**: La page Pomodoro DOIT afficher, en plus du temps restant et de la tâche associée, le
+  nombre de Pomodoros terminés aujourd'hui et le temps total de focus du jour (cahier des charges,
+  section 4 ; ajouté le 2027-01-01, T104).
 - **FR-012**: Le système DOIT enregistrer le temps réellement écoulé d'une session Pomodoro même
   si celle-ci est interrompue avant son terme (pause prolongée, réinitialisation, fermeture de
   l'application). Cette durée DOIT être calculée par le serveur à partir des horodatages de début
@@ -399,6 +405,14 @@ comportement du Pomodoro et les calculs de progression utilisent bien les nouvel
   hebdomadaires d'humeur, de fatigue physique et de fatigue mentale portant sur les jours
   renseignés de la semaine en cours (au sens de FR-030), affichées sous forme de cartes, avec
   "aucune donnée" lorsque aucun jour de la semaine n'a été renseigné.
+- **FR-043**: Le tableau de bord DOIT aussi afficher, sous forme de cartes, l'activité de la semaine
+  en cours (du lundi au dimanche, Europe/Paris) : le nombre de Pomodoros terminés, le temps total de
+  focus (mêmes règles que pour la journée) et le nombre de tâches terminées. Une semaine sans
+  activité affiche 0 (cahier des charges, section 13 ; ajouté le 2027-01-01, T105).
+- **FR-044**: Le système DOIT proposer une navigation latérale, Accueil (tableau de bord) en premier,
+  puis Tâches, Pomodoro, Statistiques, Étiquettes, Humeurs et Paramètres, avec la page ouverte mise
+  en évidence. Sur un écran étroit, le menu passe en haut de la page (cahier des charges, section 1 ;
+  ajouté le 2027-01-01, T106 ; l'entrée "Bilan hebdo" arrive avec T107).
 - **FR-040**: Le système DOIT rejeter toute action contraire aux règles métier (renommage ou
   suppression du tag protégé, note humeur/fatigue hors de l'intervalle 1-7, etc.) au moyen d'un
   code d'erreur métier unique et cohérent sur l'ensemble de l'API, accompagné d'un message

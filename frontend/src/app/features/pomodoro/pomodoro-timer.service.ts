@@ -7,6 +7,9 @@ import {
 import { PomodoroApi } from '../../core/services/pomodoro-api';
 import { Settings, SETTINGS_DEFAULT } from '../../core/models/settings.model';
 import { SettingsApi } from '../../core/services/settings-api';
+import { DashboardApi } from '../../core/services/dashboard-api';
+import { Dashboard, NextBreakType } from '../../core/models/dashboard.model';
+import { Chime } from '../../core/services/chime';
 
 type PomodoroTimerState = 'RUNNING' | 'STANDBY' | 'PAUSED';
 
@@ -14,6 +17,8 @@ type PomodoroTimerState = 'RUNNING' | 'STANDBY' | 'PAUSED';
 export class PomodoroTimerService {
   private readonly pomodoroApi = inject(PomodoroApi);
   private readonly settingsApi = inject(SettingsApi);
+  private readonly dashboardApi = inject(DashboardApi);
+  private readonly chime = inject(Chime);
 
   private readonly _state = signal<PomodoroTimerState>('STANDBY');
   private readonly _mode = signal<PomodoroSessionMode>('FOCUS');
@@ -23,10 +28,13 @@ export class PomodoroTimerService {
   private readonly now = signal(this.clock()); // avancé par l'intervalle
   private readonly _taskId = signal<number | null>(null);
   private readonly settings = signal<Settings>(SETTINGS_DEFAULT);
+  private readonly nextBreakType = signal<NextBreakType>('COURTE');
+  private readonly _today = signal<Dashboard | null>(null);
 
   readonly state = this._state.asReadonly();
   readonly mode = this._mode.asReadonly();
   readonly taskId = this._taskId.asReadonly();
+  readonly today = this._today.asReadonly();
 
   protected clock(): number {
     return Date.now();
@@ -55,7 +63,7 @@ export class PomodoroTimerService {
   readonly nextMode = computed<PomodoroSessionMode>(() => {
     switch (this._mode()) {
       case 'FOCUS':
-        return 'PAUSE_COURTE';
+        return this.nextBreakType() === 'LONGUE' ? 'PAUSE_LONGUE' : 'PAUSE_COURTE';
       case 'PAUSE_COURTE':
         return 'FOCUS';
       case 'PAUSE_LONGUE':
@@ -82,6 +90,7 @@ export class PomodoroTimerService {
   });
 
   constructor() {
+    this.loadToday();
     this.loadUserSettings();
     const id = setInterval(() => this.tick(), 250);
     inject(DestroyRef).onDestroy(() => clearInterval(id)); // nettoyage
@@ -100,6 +109,13 @@ export class PomodoroTimerService {
     this.runStartedAt.set(t);
     this._state.set('RUNNING');
     this.now.set(t);
+  }
+
+  startFocusOn(taskId: number): void {
+    if (this._state() !== 'STANDBY') return; // on n'interrompt pas la session en cours
+    this._mode.set('FOCUS');
+    this.selectTask(taskId);
+    this.start();
   }
 
   pause(): void {
@@ -146,6 +162,7 @@ export class PomodoroTimerService {
     if (this._state() !== 'RUNNING') return;
     this.saveSession('TERMINEE', this.modeDurationMs());
     this.clearSession();
+    if (this.settings().soundNotificationsEnabled) this.chime.play();
   }
 
   private clearSession(): void {
@@ -168,6 +185,7 @@ export class PomodoroTimerService {
     };
 
     this.pomodoroApi.create(request).subscribe({
+      next: () => this.loadToday(),
       error: () => console.error("Une erreur est survenue lors de l'enregistrement de la session"),
     });
   }
@@ -182,6 +200,16 @@ export class PomodoroTimerService {
         console.error(
           "Tes réglages n'ont pas pu être chargés, les valeurs par défaut sont employées.",
         ),
+    });
+  }
+
+  loadToday(): void {
+    this.dashboardApi.getToday().subscribe({
+      next: (dashboard) => {
+        this._today.set(dashboard);
+        this.nextBreakType.set(dashboard.nextBreakType);
+      },
+      error: () => console.error("Le type de la prochaine pause n'a pas pu être chargé."),
     });
   }
 }
