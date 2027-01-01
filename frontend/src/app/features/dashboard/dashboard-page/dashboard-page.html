@@ -29,8 +29,9 @@
     @if (day.nextBreakType === 'LONGUE') {
       Une longue pause bien méritée !
     } @else {
-      Encore {{ day.pomodorosRemainingBeforeLongBreak }} pomodoros avant de pouvoir prendre un peu
-      de repos.
+      Encore {{ day.pomodorosRemainingBeforeLongBreak }}
+      {{ day.pomodorosRemainingBeforeLongBreak == 1 ? 'pomodoro' : 'pomodoros' }} avant de pouvoir
+      prendre un peu de repos.
     }
   </p>
 

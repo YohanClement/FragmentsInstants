@@ -180,7 +180,7 @@ export class PomodoroTimerService {
       },
       error: () =>
         console.error(
-          "Vos réglages n'ont pas pu être chargés, les valeurs par défaut sont employées.",
+          "Tes réglages n'ont pas pu être chargés, les valeurs par défaut sont employées.",
         ),
     });
   }

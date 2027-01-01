@@ -20,7 +20,7 @@ export const routes: Routes = [
   },
   {
     path: 'tags',
-    title: 'Etiquettes',
+    title: 'Étiquettes',
     loadComponent: () => import('./features/tags/tags-page/tags-page').then((m) => m.TagsPage),
   },
   {
@@ -43,7 +43,7 @@ export const routes: Routes = [
   },
   {
     path: 'tasks/new',
-    title: 'Nouvelle Tâche',
+    title: 'Nouvelle tâche',
     loadComponent: () => import('./features/tasks/task-form/task-form').then((m) => m.TaskForm),
   },
   {

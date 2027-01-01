@@ -4,8 +4,8 @@
 **Data model**: [../data-model.md](../data-model.md)
 
 The authoritative, always-current machine-readable contract is generated at runtime by
-springdoc-openapi from the controller annotations (`GET /v3/api-docs`, browsable at
-`/swagger-ui.html` once the backend is running — FR/tooling choice from the technical context).
+springdoc-openapi from the controller annotations (`GET /api/v3/api-docs`, browsable at
+`/api/swagger-ui.html` once the backend is running — FR/tooling choice from the technical context).
 This document is the human contract that implementation (`tasks.md`) targets; it must stay in
 sync with the controllers as they are built.
 
@@ -23,7 +23,7 @@ defined in `data-model.md` (0%, or an explicit "no data" marker for mood/fatigue
 | GET | `/tasks?filter=all\|today\|important\|completed` | List tasks per FR-006/FR-007. Each task includes estimated/real/remaining time (FR-008, FR-029). |
 | POST | `/tasks` | Create a task (FR-001). Body: title (required), description, tagIds, estimatedMinutes, priority, dueDate. No `tagIds` → server assigns `Autre` (FR-035). |
 | GET | `/tasks/{id}` | Fetch one task. `404 Not Found` if no task has this id (including after a `DELETE`). |
-| PUT | `/tasks/{id}` | Update any attribute (FR-002), including `tagIds` (triggers the Autre auto-add/remove rule, FR-035). |
+| PUT | `/tasks/{id}` | Update any attribute (FR-002), including `tagIds` (triggers the Autre auto-add/remove rule, FR-035). **Full replacement**: the client sends the whole task; an absent or `null` `description`, `estimatedMinutes` or `dueDate` is cleared, absent `tagIds` gives `Autre`. Only `priority` is left unchanged when absent (clarified 2027-01-01, T098). |
 | DELETE | `/tasks/{id}` | Delete a task (FR-003); associated past sessions keep their recorded time, `taskId` becomes null (spec edge case). Returns `200 OK`. |
 | POST | `/tasks/{id}/complete` | Mark terminée; sets `completedAt` (FR-004). Returns `200 OK`. |
 | POST | `/tasks/{id}/reopen` | Cancel completion; clears `completedAt`, status → active, time spent unchanged (FR-032). Returns `200 OK`. |

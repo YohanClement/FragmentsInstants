@@ -15,44 +15,44 @@ export class SettingsPage {
   protected readonly settings = signal<Settings>(SETTINGS_DEFAULT);
   protected readonly message = signal('');
   protected readonly settingsForm = form(this.settings, (path) => {
-    required(path.focusDurationMinutes, { message: 'Indiquez une durée en minutes' });
+    required(path.focusDurationMinutes, { message: 'Indique une durée en minutes' });
     min(path.focusDurationMinutes, 1, {
       message: "La durée doit être d'au moins 1 minute",
     });
 
-    required(path.shortBreakDurationMinutes, { message: 'Indiquez une durée en minutes' });
+    required(path.shortBreakDurationMinutes, { message: 'Indique une durée en minutes' });
     min(path.shortBreakDurationMinutes, 1, {
       message: "La durée doit être d'au moins 1 minute",
     });
 
-    required(path.longBreakDurationMinutes, { message: 'Indiquez une durée en minutes' });
+    required(path.longBreakDurationMinutes, { message: 'Indique une durée en minutes' });
     min(path.longBreakDurationMinutes, 1, {
       message: "La durée doit être d'au moins 1 minute",
     });
 
-    required(path.pomodorosBeforeLongBreak, { message: 'Indiquez une valeur' });
+    required(path.pomodorosBeforeLongBreak, { message: 'Indique une valeur' });
     min(path.pomodorosBeforeLongBreak, 1, {
       message: "La valeur doit être d'au moins 1",
     });
 
-    required(path.priorityCoefficientLow, { message: 'Indiquez un coefficient de priorité' });
+    required(path.priorityCoefficientLow, { message: 'Indique un coefficient de priorité' });
     min(path.priorityCoefficientLow, 0.05, {
-      message: "Le coefficient doit être d'au moins 0.05",
+      message: "Le coefficient doit être d'au moins 0,05",
     });
 
-    required(path.priorityCoefficientNormal, { message: 'Indiquez un coefficient de priorité' });
+    required(path.priorityCoefficientNormal, { message: 'Indique un coefficient de priorité' });
     min(path.priorityCoefficientNormal, 0.05, {
-      message: "Le coefficient doit être d'au moins 0.05",
+      message: "Le coefficient doit être d'au moins 0,05",
     });
 
-    required(path.priorityCoefficientHigh, { message: 'Indiquez un coefficient de priorité' });
+    required(path.priorityCoefficientHigh, { message: 'Indique un coefficient de priorité' });
     min(path.priorityCoefficientHigh, 0.05, {
-      message: "Le coefficient doit être d'au moins 0.05",
+      message: "Le coefficient doit être d'au moins 0,05",
     });
 
-    required(path.priorityCoefficientCritical, { message: 'Indiquez un coefficient de priorité' });
+    required(path.priorityCoefficientCritical, { message: 'Indique un coefficient de priorité' });
     min(path.priorityCoefficientCritical, 0.05, {
-      message: "Le coefficient doit être d'au moins 0.05",
+      message: "Le coefficient doit être d'au moins 0,05",
     });
   });
 
@@ -60,9 +60,7 @@ export class SettingsPage {
     this.settingsApi.get().subscribe({
       next: (fromServerSettings) => this.settings.set(fromServerSettings),
       error: () =>
-        this.message.set(
-          "Les paramètres n'ont pas pu être chargés, vous pouvez recharger la page.",
-        ),
+        this.message.set("Les paramètres n'ont pas pu être chargés, tu peux recharger la page."),
     });
   }
 
@@ -75,17 +73,17 @@ export class SettingsPage {
     this.settingsApi.update(this.settings()).subscribe({
       next: (saved) => {
         this.settings.set(saved);
-        this.message.set('Paramétrages enregistrés.');
+        this.message.set('Réglages enregistrés.');
       },
       error: (err: HttpErrorResponse) =>
         this.message.set(
-          err.error?.message ?? "L'enregistrement n'a pas abouti, vous pouvez réessayer.",
+          err.error?.message ?? "L'enregistrement n'a pas abouti, tu peux réessayer.",
         ),
     });
   }
 
   protected resetToDefaults(): void {
     this.settings.set(SETTINGS_DEFAULT);
-    this.message.set('Valeurs par défaut rétablies. Enregistrez pour les conserver.');
+    this.message.set('Valeurs par défaut rétablies. Enregistre pour les conserver.');
   }
 }

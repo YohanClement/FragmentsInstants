@@ -32,8 +32,8 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
 
 ### Textes
 
-- [ ] Écrire « 0,05 » avec une virgule dans les messages des coefficients (français), même si le code
-  utilise `0.05`.
+- [x] Écrire « 0,05 » avec une virgule dans les messages des coefficients (français), même si le code
+  utilise `0.05`. (fermé le 2027-01-01, commit de T099)
 - [ ] Seuil de pause longue : « Il faut au moins 1 pomodoro » est plus parlant que « La valeur doit être
   d'au moins 1 ».
 
