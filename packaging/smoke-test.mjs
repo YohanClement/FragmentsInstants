@@ -21,18 +21,28 @@ const env = { FRAGMENTS_DATA: data, FRAGMENTS_NO_UI: '1' };
 for (const name of ['SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'HOME', 'APPDATA', 'LOCALAPPDATA']) {
   if (process.env[name]) env[name] = process.env[name];
 }
+if (process.platform === 'linux') env.LANG = 'C.UTF-8'; // comme sur un vrai bureau, pour les accents
 env.PATH = process.platform === 'win32' ? join(process.env.SystemRoot, 'System32') : '/usr/bin:/bin';
 
+// Sur GitHub, rend la raison d'un échec visible sur la page de l'exécution.
+const annotate = (text) => {
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::${text.replace(/%/g, '%25').replace(/\r?\n/g, '%0A')}`);
+};
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 let failures = 0;
 const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'OK    ' : 'ÉCHEC '} ${name}${ok ? '' : ` ${detail}`}`);
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+    annotate(`${name} ${detail}`);
+  }
 };
 
+let output = '';
 async function start() {
   const began = Date.now();
-  const child = spawn(command, options, { env, stdio: 'ignore' });
+  const child = spawn(command, options, { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  for (const stream of [child.stdout, child.stderr]) stream.on('data', (text) => (output += text));
   const ended = new Promise((done) => child.on('exit', done));
   child.on('error', (error) => console.error(error));
   const portFile = join(data, 'port.txt');
@@ -86,8 +96,8 @@ try {
 } catch (error) {
   failures++;
   console.error('ÉCHEC ', error.message);
-  const log = join(data, 'fragments-instants.log');
-  if (existsSync(log)) console.error(readFileSync(log, 'utf8').split('\n').slice(-60).join('\n'));
+  console.error(output.slice(-6000));
+  annotate(`${error.message}\n${output.slice(-3000)}`);
 } finally {
   if (app) await stop(app).catch(() => {});
   rmSync(data, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 });

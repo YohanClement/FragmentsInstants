@@ -45,7 +45,7 @@ jobs:
             test -f lib/FragmentsInstants.png
             bin/FragmentsInstants > /tmp/sortie 2>&1 &
             for i in $(seq 60); do [ -f /root/.local/share/fragments-instants/port.txt ] && echo "Démarrée" && exit 0; sleep 1; done
-            cat /tmp/sortie; exit 1'
+            echo "::error::$(tail -c 2500 /tmp/sortie | tr "\n" " ")"; exit 1'
       - name: Essayer la petite fenêtre
         if: matrix.nom == 'linux'
         run: |
@@ -54,7 +54,7 @@ jobs:
           xvfb-run -a sh -ec '
             packaging/out/app/FragmentsInstants/bin/FragmentsInstants > /tmp/sortie 2>&1 &
             for i in $(seq 60); do xdotool search --name "Les Fragments" && echo "Fenêtre affichée" && exit 0; sleep 1; done
-            cat /tmp/sortie; exit 1'
+            echo "::error::$(tail -c 2500 /tmp/sortie | tr "\n" " ")"; exit 1'
 
       - uses: actions/upload-artifact@v7
         with:
