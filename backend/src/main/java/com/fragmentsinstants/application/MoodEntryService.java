@@ -22,9 +22,9 @@ public class MoodEntryService {
 
 
     public MoodEntryEntity saveToday(int moodScore, int physicalFatigueScore, int mentalFatigueScore){
-        if(moodScore <= 0 || moodScore > 7) throw new BusinessRuleException("La valeur attendue est comprise entre 1 et 7");
-        if(physicalFatigueScore <= 0 || physicalFatigueScore > 7) throw new BusinessRuleException("La valeur attendue est comprise entre 1 et 7");
-        if(mentalFatigueScore <= 0 || mentalFatigueScore > 7) throw new BusinessRuleException("La valeur attendue est comprise entre 1 et 7");
+        if(moodScore <= 0 || moodScore > 7) throw new BusinessRuleException("La valeur attendue est comprise entre 1 et 7.");
+        if(physicalFatigueScore <= 0 || physicalFatigueScore > 7) throw new BusinessRuleException("La valeur attendue est comprise entre 1 et 7.");
+        if(mentalFatigueScore <= 0 || mentalFatigueScore > 7) throw new BusinessRuleException("La valeur attendue est comprise entre 1 et 7.");
         
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Paris"));
         Optional<MoodEntryEntity> alreadyPresent = moodEntryRepository.findByDate(today);

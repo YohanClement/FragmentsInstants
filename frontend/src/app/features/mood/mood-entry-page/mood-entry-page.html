@@ -24,7 +24,7 @@
   </div>
 
   <div class="field">
-    <label for="physicalFatigueScore">Fatigue Physique</label>
+    <label for="physicalFatigueScore">Fatigue physique</label>
     <input
       id="physicalFatigueScore"
       type="range"
@@ -42,7 +42,7 @@
     </div>
     <div class="scale-bounds" id="physicalFatigueScoreHelp">
       <span>1 : en pleine forme</span>
-      <span>7 : épuisée</span>
+      <span>7 : très grande fatigue</span>
     </div>
     @if (moodForm.physicalFatigueScore().touched() && moodForm.physicalFatigueScore().invalid()) {
       <p class="field-hint">{{ moodForm.physicalFatigueScore().errors()[0].message }}</p>
@@ -50,7 +50,7 @@
   </div>
 
   <div class="field">
-    <label for="mentalFatigueScore">Fatigue Mentale</label>
+    <label for="mentalFatigueScore">Fatigue mentale</label>
     <input
       id="mentalFatigueScore"
       type="range"
@@ -68,7 +68,7 @@
     </div>
     <div class="scale-bounds" id="mentalFatigueScoreHelp">
       <span>1 : en pleine forme</span>
-      <span>7 : épuisée</span>
+      <span>7 : très grande fatigue</span>
     </div>
     @if (moodForm.mentalFatigueScore().touched() && moodForm.mentalFatigueScore().invalid()) {
       <p class="field-hint">{{ moodForm.mentalFatigueScore().errors()[0].message }}</p>

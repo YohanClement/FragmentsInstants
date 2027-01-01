@@ -29,7 +29,8 @@ export class TagsPage {
   private load(): void {
     this.tagsApi.list().subscribe({
       next: (tags) => this.tags.set(tags),
-      error: () => this.message.set("Les étiquettes n'ont pas pu être chargées"),
+      error: () =>
+        this.message.set("Les étiquettes n'ont pas pu être chargées, tu peux recharger la page."),
     });
   }
 
@@ -64,7 +65,7 @@ export class TagsPage {
     this.tagsApi.update(id, { name: this.newTagName() }).subscribe({
       next: () => {
         this.idToUpdate.set(null);
-        this.message.set('Étiquette modifiée');
+        this.message.set('Étiquette modifiée.');
         this.load();
       },
       error: (erreur) =>
@@ -74,12 +75,12 @@ export class TagsPage {
 
   protected delete(tag: Tag): void {
     // Demande de confirmation : le navigateur renvoie true ou false
-    if (!confirm(`Supprimer la étiquette « ${tag.name} » ?`)) {
+    if (!confirm(`Supprimer l'étiquette « ${tag.name} » ?`)) {
       return;
     }
     this.tagsApi.delete(tag.id).subscribe({
       next: () => {
-        this.message.set(' Étiquette supprimée.');
+        this.message.set('Étiquette supprimée.');
         this.load();
       },
       error: (erreur) =>

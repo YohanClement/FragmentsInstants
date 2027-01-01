@@ -20,7 +20,9 @@ export class DashboardPage {
     this.dashboardApi.getToday().subscribe({
       next: (dashboard) => this.dashboard.set(dashboard),
       error: () =>
-        this.message.set("Le dashboard du jour n'a pas pu être chargé, tu peux recharger la page."),
+        this.message.set(
+          "Le tableau de bord du jour n'a pas pu être chargé, tu peux recharger la page.",
+        ),
     });
   }
 

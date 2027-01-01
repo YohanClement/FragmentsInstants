@@ -28,7 +28,7 @@ public class PomodoroSessionService {
 
     public PomodoroSessionEntity createPomodoro(Mode mode, Instant start, Instant end, CompletionStatus status, Long taskId){
         if(end.isBefore(start)){
-            throw new BusinessRuleException("Cette session semble se terminer avant d'avoir commencé, elle n'a pas été enregistrée");
+            throw new BusinessRuleException("Cette session semble se terminer avant d'avoir commencé, elle n'a pas été enregistrée.");
         }
         TaskEntity task = null;
         if(taskId != null) task = taskRepository.findById(taskId).orElseThrow();

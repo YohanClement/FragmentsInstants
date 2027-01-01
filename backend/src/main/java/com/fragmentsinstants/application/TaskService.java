@@ -36,7 +36,7 @@ public class TaskService {
 
     public TaskEntity createTask(String title, Priority priority, String description, Integer estimatedMinutes, LocalDate dueDate, Set<Long> tagIds){
         if(title == null || title.isBlank()) {
-            throw new BusinessRuleException("La tâche n'a pas de titre"); 
+            throw new BusinessRuleException("Il manque juste un titre à cette tâche."); 
         }
         TaskEntity task = new TaskEntity(title);
         if (priority != null) task.setPriority(priority);
@@ -50,7 +50,7 @@ public class TaskService {
     public TaskEntity updateTask(Long id, String title, Priority priority, String description, Integer estimatedMinutes, LocalDate dueDate, Set<Long> tagIds){
         TaskEntity task = taskRepository.findById(id).orElseThrow();       
         if(title == null || title.isBlank()) {
-            throw new BusinessRuleException("La tâche n'a pas de titre"); 
+            throw new BusinessRuleException("Il manque juste un titre à cette tâche."); 
         }
         task.setTitle(title);
         if(priority != null) task.setPriority(priority);
@@ -97,7 +97,7 @@ public class TaskService {
         if (status != TaskStatus.TERMINEE) { 
             task.setStatus(TaskStatus.EN_PAUSE); 
         }else{ 
-            throw new BusinessRuleException("Tâche déjà terminée");
+            throw new BusinessRuleException("Cette tâche est déjà terminée, tu peux la rouvrir si besoin.");
         }
         return task;
     }
@@ -108,7 +108,7 @@ public class TaskService {
         if (status != TaskStatus.TERMINEE) { 
             task.setStatus(TaskStatus.ACTIVE); 
         }else{ 
-            throw new BusinessRuleException("Tâche déjà terminée");
+            throw new BusinessRuleException("Cette tâche est déjà terminée, tu peux la rouvrir si besoin.");
         }
         return task;
     }

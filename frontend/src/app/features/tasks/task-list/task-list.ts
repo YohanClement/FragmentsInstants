@@ -50,9 +50,7 @@ export class TaskList {
         this.message.set('');
       },
       error: () =>
-        this.message.set(
-          'Un souci est survenu avec ' + fiche.taskTitle + ', vous pouvez réessayer.',
-        ),
+        this.message.set('Un souci est survenu avec ' + fiche.taskTitle + ', tu peux réessayer.'),
     });
   }
 
@@ -62,7 +60,7 @@ export class TaskList {
         this.selectFilter(this.filter());
         this.message.set('');
       },
-      error: () => this.message.set('Un souci est survenu, vous pouvez réessayer.'),
+      error: () => this.message.set('Un souci est survenu, tu peux réessayer.'),
     });
   }
 }
