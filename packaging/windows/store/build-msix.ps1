@@ -23,6 +23,15 @@ if (($identity | ConvertTo-Json) -match 'A-REMPLACER') {
 if (Test-Path $layout) { Remove-Item $layout -Recurse -Force }
 Copy-Item "$out/app/FragmentsInstants" $layout -Recurse
 Remove-Item "$layout/LISEZMOI.txt" -ErrorAction SilentlyContinue # il parle du .zip
+
+# Windows redirige le dossier temporaire des applications du Store, et Java n'arrive plus à y créer la
+# connexion interne dont le serveur a besoin ("Unable to establish loopback connection"). Avec un dossier
+# qui n'existe pas, Java utilise à la place une connexion locale ordinaire.
+$settings = "$layout/app/FragmentsInstants.cfg"
+$text = (Get-Content $settings -Raw).TrimEnd()
+if ($text -notmatch '\[JavaOptions\]') { throw 'Section [JavaOptions] introuvable.' }
+$text = $text.Replace('[JavaOptions]', "[JavaOptions]`r`njava-options=-Djdk.net.unixdomain.tmpdir=`$APPDIR\dossier-absent")
+Set-Content $settings $text -Encoding utf8NoBOM
 Copy-Item "$here/Assets" "$layout/Assets" -Recurse
 
 $escape = { param($text) [System.Security.SecurityElement]::Escape($text) }
