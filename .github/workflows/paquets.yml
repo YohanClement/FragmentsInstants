@@ -36,6 +36,15 @@ jobs:
       - name: Essayer l'application, sans Java ni Node
         run: node packaging/smoke-test.mjs
 
+      - name: Fabriquer le paquet du Microsoft Store
+        if: matrix.nom == 'windows'
+        shell: pwsh
+        run: ./packaging/windows/store/build-msix.ps1
+      - name: Installer et essayer le paquet du Microsoft Store
+        if: matrix.nom == 'windows'
+        shell: pwsh
+        run: ./packaging/windows/store/test-msix.ps1
+
       - name: Essayer l'archive sur un Linux nu
         if: matrix.nom == 'linux'
         run: |
@@ -64,6 +73,13 @@ jobs:
             packaging/out/*.tar.gz
             packaging/out/*.dmg
           if-no-files-found: error
+      # À part : ce fichier va sur le Microsoft Store, pas dans les versions de GitHub.
+      - uses: actions/upload-artifact@v7
+        if: matrix.nom == 'windows'
+        with:
+          name: Microsoft-Store
+          path: packaging/out/*.msix
+          if-no-files-found: error
 
   # Une étiquette Git "v1.0.0" prépare une version à télécharger. Elle reste un brouillon, invisible
   # pour les autres, jusqu'à ce qu'on clique sur "Publish release" dans GitHub.
@@ -75,7 +91,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
-        with: { path: paquets, merge-multiple: true }
+        with: { path: paquets, pattern: 'FragmentsInstants-*', merge-multiple: true }
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
