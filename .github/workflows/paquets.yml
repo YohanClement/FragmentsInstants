@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [dev]
-    paths: ['packaging/**', '!packaging/*.md', '.github/workflows/paquets.yml', 'backend/src/main/java/com/fragmentsinstants/desktop/**']
+    paths: ['packaging/**', '!packaging/**/*.md', '.github/workflows/paquets.yml', 'backend/src/main/java/com/fragmentsinstants/desktop/**']
     tags: ['v*']
 
 # Un nouvel envoi sur dev remplace la fabrication en cours.
@@ -24,11 +24,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { nom: windows, machine: windows-latest }
-          - { nom: linux, machine: ubuntu-latest }
-          - { nom: mac-apple, machine: macos-latest }
-          - { nom: mac-intel, machine: macos-15-intel }
+        # GitHub manque souvent de Mac : un envoi sur dev n'essaie que Windows et Linux. Les quatre systèmes
+        # sont fabriqués pour une version (étiquette v…) ou à la demande (bouton « Run workflow »).
+        include: >-
+          ${{ fromJSON(github.ref_type == 'branch' && github.event_name == 'push'
+          && '[{"nom":"windows","machine":"windows-latest"},{"nom":"linux","machine":"ubuntu-latest"}]'
+          || '[{"nom":"windows","machine":"windows-latest"},{"nom":"linux","machine":"ubuntu-latest"},{"nom":"mac-apple","machine":"macos-latest"},{"nom":"mac-intel","machine":"macos-15-intel"}]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6

@@ -45,10 +45,14 @@ développement (`backend/data/`) ne sont jamais mises dans un paquet.
 GitHub le fait sur de vraies machines Windows, Linux et Mac (`.github/workflows/paquets.yml`), et essaie
 chaque application avant de la donner :
 
-- à chaque changement de `packaging/` poussé sur `dev` (sauf les `.md`) ; les fichiers sont au bas de la page de
-  l'exécution, dans l'onglet Actions ;
-- quand on pousse une étiquette `v1.0.0` : une version est préparée en brouillon dans Releases. Elle
+- à chaque changement de `packaging/` poussé sur `dev` (sauf les `.md`), pour **Windows et Linux
+  seulement**, car GitHub manque souvent de Mac ;
+- à la demande, pour les quatre systèmes : onglet Actions, « Paquets », puis « Run workflow » ;
+- quand on pousse une étiquette comme `v1.1.0`, pour les quatre systèmes : une version est préparée en brouillon dans Releases. Elle
   n'est visible par les autres qu'après un clic sur « Publish release ».
+
+Les fichiers sont au bas de la page de l'exécution. Si un Mac échoue avec « The job was not acquired », c'est
+qu'aucune machine n'était libre : cliquer plus tard sur « Re-run failed jobs ».
 
 Sur son propre ordinateur, pour son propre système :
 

@@ -386,6 +386,8 @@ pass; front suite: 73 tests pass.
 - Microsoft Store (2027-01-02, user decision, because Smart App Control blocks the unsigned `.exe`): the MSIX is built and
   tested by GitHub (`packaging/windows/store/`, artifact `Microsoft-Store`). The identity from Partner Center is
   in `identite.json`; submitted by the user on 2027-01-02, waiting for Microsoft's review. Store data is private to the package and erased on uninstall.
+- A push on `dev` builds Windows and Linux only; a `v*` tag or "Run workflow" builds the four systems (GitHub often lacks
+  Macs: "The job was not acquired" is not a fault of the code, re-run the failed job).
 - Known limit: every "day" is computed in `Europe/Paris`, also in the packages (see `deferred-work.md`).
 **Resume here**: V1 is complete. Sort the testers' feedback: packages (Claude fixes) or application (guide the user). Ask the user what bothered them or was missing while using the app, and start from there.
 Otherwise, only the six optional open items of `deferred-work.md` are left.
