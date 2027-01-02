@@ -2,6 +2,10 @@
 # RÉSERVÉ AUX MACHINES DE GITHUB : ce script ajoute un certificat d'essai à Windows et efface les
 # données de l'application. Il refuse de tourner ailleurs.
 $ErrorActionPreference = 'Stop'
+trap { # rend la raison visible sur la page de GitHub
+  Write-Output "::error::ligne $($_.InvocationInfo.ScriptLineNumber) : $("$_" -replace '\r?\n', ' ')"
+  exit 1
+}
 if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Cet essai ne se lance que sur GitHub.' }
 $out = Resolve-Path "$PSScriptRoot/../../out"
 $msix = Get-Item "$out/*-microsoft-store.msix"
