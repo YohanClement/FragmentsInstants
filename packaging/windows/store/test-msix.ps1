@@ -31,15 +31,15 @@ Copy-Item $msix $copy
 $cert = New-SelfSignedCertificate -Type Custom -Subject $identity.publisher -KeyUsage DigitalSignature `
   -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
 $public = Join-Path $env:RUNNER_TEMP 'essai.cer'
-Export-Certificate $cert -FilePath $public | Out-Null
-Import-Certificate $public -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+Export-Certificate -Cert $cert -FilePath $public | Out-Null
+Import-Certificate -FilePath $public -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
 $signtool = Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/10.*/x64/signtool.exe" | Select-Object -Last 1
 & $signtool sign /fd SHA256 /sha1 $cert.Thumbprint $copy
 if ($LASTEXITCODE) { throw 'La signature d''essai a échoué.' }
 
 Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue
-Add-AppxPackage $copy
-$package = Get-AppxPackage $identity.name
+Add-AppxPackage -Path $copy
+$package = Get-AppxPackage -Name $identity.name
 Check 'le paquet s''installe' ($null -ne $package)
 $launch = "shell:AppsFolder\$($package.PackageFamilyName)!App"
 $private = "$env:LOCALAPPDATA\Packages\$($package.PackageFamilyName)"
@@ -69,9 +69,9 @@ $place = if ($database) { $database.FullName.Substring($private.Length) } else {
 Write-Output "::notice::Données du Store : dossier privé = $place ; dossier habituel = $usual"
 Check 'les données sont dans le dossier privé du Store' ($null -ne $database)
 
-Remove-AppxPackage $package.PackageFullName
+Remove-AppxPackage -Package $package.PackageFullName
 Start-Sleep 3
-Check 'la désinstallation enlève l''application' ($null -eq (Get-AppxPackage $identity.name))
+Check 'la désinstallation enlève l''application' ($null -eq (Get-AppxPackage -Name $identity.name))
 Write-Output "::notice::Après désinstallation : données encore là = $(Test-Path $private)"
 if ($script:failures) { exit 1 }
 Write-Output 'Tout fonctionne'
