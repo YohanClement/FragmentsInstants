@@ -36,8 +36,8 @@ dans ce dépôt public. Pousser ensuite `dev`. Tant qu'il reste `A-REMPLACER`, l
 | Catégorie | Productivité |
 | Langue | français |
 | Classification par âge | répondre au questionnaire : ni violence, ni achats, ni échanges entre personnes |
-| Données personnelles | rien n'est envoyé : tout reste sur l'ordinateur. L'humeur et la fatigue sont notées, donc une page de confidentialité peut être demandée |
-| Captures d'écran | au moins une, quatre de préférence ; **avec des données inventées**, jamais ta vraie journée |
+| Données personnelles | rien n'est envoyé : tout reste sur l'ordinateur. L'humeur et la fatigue sont notées, donc une page de confidentialité peut être demandée : `CONFIDENTIALITE.md`, à la racine du dépôt |
+| Captures d'écran | les cinq images du dossier `captures/`, dans l'ordre ; les données y sont inventées |
 
 Description :
 
