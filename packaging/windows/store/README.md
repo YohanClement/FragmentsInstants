@@ -46,6 +46,8 @@ Description :
 >
 > Pas de compte à créer, pas de publicité : tes données restent sur ton ordinateur. L'application s'ouvre
 > dans ton navigateur, et une petite fenêtre permet de la quitter.
+>
+> Attention : désinstaller l'application efface aussi tes données.
 
 Microsoft demande pourquoi l'application utilise `runFullTrust` :
 
@@ -63,6 +65,16 @@ Remarque pour la certification :
 ## 5. Envoyer
 
 Déposer le fichier `.msix`, puis envoyer la fiche. Microsoft vérifie l'application avant de la publier.
+
+## Les données, dans la version du Store
+
+Windows les range dans un dossier réservé à l'application :
+`%LOCALAPPDATA%\Packages\<nom du paquet>\LocalCache\Roaming\FragmentsInstants\`.
+
+**Désinstaller l'application efface ces données** (vérifié par l'essai), contrairement à la version
+`.zip`. Pour une sauvegarde, quitter l'application, puis copier `fragments-instants.db` ailleurs.
+
+## Nouvelle version
 
 Pour une nouvelle version, augmenter `VERSION` dans `build.mjs` : le Store refuse deux fois le même numéro.
 
