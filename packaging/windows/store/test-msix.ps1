@@ -34,6 +34,40 @@ function Wait-Api($seconds) {
 }
 function Stop-App { Get-Process FragmentsInstants -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 
+# En cas d'échec : les programmes lancés, le port, le journal et ce que fait Java.
+function Show-State($folder) {
+  $lines = @(Get-CimInstance Win32_Process -Filter "Name='FragmentsInstants.exe'" |
+    ForEach-Object { "$($_.ProcessId) parent $($_.ParentProcessId) session $($_.SessionId) $($_.ExecutablePath)" })
+  $lines += netstat -ano | Select-String ':47615 '
+  $log = Get-ChildItem $folder -Recurse -Filter fragments-instants.log -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($log) { $lines += Get-Content $log.FullName -Tail 12 } else { $lines += "aucun journal dans $folder" }
+  Write-Output "::error::État : $($lines -join '%0A')"
+  foreach ($process in Get-Process FragmentsInstants -ErrorAction SilentlyContinue) {
+    $stack = & "$env:JAVA_HOME/bin/jstack.exe" $process.Id 2>&1 | Out-String
+    $at = $stack.IndexOf('"main"'); if ($at -lt 0) { $at = 0 }
+    $part = $stack.Substring($at, [Math]::Min(3000, $stack.Length - $at))
+    Write-Output "::error::Java $($process.Id) : $($part -replace '\r?\n', '%0A')"
+  }
+}
+function Get-Window {
+  for ($i = 0; $i -lt 15; $i++) {
+    $found = Get-Process FragmentsInstants -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -like 'Les Fragments*'
+    if ($found) { return $found }
+    Start-Sleep 1
+  }
+}
+
+Step 'version .zip avec sa fenêtre'
+Stop-App
+$env:FRAGMENTS_DATA = Join-Path $env:RUNNER_TEMP 'zip-fenetre'
+Start-Process "$out/app/FragmentsInstants/FragmentsInstants.exe"
+$started = Wait-Api 20
+Check 'le .zip démarre avec sa fenêtre : serveur' $started
+Check 'le .zip démarre avec sa fenêtre : fenêtre' ($null -ne (Get-Window))
+if (-not $started) { Show-State $env:FRAGMENTS_DATA }
+Stop-App
+Remove-Item Env:FRAGMENTS_DATA
+
 Step 'certificat d''essai'
 # Le Store signera le vrai paquet. Ici, on signe une copie avec un certificat d'essai.
 $copy = Join-Path $env:RUNNER_TEMP 'essai.msix'
@@ -56,13 +90,11 @@ $private = "$env:LOCALAPPDATA\Packages\$family"
 
 Step 'premier démarrage'
 Start-Process explorer.exe $launch
-Check 'l''application démarre depuis le menu' (Wait-Api 90)
+$started = Wait-Api 25
+Check 'l''application démarre depuis le menu' $started
 Step 'fenêtre'
-$window = $null
-for ($i = 0; $i -lt 15 -and -not $window; $i++) {
-  $window = Get-Process FragmentsInstants | Where-Object MainWindowTitle -like 'Les Fragments*'; Start-Sleep 1
-}
-Check 'la petite fenêtre s''affiche' ($null -ne $window)
+Check 'la petite fenêtre s''affiche' ($null -ne (Get-Window))
+if (-not $started) { Show-State $private; exit 1 }
 Step 'pages et tâche'
 $page = Invoke-WebRequest 'http://127.0.0.1:47615/tasks' -TimeoutSec 20
 Check 'les pages s''affichent' ($page.Content -match '<app-root')
