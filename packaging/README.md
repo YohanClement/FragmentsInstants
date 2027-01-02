@@ -25,6 +25,9 @@ Les paquets ne sont pas signés, car les certificats sont payants.
   puis cliquer sur « Ouvrir quand même ».
 - **Linux** : pas d'avertissement.
 
+Sur le Microsoft Store, l'application serait signée par Microsoft, donc sans blocage : voir
+[windows/store/README.md](windows/store/README.md).
+
 ## Les données
 
 | Système | Dossier |
@@ -65,8 +68,8 @@ node packaging/smoke-test.mjs
 
 `smoke-test.mjs` lance chaque application sans Java ni Node, sur son propre système : les pages, l'API, la
 création d'une tâche, une deuxième ouverture, et les données après un redémarrage. Sous Linux, l'archive
-est aussi essayée sur un système nu, et la petite fenêtre est affichée. Sous Windows et Mac, la fenêtre et
-l'ouverture du navigateur ne sont pas essayées : il faut le faire à la main.
+est aussi essayée sur un système nu, et la petite fenêtre est affichée. Sous Windows, la fenêtre
+est essayée aussi. L'ouverture du navigateur (partout) et la fenêtre sur Mac restent à essayer à la main.
 
 ## Limite connue
 

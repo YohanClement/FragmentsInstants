@@ -8,6 +8,11 @@ on:
     paths: ['packaging/**', '!packaging/*.md', '.github/workflows/paquets.yml', 'backend/src/main/java/com/fragmentsinstants/desktop/**']
     tags: ['v*']
 
+# Un nouvel envoi sur dev remplace la fabrication en cours.
+concurrency:
+  group: paquets-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref == 'refs/heads/dev' }}
+
 permissions:
   contents: read
 
@@ -35,6 +40,22 @@ jobs:
         run: node packaging/build.mjs
       - name: Essayer l'application, sans Java ni Node
         run: node packaging/smoke-test.mjs
+
+      - name: Fabriquer le paquet du Microsoft Store
+        if: matrix.nom == 'windows'
+        shell: pwsh
+        run: ./packaging/windows/store/build-msix.ps1
+      - name: Installer et essayer le paquet du Microsoft Store
+        if: matrix.nom == 'windows'
+        shell: pwsh
+        timeout-minutes: 6
+        run: ./packaging/windows/store/test-msix.ps1
+      - name: Dire où l'essai du Microsoft Store s'est arrêté
+        if: failure() && matrix.nom == 'windows'
+        shell: pwsh
+        run: |
+          $steps = "$env:RUNNER_TEMP/etapes.txt"
+          if (Test-Path $steps) { Write-Output "::error::Étapes : $((Get-Content $steps) -join ' | ')" }
 
       - name: Essayer l'archive sur un Linux nu
         if: matrix.nom == 'linux'
@@ -64,6 +85,13 @@ jobs:
             packaging/out/*.tar.gz
             packaging/out/*.dmg
           if-no-files-found: error
+      # À part : ce fichier va sur le Microsoft Store, pas dans les versions de GitHub.
+      - uses: actions/upload-artifact@v7
+        if: matrix.nom == 'windows'
+        with:
+          name: Microsoft-Store
+          path: packaging/out/*.msix
+          if-no-files-found: error
 
   # Une étiquette Git "v1.0.0" prépare une version à télécharger. Elle reste un brouillon, invisible
   # pour les autres, jusqu'à ce qu'on clique sur "Publish release" dans GitHub.
@@ -75,7 +103,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/download-artifact@v8
-        with: { path: paquets, merge-multiple: true }
+        with: { path: paquets, pattern: 'FragmentsInstants-*', merge-multiple: true }
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
