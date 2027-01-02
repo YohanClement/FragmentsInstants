@@ -1,0 +1,7 @@
+*.sh text eol=lf
+*.mjs text eol=lf
+windows/LISEZMOI.txt text eol=crlf
+linux/LISEZMOI.txt text eol=lf
+*.png binary
+*.ico binary
+*.icns binary

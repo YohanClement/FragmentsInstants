@@ -1,0 +1,16 @@
+LES FRAGMENTS D'INSTANTS - Windows
+
+1. Décompresse le fichier .zip en entier (clic droit, « Extraire tout »), où tu veux.
+2. Dans le dossier FragmentsInstants, double-clique sur FragmentsInstants.exe.
+3. La première fois, Windows peut afficher un avertissement, car l'application n'est pas signée :
+   clique sur « Informations complémentaires », puis « Exécuter quand même ».
+   Si Windows parle de « Smart App Control » ou de « contrôle d'application », il bloque tous les
+   programmes non signés, sans exception possible : l'application ne peut pas s'ouvrir sur ce PC.
+
+Il n'y a rien d'autre à installer. Ton navigateur s'ouvre tout seul, et une petite fenêtre reste
+ouverte pendant que tu utilises l'application : ferme-la, ou clique sur « Quitter », pour l'arrêter.
+
+Tes données sont dans %APPDATA%\FragmentsInstants\fragments-instants.db
+Pour une sauvegarde, quitte l'application, puis copie ce fichier.
+Pour une mise à jour, quitte l'application et remplace le dossier FragmentsInstants : tes données
+n'y sont pas, elles ne risquent rien.

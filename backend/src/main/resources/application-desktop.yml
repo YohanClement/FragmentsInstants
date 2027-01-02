@@ -1,0 +1,11 @@
+# Réglages de la version empaquetée (profil "desktop", activé par DesktopLauncher).
+# Le port, la base de données et le journal sont donnés par DesktopLauncher.
+server:
+  address: 127.0.0.1 # joignable seulement depuis cet ordinateur
+  servlet:
+    context-path: "" # "/" sert les pages ; DesktopWebConfig remet "/api" devant l'API
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
