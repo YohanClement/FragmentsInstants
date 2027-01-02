@@ -8,6 +8,11 @@ on:
     paths: ['packaging/**', '!packaging/*.md', '.github/workflows/paquets.yml', 'backend/src/main/java/com/fragmentsinstants/desktop/**']
     tags: ['v*']
 
+# Un nouvel envoi sur dev remplace la fabrication en cours.
+concurrency:
+  group: paquets-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref == 'refs/heads/dev' }}
+
 permissions:
   contents: read
 
@@ -43,7 +48,14 @@ jobs:
       - name: Installer et essayer le paquet du Microsoft Store
         if: matrix.nom == 'windows'
         shell: pwsh
+        timeout-minutes: 6
         run: ./packaging/windows/store/test-msix.ps1
+      - name: Dire où l'essai du Microsoft Store s'est arrêté
+        if: failure() && matrix.nom == 'windows'
+        shell: pwsh
+        run: |
+          $steps = "$env:RUNNER_TEMP/etapes.txt"
+          if (Test-Path $steps) { Write-Output "::error::Étapes : $((Get-Content $steps) -join ' | ')" }
 
       - name: Essayer l'archive sur un Linux nu
         if: matrix.nom == 'linux'

@@ -12,6 +12,15 @@ $msix = Get-Item "$out/*-microsoft-store.msix"
 $identity = Get-Content "$PSScriptRoot/identite.json" -Raw | ConvertFrom-Json
 $api = 'http://127.0.0.1:47615/api'
 $script:failures = 0
+$steps = Join-Path $env:RUNNER_TEMP 'etapes.txt' # relu par paquets.yml si l'essai est interrompu
+
+function Step($text) { Write-Output "--- $text"; Add-Content $steps "$(Get-Date -Format HH:mm:ss) $text" }
+# Les commandes Appx n'existent vraiment que dans l'ancien PowerShell de Windows.
+function Invoke-Appx($command) {
+  $text = powershell.exe -NoProfile -NonInteractive -Command "`$ProgressPreference='SilentlyContinue'; `$ErrorActionPreference='Stop'; $command"
+  if ($LASTEXITCODE) { throw "$command : $text" }
+  return "$text".Trim()
+}
 
 function Check($name, $ok, $detail = '') {
   if ($ok) { Write-Output "OK     $name" }
@@ -25,6 +34,7 @@ function Wait-Api($seconds) {
 }
 function Stop-App { Get-Process FragmentsInstants -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 
+Step 'certificat d''essai'
 # Le Store signera le vrai paquet. Ici, on signe une copie avec un certificat d'essai.
 $copy = Join-Path $env:RUNNER_TEMP 'essai.msix'
 Copy-Item $msix $copy
@@ -37,25 +47,29 @@ $signtool = Get-ChildItem "${env:ProgramFiles(x86)}/Windows Kits/10/bin/10.*/x64
 & $signtool sign /fd SHA256 /sha1 $cert.Thumbprint $copy
 if ($LASTEXITCODE) { throw 'La signature d''essai a échoué.' }
 
-Import-Module Appx -UseWindowsPowerShell -WarningAction SilentlyContinue
-Add-AppxPackage -Path $copy
-$package = Get-AppxPackage -Name $identity.name
-Check 'le paquet s''installe' ($null -ne $package)
-$launch = "shell:AppsFolder\$($package.PackageFamilyName)!App"
-$private = "$env:LOCALAPPDATA\Packages\$($package.PackageFamilyName)"
+Step 'installation'
+Invoke-Appx "Add-AppxPackage -Path '$copy'" | Out-Null
+$family = Invoke-Appx "(Get-AppxPackage -Name '$($identity.name)').PackageFamilyName"
+Check 'le paquet s''installe' ($family -ne '')
+$launch = "shell:AppsFolder\$family!App"
+$private = "$env:LOCALAPPDATA\Packages\$family"
 
+Step 'premier démarrage'
 Start-Process explorer.exe $launch
 Check 'l''application démarre depuis le menu' (Wait-Api 90)
+Step 'fenêtre'
 $window = $null
 for ($i = 0; $i -lt 15 -and -not $window; $i++) {
   $window = Get-Process FragmentsInstants | Where-Object MainWindowTitle -like 'Les Fragments*'; Start-Sleep 1
 }
 Check 'la petite fenêtre s''affiche' ($null -ne $window)
-$page = Invoke-WebRequest 'http://127.0.0.1:47615/tasks'
+Step 'pages et tâche'
+$page = Invoke-WebRequest 'http://127.0.0.1:47615/tasks' -TimeoutSec 20
 Check 'les pages s''affichent' ($page.Content -match '<app-root')
 
 $body = [Text.Encoding]::UTF8.GetBytes('{"title":"Été à la mer","estimatedMinutes":80,"tagIds":[]}')
-Invoke-RestMethod "$api/tasks" -Method Post -ContentType 'application/json' -Body $body | Out-Null
+Invoke-RestMethod "$api/tasks" -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 20 | Out-Null
+Step 'arrêt et redémarrage'
 Stop-App
 Start-Process explorer.exe $launch
 Check 'l''application redémarre' (Wait-Api 90)
@@ -63,15 +77,17 @@ $tasks = @(Invoke-RestMethod "$api/tasks?filter=all")
 Check 'la tâche est toujours là' ($tasks[0].title -eq 'Été à la mer') ($tasks | ConvertTo-Json -Compress)
 Stop-App
 
+Step 'dossier des données'
 $database = Get-ChildItem $private -Recurse -Filter fragments-instants.db -ErrorAction SilentlyContinue | Select-Object -First 1
 $usual = Test-Path "$env:APPDATA\FragmentsInstants\fragments-instants.db"
 $place = if ($database) { $database.FullName.Substring($private.Length) } else { 'aucune base privée' }
 Write-Output "::notice::Données du Store : dossier privé = $place ; dossier habituel = $usual"
 Check 'les données sont dans le dossier privé du Store' ($null -ne $database)
 
-Remove-AppxPackage -Package $package.PackageFullName
+Step 'désinstallation'
+Invoke-Appx "Get-AppxPackage -Name '$($identity.name)' | Remove-AppxPackage" | Out-Null
 Start-Sleep 3
-Check 'la désinstallation enlève l''application' ($null -eq (Get-AppxPackage -Name $identity.name))
+Check 'la désinstallation enlève l''application' ((Invoke-Appx "(Get-AppxPackage -Name '$($identity.name)').PackageFamilyName") -eq '')
 Write-Output "::notice::Après désinstallation : données encore là = $(Test-Path $private)"
 if ($script:failures) { exit 1 }
 Write-Output 'Tout fonctionne'
