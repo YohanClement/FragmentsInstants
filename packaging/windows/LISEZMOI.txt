@@ -7,7 +7,8 @@ LES FRAGMENTS D'INSTANTS - Windows
    Si Windows parle de « Smart App Control » ou de « contrôle d'application », il bloque tous les
    programmes non signés, sans exception possible : l'application ne peut pas s'ouvrir sur ce PC.
 
-Il n'y a rien d'autre à installer. Ton navigateur s'ouvre tout seul, et une petite fenêtre reste
+Il n'y a rien d'autre à installer. Une fenêtre « Démarrage » s'affiche d'abord : attends un peu,
+surtout la première fois. Ton navigateur s'ouvre ensuite tout seul, et une petite fenêtre reste
 ouverte pendant que tu utilises l'application : ferme-la, ou clique sur « Quitter », pour l'arrêter.
 
 Tes données sont dans %APPDATA%\FragmentsInstants\fragments-instants.db

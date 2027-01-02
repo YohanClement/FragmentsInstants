@@ -64,6 +64,9 @@ public class DesktopLauncher {
             System.exit(0);
         }
         Files.deleteIfExists(portFile);
+        if (showUi) {
+            DesktopWindow.showStarting(); // le démarrage peut être long sur un ordinateur lent
+        }
 
         ConfigurableApplicationContext context = new SpringApplicationBuilder(FragmentsInstantsApplication.class)
                 .profiles("desktop")

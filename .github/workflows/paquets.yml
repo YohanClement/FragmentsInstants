@@ -68,15 +68,19 @@ jobs:
             bin/FragmentsInstants > /tmp/sortie 2>&1 &
             for i in $(seq 60); do [ -f /root/.local/share/fragments-instants/port.txt ] && echo "Démarrée" && exit 0; sleep 1; done
             echo "::error::$(tail -c 2500 /tmp/sortie | tr "\n" " ")"; exit 1'
-      - name: Essayer la petite fenêtre
+      - name: Essayer la fenêtre de démarrage, puis la petite fenêtre
         if: matrix.nom == 'linux'
         run: |
           sudo apt-get update -q && sudo apt-get install -yq xvfb xdotool
           export FRAGMENTS_DATA="$RUNNER_TEMP/fenetre"
           xvfb-run -a sh -ec '
             packaging/out/app/FragmentsInstants/bin/FragmentsInstants > /tmp/sortie 2>&1 &
-            for i in $(seq 60); do xdotool search --name "Les Fragments" && echo "Fenêtre affichée" && exit 0; sleep 1; done
-            echo "::error::$(tail -c 2500 /tmp/sortie | tr "\n" " ")"; exit 1'
+            for i in $(seq 300); do xdotool search --name "Fragments d.Instants" && break; sleep 0.1; done
+            xdotool search --name "^D.*marrage" || { echo "::error::La fenêtre de démarrage ne s est pas affichée"; exit 1; }
+            for i in $(seq 60); do xdotool search --name "Les Fragments" && break; sleep 1; done
+            xdotool search --name "Les Fragments" || { echo "::error::$(tail -c 2500 /tmp/sortie | tr "\n" " ")"; exit 1; }
+            if xdotool search --name "^D.*marrage"; then echo "::error::La fenêtre de démarrage est restée ouverte"; exit 1; fi
+            echo "Les deux fenêtres se suivent"'
 
       - uses: actions/upload-artifact@v7
         with:

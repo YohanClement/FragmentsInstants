@@ -5,7 +5,8 @@ LES FRAGMENTS D'INSTANTS - Linux
        ./ajouter-au-menu.sh
 3. Cherche « Fragments » dans le menu de tes applications, et ouvre-la.
 
-Il n'y a rien d'autre à installer. Ton navigateur s'ouvre tout seul, et une petite fenêtre reste
+Il n'y a rien d'autre à installer. Une fenêtre « Démarrage » s'affiche d'abord : attends un peu,
+surtout la première fois. Ton navigateur s'ouvre ensuite tout seul, et une petite fenêtre reste
 ouverte pendant que tu utilises l'application : ferme-la, ou clique sur « Quitter », pour l'arrêter.
 Si la fenêtre ou le menu ne marchent pas chez toi, lance bin/FragmentsInstants dans un terminal,
 puis ouvre http://127.0.0.1:47615 ; Ctrl+C l'arrête.
