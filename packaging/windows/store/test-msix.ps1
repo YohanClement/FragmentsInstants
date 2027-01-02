@@ -34,20 +34,14 @@ function Wait-Api($seconds) {
 }
 function Stop-App { Get-Process FragmentsInstants -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 
-# En cas d'échec : les programmes lancés, le port, le journal et ce que fait Java.
+# En cas d'échec : les erreurs du journal, puis sa fin.
 function Show-State($folder) {
-  $lines = @(Get-CimInstance Win32_Process -Filter "Name='FragmentsInstants.exe'" |
-    ForEach-Object { "$($_.ProcessId) parent $($_.ParentProcessId) session $($_.SessionId) $($_.ExecutablePath)" })
-  $lines += netstat -ano | Select-String ':47615 '
   $log = Get-ChildItem $folder -Recurse -Filter fragments-instants.log -ErrorAction SilentlyContinue | Select-Object -First 1
-  if ($log) { $lines += Get-Content $log.FullName -Tail 12 } else { $lines += "aucun journal dans $folder" }
-  Write-Output "::error::État : $($lines -join '%0A')"
-  foreach ($process in Get-Process FragmentsInstants -ErrorAction SilentlyContinue) {
-    $stack = & "$env:JAVA_HOME/bin/jstack.exe" $process.Id 2>&1 | Out-String
-    $at = $stack.IndexOf('"main"'); if ($at -lt 0) { $at = 0 }
-    $part = $stack.Substring($at, [Math]::Min(3000, $stack.Length - $at))
-    Write-Output "::error::Java $($process.Id) : $($part -replace '\r?\n', '%0A')"
-  }
+  if (-not $log) { Write-Output "::error::Aucun journal dans $folder"; return }
+  $lines = Get-Content $log.FullName
+  $errors = @($lines | Where-Object { $_ -match 'ERROR|WARN|Caused by|Exception' } | ForEach-Object { $_.Substring(0, [Math]::Min(500, $_.Length)) })
+  Write-Output "::error::Erreurs du journal : $(($errors | Select-Object -Last 8) -join '%0A')"
+  Write-Output "::error::Fin du journal : $(($lines | Select-Object -Last 25 | ForEach-Object { $_.Substring(0, [Math]::Min(140, $_.Length)) }) -join '%0A')"
 }
 function Get-Window {
   for ($i = 0; $i -lt 15; $i++) {
