@@ -10,7 +10,8 @@ This document is the human contract that implementation (`tasks.md`) targets; it
 sync with the controllers as they are built.
 
 Base path: `http://localhost:8080/api`. CORS allows `http://localhost:4200` only (local dev
-Angular origin). No authentication (Local-first, single user).
+Angular origin). In the packaged version, the API and the pages share one address,
+`http://127.0.0.1:47615/api`, and Swagger is off. No authentication (Local-first, single user).
 
 All list/aggregate endpoints that divide by a possibly-zero denominator return the safe default
 defined in `data-model.md` (0%, or an explicit "no data" marker for mood/fatigue averages) —

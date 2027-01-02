@@ -4,7 +4,7 @@
 
 **Created**: 2026-09-28
 
-**Status**: Draft
+**Status**: Implemented (version 1.0.0, 2027-01-02)
 
 **Input**: User description: "Application personnelle « Les Fragments d'Instants » : to-do list, Pomodoro, suivi du temps réel, statistiques et suivi humeur/fatigue, ton doux et encourageant. Périmètre : V1 uniquement. User stories priorisées : gestion des tâches, Pomodoro, dashboard journalier, tags, suivi humeur/fatigue, visualisations, persistance locale, paramètres. Règles de calcul pour le poids des tâches, la progression du jour, le temps réel/restant, les moyennes hebdomadaires humeur/fatigue et les pourcentages par tag. Hors périmètre V1 : YouTube, ambiances, gamification, comparaisons entre semaines, bilan hebdomadaire détaillé."
 

@@ -27,8 +27,8 @@ Façon d'expliquer :
 
 ## Project status
 
-This repo is a [GitHub Spec Kit](https://github.com/github/spec-kit) project. Planning is
-complete; implementation is done **manually by the user, task by task** — not by the agent. The
+This repo is a [GitHub Spec Kit](https://github.com/github/spec-kit) project. **V1 is complete and
+published as version 1.0.0 (2027-01-02).** The application is written **manually by the user, task by task** — not by the agent. The
 **authoritative design docs live under `pilotage/specs/001-taches-pomodoro-humeur/`**, not in this file —
 read them before answering questions about the design.
 
@@ -42,15 +42,15 @@ Exception: what the brief itself classifies as V2/V3 stays out of V1 (constituti
 Spec Kit artifacts:
 
 - `spec.md` — feature spec: user stories (US1-US8, all Priority P1), functional requirements
-  (FR-001..FR-040), success criteria, clarifications, edge cases.
+  (FR-001..FR-046), success criteria, clarifications, edge cases.
 - `plan.md` — architecture decisions, tech stack with verified versions, timezone (`Europe/Paris`),
   constitution gate check.
-- `data-model.md` — entities, the 8 pure domain formulas (numbered table), id strategy decision.
+- `data-model.md` — entities, the 9 pure domain formulas (numbered table), id strategy decision.
 - `contracts/api-overview.md` — REST endpoint contract (human-readable; springdoc generates the
   live OpenAPI spec at `/api/v3/api-docs` once the backend runs).
 - `research.md` — dependency version research and rationale.
 - `quickstart.md` — manual validation scenarios, one per user story.
-- `tasks.md` — the dependency-ordered, numbered (T001-T099) execution plan. **This is the source
+- `tasks.md` — the dependency-ordered, numbered (T001-T108, all done) execution plan. **This is the source
   of truth for "what to build next."** The user works through it manually, in order; don't
   reorder phases without checking the Dependencies section first.
 
@@ -379,8 +379,13 @@ pass; front suite: 73 tests pass.
   profile `desktop`, the Maven profile `desktop` and the Angular configuration `desktop`; development is unchanged.
   The user's PC blocks unsigned programs (Smart App Control): test the `.exe` on GitHub Actions, and locally only the
   `.jar` (`node packaging/smoke-test.mjs <path of the .jar>`). A new page or endpoint needs nothing in `packaging/`.
-**Resume here**: V1 is complete. Ask the user what bothered them or was missing while using the app, and start from there.
-Otherwise, only the five optional open items of `deferred-work.md` are left.
+- Version 1.0.0 is published on GitHub Releases. New version: change `VERSION` in `packaging/build.mjs`, merge into `master`,
+  push a `vX.Y.Z` tag (GitHub builds and tests the packages, then creates a **draft** release); the user publishes it.
+- Testers on Windows and Mac are being contacted (`packaging/MESSAGES-TESTEURS.md`). Not covered by the automatic tests
+  there: the small window and the opening of the browser.
+- Known limit: every "day" is computed in `Europe/Paris`, also in the packages (see `deferred-work.md`).
+**Resume here**: V1 is complete. Sort the testers' feedback: packages (Claude fixes) or application (guide the user). Ask the user what bothered them or was missing while using the app, and start from there.
+Otherwise, only the six optional open items of `deferred-work.md` are left.
 
 Open points to revisit (not blockers):
 - Validation ranges (`@Min`/`@Max`/`@Positive`) belong on the request DTOs, not on entities.
@@ -396,35 +401,21 @@ Open points to revisit (not blockers):
   mood page (T072), different per scale (mood 7 = good, fatigue 7 = very tired), not sent by the
   backend. The contract, T070 and T072 are updated; `TodayMoodResponse` was removed (T071).
 - Brief-vs-spec gaps noticed while doing T023: side navigation (T106) and weekly synthesis (T107)
-  done; the quote/short sentence on the dashboard ("éventuellement" in the brief) is not planned. Palette roles from
+  done; the motto is on the dashboard. Palette roles from
   the brief (page 2) are now applied in `styles.scss` (see T023 above).
 - `PUT /tasks/{id}` semantics: closed 2027-01-01 (T098). Full replacement: absent and `null` both
   clear the field, except `priority` (unchanged when absent). The form always sends the whole task.
-
-**Current state** (as of 2026-11-15, see "Where we stopped" above for later progress; `tasks.md`
-checkboxes are the source of truth):
-
-- Done: **T001** (feasibility spike — SQLite + Flyway + Hibernate with `Long`/`IDENTITY` ids
-  validated, 9 backend tests pass), **T002** (chart dependencies), **T003** (Angular environment
-  files), **T005** (`V1__init_schema.sql`, all tables), **T006** (`V2__seed_default_tags.sql`),
-  **T007** (`V3__seed_default_settings.sql`), **T008–T012** (all JPA entities). **T004** is marked
-  not applicable (`HttpClient` is provided by default since Angular 21).
-- Next: the repositories (T013–T017), then `application.yml` (T018).
-- The `backend/` Spring Boot module exists (its throwaway spike files were removed on 2027-01-01).
-- No Angular feature code yet beyond the `ng new` scaffold and the environment files.
-- Differences from `tasks.md` T001 text: `pom.xml` uses `spring-boot-starter-webmvc` (Boot 4
-  naming) and `flyway-database-nc-sqlite` 12.4.0 (not 13.0.0); springdoc was commented out
-  until T098 (2027-01-01).
 
 If you're picking up mid-implementation, check `tasks.md` checkboxes and `git log`/`git status`
 against the plan before assuming what exists.
 
 ## Architecture (per plan.md — target state)
 
-The repository is split into three folders at its root:
+The repository is split into four folders at its root:
 
 - `frontend/` — the Angular app
 - `backend/` — the Spring Boot module
+- `packaging/` — the Linux, Windows and Mac packages (written by Claude)
 - `pilotage/` — project steering: `specs/`, `.specify/` (Spec Kit), `.claude/` (skills) and this
   `CLAUDE.md`. Spec Kit scripts locate the project root by searching upward for `.specify/`, so
   `pilotage/` is the Spec Kit root.
@@ -445,7 +436,7 @@ every implementation decision:
 - **Données brutes d'abord**: only raw rows are ever persisted (tasks, sessions, tags, mood
   entries, settings). Every statistic (progress %, tag %, focus time, weekly averages) is computed
   on read — never stored as a column or cached total.
-- **Exactitude des calculs**: the 8 domain formulas (data-model.md's numbered table — `TaskWeight`,
+- **Exactitude des calculs**: the 9 domain formulas (data-model.md's numbered table — `TaskWeight`,
   `DailyProgress`, `RemainingTime`, `TagPercentageBreakdown`, `WeeklyMoodFatigueAverage`,
   `PomodoroDailyCount`, `PomodorosBeforeLongBreak`, `FocusTimeTotal`) must be pure Java classes
   under `domain/`, no Spring annotations, tests written before implementation (tasks.md pairs each

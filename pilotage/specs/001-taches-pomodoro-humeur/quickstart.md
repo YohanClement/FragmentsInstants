@@ -2,6 +2,9 @@
 
 **Data model**: [data-model.md](./data-model.md) | **Contracts**: [contracts/api-overview.md](./contracts/api-overview.md)
 
+To only use the application, take a package instead (see `packaging/README.md`): nothing to install.
+This guide runs it from the source code.
+
 ## Prerequisites
 
 - Java 21 (`java -version`)
