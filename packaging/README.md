@@ -1,5 +1,8 @@
 # Les paquets à donner
 
+La version 1.0.0 est publiée sur [la page des versions](https://github.com/YohanClement/FragmentsInstants/releases). Les messages à envoyer aux testeurs sont
+dans [MESSAGES-TESTEURS.md](MESSAGES-TESTEURS.md).
+
 Un paquet par système, avec tout dedans : il n'y a ni Java, ni Node, ni base de données à installer.
 
 | Système | Fichier | Comment l'ouvrir |
@@ -39,7 +42,7 @@ développement (`backend/data/`) ne sont jamais mises dans un paquet.
 GitHub le fait sur de vraies machines Windows, Linux et Mac (`.github/workflows/paquets.yml`), et essaie
 chaque application avant de la donner :
 
-- à chaque changement de `packaging/` poussé sur `dev` ; les fichiers sont au bas de la page de
+- à chaque changement de `packaging/` poussé sur `dev` (sauf les `.md`) ; les fichiers sont au bas de la page de
   l'exécution, dans l'onglet Actions ;
 - quand on pousse une étiquette `v1.0.0` : une version est préparée en brouillon dans Releases. Elle
   n'est visible par les autres qu'après un clic sur « Publish release ».
@@ -51,7 +54,23 @@ node packaging/build.mjs
 node packaging/smoke-test.mjs
 ```
 
-Pour une nouvelle version, changer `VERSION` dans `build.mjs`.
+## Publier une nouvelle version
+
+1. Changer `VERSION` dans `build.mjs`, et le numéro dans ce fichier et dans `MESSAGES-TESTEURS.md`.
+2. Fusionner `dev` dans `master`, puis pousser `master`.
+3. Poser l'étiquette sur `master` et la pousser : `git tag -a v1.1.0 -m "…"`, puis `git push origin v1.1.0`.
+4. Quand GitHub a fini, vérifier le brouillon dans Releases, puis cliquer sur « Publish release ».
+
+## Ce qui est essayé automatiquement
+
+`smoke-test.mjs` lance chaque application sans Java ni Node, sur son propre système : les pages, l'API, la
+création d'une tâche, une deuxième ouverture, et les données après un redémarrage. Sous Linux, l'archive
+est aussi essayée sur un système nu, et la petite fenêtre est affichée. Sous Windows et Mac, la fenêtre et
+l'ouverture du navigateur ne sont pas essayées : il faut le faire à la main.
+
+## Limite connue
+
+Les journées sont calculées à l'heure de Paris, même chez quelqu'un qui vit dans un autre fuseau horaire.
 
 ## Comment ça marche
 

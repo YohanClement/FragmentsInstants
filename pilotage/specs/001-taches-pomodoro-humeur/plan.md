@@ -27,7 +27,7 @@ migrations, and computes every statistic on read from that raw data — never st
 
 **Testing**: JUnit 5 + AssertJ for domain formulas (written before implementation, per requested TDD flow) and for application/use-case logic; Spring `@WebMvcTest`/`@SpringBootTest` + `MockMvc` for controller contract tests; Angular `TestBed` under Vitest for critical screens (dashboard, task list, Pomodoro timer, mood entry).
 
-**Target Platform**: Local desktop use via browser (`http://localhost:4200`) against a locally-running Spring Boot API (`http://localhost:8080`); both processes run on the same machine, no deployment target in V1.
+**Target Platform**: Local desktop use via browser (`http://localhost:4200`) against a locally-running Spring Boot API (`http://localhost:8080`); both processes run on the same machine. Since 2027-01-01, packages for Linux, Windows and Mac also exist: one process serves the pages and the API on `http://127.0.0.1:47615` (see `packaging/README.md`).
 
 **Project Type**: Web application (two processes: Angular SPA + Spring Boot REST API), both running locally with no remote hosting.
 
@@ -35,9 +35,9 @@ migrations, and computes every statistic on read from that raw data — never st
 
 **Constraints**: Fully offline-capable (Local-first, constitution II); Pomodoro timer must survive OS sleep/wake via timestamp-based elapsed-time computation rather than an incremental counter, sending only raw timestamps to the API (server always computes the actual duration, never trusting a client-sent value — FR-012); no total/statistic ever persisted (constitution III); all 8 domain formulas are pure, tested Java classes (constitution IV, see data-model.md); missing-data handling never substitutes 0 for "no entry" (constitution V); dark, botanical/féerique palette with AA contrast (constitution VI, palette in research/data-model as needed by later UI tasks); every business-rule rejection across the API uses one single error code, `422 REGLE_METIER_VIOLEE` (FR-040), never a different code per rule.
 
-**Timezone**: `Europe/Paris` (Windows timezone ID `Romance Standard Time`, UTC+1/+2 with DST) — the fixed timezone of the workstation running both processes, confirmed via `[System.TimeZoneInfo]::Local` on 2026-09-28. Every "calendar day" notion in this feature (a session's day, "today", the week used for the histogram/trend/tag-breakdown/weekly-average endpoints, the midnight reset of the long-break counter) is computed in this timezone on the backend — never UTC, never the browser's timezone — since front and back always run on the same local machine in V1. If the app is ever run on a different machine, this value must be re-verified rather than assumed.
+**Timezone**: `Europe/Paris` (Windows timezone ID `Romance Standard Time`, UTC+1/+2 with DST) — the fixed timezone of the workstation running both processes, confirmed via `[System.TimeZoneInfo]::Local` on 2026-09-28. Every "calendar day" notion in this feature (a session's day, "today", the week used for the histogram/trend/tag-breakdown/weekly-average endpoints, the midnight reset of the long-break counter) is computed in this timezone on the backend — never UTC, never the browser's timezone — since front and back always run on the same local machine in V1. If the app is ever run on a different machine, this value must be re-verified rather than assumed. **Since 2027-01-01 the packages are given to other people**: the value stays right in France, but the days are wrong in another timezone (open item in [deferred-work.md](./deferred-work.md)).
 
-**Scale/Scope**: 8 user stories (all P1), 5 backend entities (Task, PomodoroSession, Tag, MoodEntry, Settings — see data-model.md for the `Long` vs. UUID identifier decision, pending Task 1's spike), ~8 REST resource groups, ~8 frontend feature areas (tasks, Pomodoro, dashboard, tags, mood, charts, settings, shared/core) — single user, no multi-tenancy.
+**Scale/Scope**: 8 user stories (all P1), 5 backend entities (Task, PomodoroSession, Tag, MoodEntry, Settings — see data-model.md for the `Long` vs. UUID identifier decision, confirmed by T001), ~8 REST resource groups, ~8 frontend feature areas (tasks, Pomodoro, dashboard, tags, mood, charts, settings, shared/core) — single user, no multi-tenancy.
 
 ## Constitution Check
 
@@ -87,6 +87,7 @@ frontend/src/
 │   │   ├── dashboard/         # Daily dashboard (US3)
 │   │   ├── tags/              # Tag management UI (US4)
 │   │   ├── mood/              # Daily mood/fatigue entry (US5)
+│   │   ├── summary/           # Weekly summary (T107)
 │   │   ├── charts/            # Donut, histogram, trend lines, bar chart via ng2-charts (US6)
 │   │   └── settings/          # Settings screen (US8)
 │   └── (existing app.ts, app.routes.ts, app.config.ts — extended, not replaced)
@@ -104,6 +105,7 @@ backend/
 │   ├── application/           # Use cases/services orchestrating domain + repositories:
 │   │                          # TaskService, PomodoroSessionService, TagService,
 │   │                          # MoodEntryService, DashboardService, StatsService, SettingsService
+│   ├── desktop/               # Packaged version only (Spring profile `desktop`)
 │   └── infrastructure/
 │       ├── persistence/       # JPA entities, Spring Data repositories
 │       └── web/                # REST controllers, request/response DTOs, exception handling
@@ -115,6 +117,8 @@ backend/
 │   ├── application/            # Use-case tests
 │   └── infrastructure/web/     # MockMvc controller contract tests
 └── data/                      # SQLite file at runtime (gitignored)
+
+# Packages for Linux, Windows and Mac (2027-01-01): packaging/, built by .github/workflows/paquets.yml
 ```
 
 **Structure Decision**: Two sibling toolchains in one repository, plus a steering folder. The

@@ -86,3 +86,10 @@ D'autres points ouverts, plus anciens et surtout côté conception, sont listés
   est dessinée dans le `<canvas>` : elle n'est accessible ni au clavier, ni aux lecteurs d'écran.
   Piste : trois boutons avec `aria-pressed`, comme les filtres de la page Tâches, et la propriété
   `hidden` de chaque série.
+
+## Paquets (version 1.0.0)
+
+- [ ] **Le fuseau horaire est toujours celui de Paris.** Le backend calcule chaque « jour » avec
+  `Europe/Paris`, écrit dans plusieurs services. C'est juste en France, mais chez quelqu'un qui vit
+  ailleurs, la journée changerait à la mauvaise heure. Piste : un seul endroit qui donne le fuseau de
+  l'ordinateur (`ZoneId.systemDefault()`), utilisé partout.

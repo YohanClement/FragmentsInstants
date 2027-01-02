@@ -1,5 +1,8 @@
 # Fragments d'Instants — Installer et lancer le projet
 
+> **Tu veux seulement utiliser l'application ?** Ce guide n'est pas pour toi : télécharge-la sur
+> [la page des versions](https://github.com/YohanClement/FragmentsInstants/releases), sans rien installer d'autre. Ce guide sert à travailler sur le code.
+
 Pour lancer le projet, il faut installer 3 logiciels (Git, Java 21, Node.js 24), puis lancer deux
 programmes en même temps, chacun dans son propre terminal.
 
@@ -52,7 +55,8 @@ Pour récupérer plus tard les dernières modifications, depuis le dossier `Frag
 git pull
 ```
 
-Le dossier contient `backend/`, `frontend/` et `pilotage/` (la documentation du projet).
+Le dossier contient `backend/`, `frontend/`, `packaging/` (les paquets à distribuer) et `pilotage/` (la
+documentation du projet).
 
 ## 3. Lancer le backend (terminal n°1)
 

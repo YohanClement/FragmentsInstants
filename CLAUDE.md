@@ -3,7 +3,11 @@
 Ce fichier résume les règles de travail du projet. Le détail (architecture, commandes, état
 d'avancement) est dans `pilotage/CLAUDE.md` : lis-le avant de répondre sur la conception.
 
-Structure : `frontend/` (Angular), `backend/` (Spring Boot), `pilotage/` (specs, Spec Kit, skills).
+Structure : `frontend/` (Angular), `backend/` (Spring Boot), `packaging/` (paquets Linux, Windows et
+Mac), `pilotage/` (specs, Spec Kit, skills).
+
+**Exception à la règle ci-dessous** : les paquets sortent du cadre d'apprentissage, c'est Claude qui les
+écrit (`packaging/`, `.github/workflows/paquets.yml`, le package Java `desktop` et ses réglages).
 
 ## Comment travailler avec moi
 

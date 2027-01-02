@@ -6,6 +6,14 @@ minuteur Pomodoro, le suivi de l'humeur et de la fatigue, et des statistiques po
 Elle fonctionne entièrement sur ton ordinateur : pas de compte à créer, et tes données restent dans
 un fichier local.
 
+## La télécharger
+
+Pour simplement l'utiliser, il n'y a rien d'autre à installer : prends le fichier de ton système
+(Linux, Windows ou Mac) sur [la page des versions](https://github.com/YohanClement/FragmentsInstants/releases). Les étapes et les avertissements possibles
+sont expliqués dans [packaging/README.md](packaging/README.md).
+
+La suite de cette page s'adresse à qui veut travailler sur le code.
+
 ## Les pages
 
 | Page | Ce qu'on y fait |
@@ -19,7 +27,7 @@ un fichier local.
 | Bilan Hebdo | retrouver l'essentiel de la semaine |
 | Paramètres | régler les durées, les coefficients de priorité et le son |
 
-## Lancer l'application
+## Lancer l'application depuis le code
 
 Il faut Java 21 et Node.js 24. L'installation complète et les problèmes fréquents sont expliqués pas
 à pas dans [INSTALLATION.md](INSTALLATION.md).
@@ -46,8 +54,12 @@ Ouvre ensuite `http://localhost:4200`.
 
 ## Tes données
 
-Tout est enregistré dans un seul fichier : `backend/data/fragments-instants.db`. Pour faire une
-sauvegarde, arrête le backend, puis copie ce fichier ailleurs. Git ne l'enregistre pas.
+Lancée depuis le code, l'application enregistre tout dans un seul fichier :
+`backend/data/fragments-instants.db`. Pour faire une sauvegarde, arrête le backend, puis copie ce
+fichier ailleurs. Git ne l'enregistre pas.
+
+La version téléchargée a sa propre base, dans ton dossier personnel (voir
+[packaging/README.md](packaging/README.md)) : les deux ne se mélangent pas.
 
 ## Lancer les tests
 
@@ -67,6 +79,7 @@ npx ng test --watch=false
 | --- | --- |
 | `frontend/` | l'interface : Angular 22, TypeScript, Chart.js, tests avec Vitest |
 | `backend/` | le serveur : Spring Boot 4.1, Java 21, base SQLite, migrations Flyway |
+| `packaging/` | la fabrication des paquets Linux, Windows et Mac |
 | `pilotage/` | le cahier des charges, les spécifications et le suivi des tâches |
 
 Seules les données brutes sont enregistrées ; les statistiques sont recalculées à chaque lecture.
